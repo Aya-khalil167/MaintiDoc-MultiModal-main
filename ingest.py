@@ -47,7 +47,7 @@ def _vlm(prompt: str, path: str) -> str:
     r = ollama.chat(
         model=C.VLM_MODEL,
         messages=[{"role": "user", "content": prompt, "images": [path]}],
-        options={"num_ctx": 2048},  # contexte réduit = moins de RAM
+        options={"num_ctx": 6144},  # assez grand pour les images en haute résolution (4000+ tokens)
     )
     return r["message"]["content"].strip()
 
