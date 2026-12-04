@@ -5,6 +5,8 @@ Assistant documentaire destiné aux techniciens de maintenance. Il exploite des 
 > **État du projet : Étape 1 sur 4** — RAG agentique multimodal.
 > MaintiDoc ne pilote aucun équipement et ne remplace pas un technicien habilité.
 
+![Aperçu de l'interface MaintiDoc](assets/screenshot.jpg)
+
 ## Fonctionnalités
 
 - **Extraction multimodale** d'un PDF : texte, tableaux, images et figures vectorielles (PyMuPDF)
