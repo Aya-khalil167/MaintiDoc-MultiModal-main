@@ -1,0 +1,7 @@
+[
+  {"numero_serie": "SN-1001", "produit": "Distributeur X200", "date_achat": "2025-03-15", "duree_garantie_mois": 24},
+  {"numero_serie": "SN-1002", "produit": "Distributeur X200", "date_achat": "2023-06-01", "duree_garantie_mois": 12},
+  {"numero_serie": "SN-2001", "produit": "Distributeur X300", "date_achat": "2026-01-10", "duree_garantie_mois": 36},
+  {"numero_serie": "SN-2002", "produit": "Distributeur X300", "date_achat": "2024-12-20", "duree_garantie_mois": 24},
+  {"numero_serie": "SN-3001", "produit": "Distributeur Mini", "date_achat": "2022-09-05", "duree_garantie_mois": 24}
+]
