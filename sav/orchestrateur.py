@@ -1,0 +1,166 @@
+"""Étape 8 – Agent orchestrateur (LangGraph) : question + photo -> agents spécialisés -> réponse finale."""
+import asyncio
+import base64
+import json
+import re
+import sys
+from typing import Optional, TypedDict
+
+import ollama
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_ollama import ChatOllama
+from langgraph.graph import END, START, StateGraph
+
+from sav import config as C
+from sav.agent_depanneur import create_depanneur
+from sav.agent_garantie import create_garantie
+
+SN_RE = re.compile(r"SN-\d+", re.I)
+
+ROUTER_PROMPT = (
+    "Tu es l'orchestrateur d'un service après-vente. Analyse la demande du client "
+    "(et la description de l'image si elle existe) et réponds UNIQUEMENT en JSON : "
+    '{"depanneur": true/false, "garantie": true/false}\n'
+    "- depanneur = true si la demande contient un problème ou une question technique "
+    "(panne, erreur, fonctionnement, réparation, explication).\n"
+    "- garantie = true si le client parle de garantie, de couverture, de réparation gratuite "
+    "ou donne un numéro de série."
+)
+
+SYNTH_PROMPT = (
+    "Tu es l'agent orchestrateur d'un SAV. Rédige la réponse finale au client à partir "
+    "des résultats des agents ci-dessous. Garde les faits, les chiffres, les sources "
+    "[fichier p.N] et les chemins d'images tels quels ; n'invente rien. "
+        "Pour la garantie, recopie EXACTEMENT le statut donné par l'agent garantie ; "
+    "s'il n'y en a pas, ne dis rien sur la garantie. Ne contredis jamais un résultat. "
+    "Réponds dans la langue du client, de façon structurée et concise."
+)
+
+
+class SAVState(TypedDict, total=False):
+    question: str
+    image_path: Optional[str]
+    image_desc: str
+    need_depanneur: bool
+    need_garantie: bool
+    rep_depanneur: str
+    rep_garantie: str
+    final: str
+
+
+def _text(content) -> str:
+    if isinstance(content, list):
+        return "".join(b.get("text", "") for b in content if isinstance(b, dict))
+    return content or ""
+
+
+def describe_image(path: str) -> str:
+    """Décrit la photo / le screenshot avec le modèle de vision (Ollama)."""
+    with open(path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    r = ollama.chat(
+        model=C.VLM_MODEL,
+        messages=[{
+            "role": "user",
+            "content": ("Décris cette image d'un appareil ou d'un écran : type de produit, "
+                        "message d'erreur affiché (recopie le texte exact), voyants, "
+                        "numéro de série éventuel. Sois factuel et concis."),
+            "images": [b64],
+        }],
+        options={"num_ctx": 4096},
+    )
+    return r["message"]["content"].strip()
+
+
+def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=describe_image):
+    def full_request(s):
+        txt = s["question"]
+        if s.get("image_desc"):
+            txt += f"\n\n[Description de l'image jointe : {s['image_desc']}]"
+        return txt
+
+    def node_image(s: SAVState):
+        if s.get("image_path"):
+            return {"image_desc": describe(s["image_path"])}
+        return {"image_desc": ""}
+
+    def node_route(s: SAVState):
+        req = full_request(s)
+        try:
+            out = router_llm.invoke([SystemMessage(content=ROUTER_PROMPT), HumanMessage(content=req)])
+            d = json.loads(_text(out.content))
+        except Exception:
+            d = {}
+        garantie_needed = bool(d.get("garantie")) or bool(SN_RE.search(req)) or "garantie" in req.lower()
+        depanneur_needed = bool(d.get("depanneur"))
+        if not depanneur_needed and not garantie_needed:
+            depanneur_needed = True  # par défaut : question technique
+        return {"need_depanneur": depanneur_needed, "need_garantie": garantie_needed}
+
+    def after_route(s: SAVState):
+        return "depanneur" if s["need_depanneur"] else ("garantie" if s["need_garantie"] else "synthese")
+
+    async def node_depanneur(s: SAVState):
+        r = await depanneur.ainvoke({"messages": [HumanMessage(content=full_request(s))]})
+        return {"rep_depanneur": _text(r["messages"][-1].content)}
+
+    def after_depanneur(s: SAVState):
+        return "garantie" if s["need_garantie"] else "synthese"
+   
+    async def node_garantie(s: SAVState):
+        m = SN_RE.search(full_request(s))
+        # requête ciblée : seulement la vérification de garantie (évite de mélanger avec la question technique)
+        req = (f"Vérifie la garantie du produit {m.group(0).upper()}." if m
+               else "Le client demande une vérification de garantie mais n'a pas fourni de numéro de série.")
+        r = await garantie.ainvoke({"messages": [HumanMessage(content=req)]})
+        return {"rep_garantie": _text(r["messages"][-1].content)}
+    def node_synthese(s: SAVState):
+        parts = [f"Demande du client : {full_request(s)}"]
+        if s.get("rep_depanneur"):
+            parts.append(f"Résultat de l'agent dépanneur :\n{s['rep_depanneur']}")
+        if s.get("rep_garantie"):
+            parts.append(f"Résultat de l'agent garantie :\n{s['rep_garantie']}")
+        out = synth_llm.invoke([SystemMessage(content=SYNTH_PROMPT), HumanMessage(content="\n\n".join(parts))])
+        return {"final": _text(out.content)}
+
+    g = StateGraph(SAVState)
+    g.add_node("image", node_image)
+    g.add_node("route", node_route)
+    g.add_node("depanneur", node_depanneur)
+    g.add_node("garantie", node_garantie)
+    g.add_node("synthese", node_synthese)
+    g.add_edge(START, "image")
+    g.add_edge("image", "route")
+    g.add_conditional_edges("route", after_route, ["depanneur", "garantie", "synthese"])
+    g.add_conditional_edges("depanneur", after_depanneur, ["garantie", "synthese"])
+    g.add_edge("garantie", "synthese")
+    g.add_edge("synthese", END)
+    return g.compile()
+
+
+async def create_orchestrator():
+    depanneur = await create_depanneur()
+    garantie = create_garantie()
+    router = ChatOllama(model=C.LLM_MODEL, temperature=0, format="json")
+    synth = ChatOllama(model=C.LLM_MODEL, temperature=0)
+    return build_orchestrator(router, synth, depanneur, garantie)
+
+
+async def ask(question: str, image_path: Optional[str] = None) -> SAVState:
+    graph = await create_orchestrator()
+    return await graph.ainvoke({"question": question, "image_path": image_path})
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    img = None
+    if "--image" in args:
+        i = args.index("--image")
+        img = args[i + 1]
+        args = args[:i] + args[i + 2:]
+    q = " ".join(args) or "Mon distributeur SN-1001 affiche une erreur, est-il sous garantie ?"
+    res = asyncio.run(ask(q, img))
+    if res.get("image_desc"):
+        print("\n[Description de l'image]\n" + res["image_desc"])
+    print(f"\n[Routage] dépanneur={res['need_depanneur']} | garantie={res['need_garantie']}")
+    print("\nRéponse finale :\n" + res["final"])
