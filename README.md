@@ -162,3 +162,63 @@ docker compose exec db psql -U maintidoc -d maintidoc -c "DROP TABLE IF EXISTS d
 ## Licence
 
 À définir (par exemple MIT).
+
+## Activité pratique n°5 — Service après-vente d'un distributeur (IA agentique)
+
+Système multi-agents pour un SAV : le client pose une question (avec éventuellement une photo ou une capture d'écran), l'orchestrateur répartit le travail entre deux agents spécialisés.
+
+### Architecture
+
+```
+Question + photo ──► Orchestrateur (LangGraph)
+                       │  1. décrit l'image (VLM qwen2.5vl)
+                       │  2. route : dépanneur / garantie / les deux
+                       ├──► Agent Dépanneur (LLM + ToolNode)
+                       │        └─► MCP (Streamable HTTP) ─► serveur MCP ─► @tool RAG multimodal
+                       │                                        └─► ChromaDB (embeddings texte bge-m3 + images CLIP) ◄─ PDF
+                       └──► Agent Vérificateur de garantie (LLM + ToolNode)
+                                └─► @tool vérification (base garanties.json)
+                       3. synthèse ─► réponse finale
+```
+
+| Fichier | Rôle |
+|---|---|
+| `sav/ingest_chroma.py` | Extraction du PDF (texte, tableaux, images, figures) et indexation dans ChromaDB |
+| `sav/rag.py` | Recherche multimodale (texte + images) exposée en `@tool` LangChain |
+| `sav/mcp_server.py` | Serveur MCP (FastMCP, Streamable HTTP) exposant l'outil `rag_multimodal` |
+| `sav/garantie.py` + `sav/data/garanties.json` | Outil de vérification de garantie par numéro de série |
+| `sav/agent_depanneur.py` | Agent LangGraph (LLM + ToolNode) dont les outils viennent du serveur MCP |
+| `sav/agent_garantie.py` | Agent LangGraph (LLM + ToolNode) avec l'outil de garantie |
+| `sav/orchestrateur.py` | Orchestrateur LangGraph : image, routage, appel des agents, synthèse |
+
+### Lancement
+
+```bash
+pip install -r requirements-sav.txt
+ollama pull qwen2.5:7b
+ollama pull qwen2.5vl:3b
+
+# 1. Indexer le PDF dans ChromaDB (une seule fois)
+python -m sav.ingest_chroma sav/data/attention_is_all_you_need.pdf
+
+# 2. Terminal 1 : serveur MCP (à laisser ouvert)
+python -m sav.mcp_server
+
+# 3. Terminal 2 : interface, mode « SAV agentique (orchestrateur) »
+streamlit run app.py
+```
+
+En ligne de commande : `python -m sav.orchestrateur "Mon SN-1001 est-il sous garantie ?"`
+(option `--image photo.png` pour joindre une image).
+
+### Exemples
+
+- *Combien de têtes d'attention utilise le Transformer, et mon SN-1001 est-il sous garantie ?* → les deux agents.
+- *Mon SN-1002 est-il sous garantie ?* → agent garantie seul (produit hors garantie).
+- *Quelle est la fonction d'activation du réseau feed-forward ?* → agent dépanneur seul.
+
+Numéros de série de test : SN-1001, SN-1002, SN-2001, SN-2002, SN-3001 (données fictives).
+
+### Limites connues
+
+Les modèles tournent en local (7B) : le routage est complété par des règles sûres (numéro de série, mot « garantie »), et chaque agent reçoit une requête ciblée pour limiter les erreurs.
