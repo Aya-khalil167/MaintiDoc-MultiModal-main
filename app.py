@@ -1,4 +1,4 @@
-import pathlib, tempfile
+import asyncio, os, pathlib, re, tempfile
 import streamlit as st
 import config as C
 import tools
@@ -59,6 +59,37 @@ def render_sources(sources):
             st.divider()
 
 
+SAV_MODE = "SAV agentique (orchestrateur)"
+
+
+def run_sav(question, photo):
+    """Appelle l'orchestrateur SAV (LangGraph) : dépanneur (MCP) + agent garantie."""
+    from sav.orchestrateur import ask as sav_ask   # import tardif : MaintiDoc marche même sans les dépendances SAV
+    img_path = None
+    if photo:
+        img_path = str(pathlib.Path(tempfile.gettempdir()) / photo.name)
+        pathlib.Path(img_path).write_bytes(photo.getvalue())
+    return asyncio.run(sav_ask(question, img_path))
+
+
+def render_sav(res):
+    """Détail du travail des agents (routage, image, réponse de chaque agent, figures)."""
+    called = [n for n, f in (("dépanneur", "need_depanneur"), ("garantie", "need_garantie")) if res.get(f)]
+    st.caption("Agents appelés par l'orchestrateur : " + (", ".join(called) or "aucun"))
+    if res.get("image_desc"):
+        with st.expander("Description de l'image (modèle de vision)"):
+            st.write(res["image_desc"])
+    if res.get("rep_depanneur"):
+        figs = re.findall(r"fichier : ([^\s)]+\.(?:png|jpg|jpeg))", res["rep_depanneur"])
+        for p in dict.fromkeys(f for f in figs if os.path.exists(f)):
+            st.image(p, caption=p, width=450)
+        with st.expander("Détail — agent dépanneur (RAG multimodal via MCP)"):
+            st.markdown(res["rep_depanneur"])
+    if res.get("rep_garantie"):
+        with st.expander("Détail — agent vérificateur de garantie"):
+            st.markdown(res["rep_garantie"])
+
+
 if "chat" not in st.session_state:
     st.session_state.chat = []
 
@@ -93,10 +124,15 @@ with st.sidebar:
 
     st.header("2. Mode")
     mode = st.radio(
-        "Pipeline", ["Agent LangChain", "RAG simple"],
+        "Pipeline", ["Agent LangChain", "RAG simple", SAV_MODE],
         help="Agent : le LLM choisit lui-même ses outils (texte, tableaux, figures, CLIP) "
-             "et peut enchaîner plusieurs recherches. RAG simple : recherche fixe puis une seule génération (plus rapide).",
+             "et peut enchaîner plusieurs recherches. RAG simple : recherche fixe puis une seule génération (plus rapide). "
+             "SAV agentique : orchestrateur LangGraph qui appelle l'agent dépanneur (RAG via serveur MCP, ChromaDB) "
+             "et l'agent vérificateur de garantie.",
     )
+    if mode == SAV_MODE:
+        st.caption("Nécessite le serveur MCP : `python -m sav.mcp_server` (autre terminal). "
+                   "Le sélecteur de document ne s'applique pas à ce mode.")
     st.caption(f"LLM : {C.LLM_MODEL} · VLM : {C.VLM_MODEL}")
     if st.button("Effacer la conversation"):
         st.session_state.chat = []
@@ -111,6 +147,8 @@ for m in st.session_state.chat:
         st.markdown(m["content"])
         if m.get("calls"):
             st.caption("Outils appelés : " + ", ".join(fmt_call(n, a) for n, a in m["calls"]))
+        if m.get("sav"):
+            render_sav(m["sav"])
         if m.get("show_figs") and m.get("sources"):
             render_figures(m["sources"])
         if m.get("sources"):
@@ -122,15 +160,26 @@ if q := st.chat_input("Posez votre question sur le document…"):
     with st.chat_message("user"):
         st.markdown(q)
     full_q = q
-    if photo:
+    if photo and mode != SAV_MODE:   # en mode SAV, l'orchestrateur décrit lui-même l'image
         p = pathlib.Path(tempfile.gettempdir()) / photo.name
         p.write_bytes(photo.getvalue())
         full_q += f"\n\n[Description automatique de la photo jointe : {describe_photo(str(p))}]"
         st.sidebar.image(photo)
     tools.SOURCES.clear()
+    sav_res = None
     with st.chat_message("assistant"):
         with st.spinner("Recherche…"):
-            if mode == "Agent LangChain":
+            if mode == SAV_MODE:
+                try:
+                    sav_res = run_sav(q, photo)
+                    ans = sav_res["final"]
+                    ans = re.sub(r"!\[[^\]]*\]\(fichier : [^)]*\)", "", ans).strip()
+                    calls = [(n, {}) for n, f in (("agent_depanneur", "need_depanneur"), ("agent_garantie", "need_garantie")) if sav_res.get(f)]
+                except Exception as e:
+                    sav_res, calls = None, []
+                    ans = (f"Erreur SAV : {e}\n\nVérifiez qu'Ollama est ouvert et que le serveur MCP tourne "
+                           "(`python -m sav.mcp_server`).")
+            elif mode == "Agent LangChain":
                 ans, calls = ask(get_agent(), history, full_q)
                 if not calls:  # l'agent a répondu sans chercher : réponse non fondée -> recherche forcée
                     tools.SOURCES.clear()
@@ -143,8 +192,12 @@ if q := st.chat_input("Posez votre question sur le document…"):
             st.caption("Outils appelés : " + ", ".join(fmt_call(n, a) for n, a in calls))
         sources = list(tools.SOURCES)
         show_figs = any(w in q.lower() for w in FIG_WORDS)
-        if show_figs:
-            render_figures(sources)
-        render_sources(sources)
+        if sav_res:
+            render_sav(sav_res)
+        else:
+            if show_figs:
+                render_figures(sources)
+            if mode != SAV_MODE:
+                render_sources(sources)
     st.session_state.chat.append({"role": "assistant", "content": ans, "calls": calls,
-                                  "sources": sources, "show_figs": show_figs})
+                                  "sources": sources, "show_figs": show_figs, "sav": sav_res})
