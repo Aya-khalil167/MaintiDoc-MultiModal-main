@@ -1,0 +1,74 @@
+{
+  "scores": {
+    "json_valide": 1.0,
+    "categorie": 0.5714285714285714,
+    "priorite": 0.2857142857142857,
+    "bloquant": 0.8571428571428571,
+    "exact": 0.14285714285714285
+  },
+  "details": [
+    {
+      "tache": "Ajouter la pagination sur la liste des commandes",
+      "attendu": {
+        "categorie": "developpement",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "reponse": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"description\": \"Ajouter la pagination sur la liste des commandes\"\n}\n```"
+    },
+    {
+      "tache": "L'application plante au démarrage sur Android 14",
+      "attendu": {
+        "categorie": "bug",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "reponse": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```"
+    },
+    {
+      "tache": "Rédiger le compte rendu de la réunion d'hier",
+      "attendu": {
+        "categorie": "redaction",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "reponse": "```json\n{\n  \"categorie\": \"redaction\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```"
+    },
+    {
+      "tache": "Comparer les ventes par région sur les douze derniers mois",
+      "attendu": {
+        "categorie": "analyse_donnees",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "reponse": "```json\n{\n  \"categorie\": \"analyse_donnees\",\n  \"priorite\": \"haute\",\n  \"bloquant\": false,\n  \"description\": \"Comparer les ventes par région sur les douze derniers mois\"\n}\n```"
+    },
+    {
+      "tache": "Déclarer les notes de frais du déplacement à Lyon",
+      "attendu": {
+        "categorie": "administratif",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "reponse": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```"
+    },
+    {
+      "tache": "Un client demande un remboursement pour une commande arrivée endommagée",
+      "attendu": {
+        "categorie": "support_client",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "reponse": "{\n  \"categorie\": \"support_client\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}"
+    },
+    {
+      "tache": "Quel est le meilleur restaurant près de la gare ?",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "reponse": "{\n  \"categorie\": \"reunion\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"description\": \"Recherche d'un restaurant pour une réunion prochaine à proximité de la gare.\"\n}"
+    }
+  ]
+}

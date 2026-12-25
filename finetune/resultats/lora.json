@@ -1,0 +1,74 @@
+{
+  "scores": {
+    "json_valide": 1.0,
+    "categorie": 1.0,
+    "priorite": 0.7142857142857143,
+    "bloquant": 0.7142857142857143,
+    "exact": 0.7142857142857143
+  },
+  "details": [
+    {
+      "tache": "Ajouter la pagination sur la liste des commandes",
+      "attendu": {
+        "categorie": "developpement",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "reponse": "{\"categorie\": \"developpement\", \"priorite\": \"moyenne\", \"bloquant\": false}"
+    },
+    {
+      "tache": "L'application plante au démarrage sur Android 14",
+      "attendu": {
+        "categorie": "bug",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "reponse": "{\"categorie\": \"bug\", \"priorite\": \"basse\", \"bloquant\": false}"
+    },
+    {
+      "tache": "Rédiger le compte rendu de la réunion d'hier",
+      "attendu": {
+        "categorie": "redaction",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "reponse": "{\"categorie\": \"redaction\", \"priorite\": \"moyenne\", \"bloquant\": false}"
+    },
+    {
+      "tache": "Comparer les ventes par région sur les douze derniers mois",
+      "attendu": {
+        "categorie": "analyse_donnees",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "reponse": "{\"categorie\": \"analyse_donnees\", \"priorite\": \"moyenne\", \"bloquant\": false}"
+    },
+    {
+      "tache": "Déclarer les notes de frais du déplacement à Lyon",
+      "attendu": {
+        "categorie": "administratif",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "reponse": "{\"categorie\": \"administratif\", \"priorite\": \"basse\", \"bloquant\": false}"
+    },
+    {
+      "tache": "Un client demande un remboursement pour une commande arrivée endommagée",
+      "attendu": {
+        "categorie": "support_client",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "reponse": "{\"categorie\": \"support_client\", \"priorite\": \"moyenne\", \"bloquant\": true}"
+    },
+    {
+      "tache": "Quel est le meilleur restaurant près de la gare ?",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "reponse": "{\"categorie\": \"autre\", \"priorite\": \"basse\", \"bloquant\": false}"
+    }
+  ]
+}
