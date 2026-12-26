@@ -22,7 +22,8 @@ ROUTER_PROMPT = (
     "(et la description de l'image si elle existe) et réponds UNIQUEMENT en JSON : "
     '{"depanneur": true/false, "garantie": true/false}\n'
     "- depanneur = true si la demande contient un problème ou une question technique "
-    "(panne, erreur, fonctionnement, réparation, explication).\n"
+    "(panne, erreur, fonctionnement, réparation, explication), l'historique des interventions "
+    "ou un ticket de maintenance.\n"
     "- garantie = true si le client parle de garantie, de couverture, de réparation gratuite "
     "ou donne un numéro de série."
 )
@@ -31,7 +32,9 @@ SYNTH_PROMPT = (
     "Tu es l'agent orchestrateur d'un SAV. Rédige la réponse finale au client à partir "
     "des résultats des agents ci-dessous. Garde les faits, les chiffres, les sources "
     "[fichier p.N] et les chemins d'images tels quels ; n'invente rien. "
-        "Pour la garantie, recopie EXACTEMENT le statut donné par l'agent garantie ; "
+    "Si un brouillon de ticket a été préparé, indique qu'il est en attente de validation humaine "
+    "(panneau « Tickets de maintenance »). "
+    "Pour la garantie, recopie EXACTEMENT le statut donné par l'agent garantie ; "
     "s'il n'y en a pas, ne dis rien sur la garantie. Ne contredis jamais un résultat. "
     "Réponds dans la langue du client, de façon structurée et concise."
 )
@@ -92,7 +95,8 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
         except Exception:
             d = {}
         garantie_needed = bool(d.get("garantie")) or bool(SN_RE.search(req)) or "garantie" in req.lower()
-        depanneur_needed = bool(d.get("depanneur"))
+        depanneur_needed = bool(d.get("depanneur")) or any(
+            m in req.lower() for m in ("ticket", "historique", "intervention"))
         if not depanneur_needed and not garantie_needed:
             depanneur_needed = True  # par défaut : question technique
         return {"need_depanneur": depanneur_needed, "need_garantie": garantie_needed}
@@ -106,7 +110,7 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
 
     def after_depanneur(s: SAVState):
         return "garantie" if s["need_garantie"] else "synthese"
-   
+
     async def node_garantie(s: SAVState):
         m = SN_RE.search(full_request(s))
         # requête ciblée : seulement la vérification de garantie (évite de mélanger avec la question technique)
@@ -114,6 +118,7 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
                else "Le client demande une vérification de garantie mais n'a pas fourni de numéro de série.")
         r = await garantie.ainvoke({"messages": [HumanMessage(content=req)]})
         return {"rep_garantie": _text(r["messages"][-1].content)}
+
     def node_synthese(s: SAVState):
         parts = [f"Demande du client : {full_request(s)}"]
         if s.get("rep_depanneur"):
