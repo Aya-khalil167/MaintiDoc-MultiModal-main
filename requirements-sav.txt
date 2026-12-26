@@ -4,3 +4,7 @@ langchain-ollama
 langchain-mcp-adapters
 mcp
 chromadb
+torch
+transformers>=5.0,<6
+peft>=0.17
+accelerate
