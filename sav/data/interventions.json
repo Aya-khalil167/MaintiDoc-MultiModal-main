@@ -1,0 +1,9 @@
+[
+  {"numero_serie": "SN-1001", "date": "2025-09-12", "type": "maintenance préventive", "description": "Nettoyage du circuit de distribution et contrôle des capteurs", "technicien": "Y. Amrani", "statut": "terminée"},
+  {"numero_serie": "SN-1001", "date": "2026-02-03", "type": "dépannage", "description": "Erreur E42 : capteur de niveau remplacé", "technicien": "S. Bennani", "statut": "terminée"},
+  {"numero_serie": "SN-1002", "date": "2024-03-18", "type": "dépannage", "description": "Moteur de distribution bloqué, remplacement du moteur", "technicien": "Y. Amrani", "statut": "terminée"},
+  {"numero_serie": "SN-1002", "date": "2025-11-20", "type": "dépannage", "description": "Fuite d'eau au niveau de la pompe, joint remplacé", "technicien": "S. Bennani", "statut": "terminée"},
+  {"numero_serie": "SN-2001", "date": "2026-06-30", "type": "installation", "description": "Installation et mise en service du distributeur X300", "technicien": "K. Idrissi", "statut": "terminée"},
+  {"numero_serie": "SN-2002", "date": "2025-04-08", "type": "maintenance préventive", "description": "Mise à jour du firmware et calibrage du monnayeur", "technicien": "K. Idrissi", "statut": "terminée"},
+  {"numero_serie": "SN-3001", "date": "2025-01-14", "type": "dépannage", "description": "Écran tactile non réactif, écran remplacé", "technicien": "S. Bennani", "statut": "terminée"}
+]
