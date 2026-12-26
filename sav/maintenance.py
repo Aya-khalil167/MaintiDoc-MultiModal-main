@@ -78,11 +78,17 @@ def lister_tickets(statut: str | None = None) -> list[dict]:
     return [t for t in _charger_tickets() if statut is None or t["statut"] == statut]
 
 
-def decider_ticket(ticket_id: str, accepte: bool) -> dict | None:
-    """Décision HUMAINE : valide ou refuse un ticket en attente. Renvoie None si introuvable ou déjà traité."""
+def decider_ticket(ticket_id: str, accepte: bool, corrections: dict | None = None) -> dict | None:
+    """Décision HUMAINE : valide (avec corrections éventuelles) ou refuse un ticket en attente.
+    Renvoie None si le ticket est introuvable ou déjà traité. Les corrections sont tracées."""
     tickets = _charger_tickets()
     for t in tickets:
         if t["id"] == ticket_id and t["statut"] == EN_ATTENTE:
+            if accepte and corrections:
+                for cle in ("categorie", "priorite", "bloquant"):
+                    if cle in corrections and corrections[cle] != t[cle]:
+                        t.setdefault("corrections_humaines", {})[cle] = {"avant": t[cle], "apres": corrections[cle]}
+                        t[cle] = corrections[cle]
             t["statut"] = VALIDE if accepte else REFUSE
             t["decide_le"] = datetime.now().isoformat(timespec="seconds")
             _sauver_tickets(tickets)
