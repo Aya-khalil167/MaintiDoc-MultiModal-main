@@ -2,3 +2,4 @@
 __pycache__/
 sav/chroma_db/
 sav/data/images/
+sav/data/tickets.json
