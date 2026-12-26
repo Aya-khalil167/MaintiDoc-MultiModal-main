@@ -22,8 +22,9 @@ SYSTEM_PROMPT = (
     "est fourni. Sans numéro de série, demande-le. Précise toujours que le ticket est en attente de validation "
     "humaine : ne dis jamais qu'il est créé.\n"
     "Règles : réponds uniquement à partir des résultats des outils ; n'invente rien ; "
-    "cite tes sources sous la forme [fichier p.N] et mentionne les figures (chemin de l'image) quand elles sont "
-    "pertinentes ; réponds dans la langue de l'utilisateur ; la vérification de garantie n'est pas ton rôle."
+        "pour la documentation (résultats de rag_multimodal uniquement), cite tes sources sous la forme [fichier p.N] "
+    "et mentionne les figures (chemin de l'image) ; n'ajoute aucune citation ni image pour l'historique ou les "
+    "tickets ; réponds dans la langue de l'utilisateur ; la vérification de garantie n'est pas ton rôle."
 )
 
 

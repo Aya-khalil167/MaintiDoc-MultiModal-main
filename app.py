@@ -173,7 +173,7 @@ if q := st.chat_input("Posez votre question sur le document…"):
                 try:
                     sav_res = run_sav(q, photo)
                     ans = sav_res["final"]
-                    ans = re.sub(r"!\[[^\]]*\]\(fichier : [^)]*\)", "", ans).strip()
+                    ans = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", ans).strip()
                     calls = [(n, {}) for n, f in (("agent_depanneur", "need_depanneur"), ("agent_garantie", "need_garantie")) if sav_res.get(f)]
                 except Exception as e:
                     sav_res, calls = None, []
