@@ -222,3 +222,72 @@ Numéros de série de test : SN-1001, SN-1002, SN-2001, SN-2002, SN-3001 (donné
 ### Limites connues
 
 Les modèles tournent en local (7B) : le routage est complété par des règles sûres (numéro de série, mot « garantie »), et chaque agent reçoit une requête ciblée pour limiter les erreurs.
+
+## Activité pratique n°6 — Fine-tuning LoRA intégré au SAV
+
+Le modèle **Qwen2.5-1.5B-Instruct** est adapté par fine-tuning LoRA à la classification de tickets : à partir d'une description libre, il produit un JSON `{"categorie", "priorite", "bloquant"}`. Il est ensuite **utilisé dans le SAV** pour préparer les tickets de maintenance.
+
+### Contenu du dossier `finetune/`
+
+| Fichier | Rôle |
+|---|---|
+| `data/train.jsonl`, `data/val.jsonl` | 24 exemples d'entraînement, 7 de validation |
+| `commun.py` | Configuration et évaluation partagées |
+| `01_evaluation_base.py` | Étape 1 : évaluation du modèle de base |
+| `02_entrainement_lora.py` | Étape 2 : entraînement LoRA et sauvegarde de l'adaptateur |
+| `03_evaluation_adapte.py` | Étape 3 : rechargement de l'adaptateur et comparaison |
+| `04_fusion.py` | Étape 4 : fusion de l'adaptateur avec le modèle de base |
+| `colab.ipynb` | Exécution sur Google Colab (GPU T4) |
+| `resultats/` | Scores avant/après, courbe de loss |
+
+### Résultats (7 exemples de validation, GPU Tesla T4)
+
+| Critère | Base | Après LoRA |
+|---|---|---|
+| json_valide | 100 % | 100 % |
+| categorie | 57 % | 100 % |
+| priorite | 29 % | 71 % |
+| bloquant | 86 % | 71 % |
+| correspondance exacte | 14 % | 71 % |
+
+Le gain porte sur le choix des valeurs (catégorie, priorité), pas sur le format. Le champ `bloquant` recule d'un seul exemple sur 7 : l'échantillon est trop petit pour conclure.
+
+### Intégration dans le SAV
+
+```
+Orchestrateur ──► Agent Dépanneur (LLM + ToolNode) ──► MCP (Streamable HTTP) ──► serveur MCP
+                                                                                   ├─ rag_multimodal ──► ChromaDB
+                                                                                   ├─ historique_equipement ──► interventions.json
+                                                                                   └─ preparer_ticket_maintenance
+                                                                                          └─► modèle fine-tuné (LoRA) : catégorie, priorité, bloquant
+                                                                                                   │ brouillon « en attente de validation »
+                                                                                                   ▼
+                                                                              Interface Streamlit : l'HUMAIN valide, corrige ou refuse
+```
+
+| Fichier | Rôle |
+|---|---|
+| `sav/ticket_classifier.py` | Charge le modèle de base + l'adaptateur LoRA ; outil `classer_ticket` |
+| `sav/maintenance.py` | Historique des interventions, brouillons de tickets, décision humaine tracée |
+| `sav/data/interventions.json` | Historique fictif des interventions par numéro de série |
+| `sav/mcp_server.py` | Expose `rag_multimodal`, `historique_equipement`, `preparer_ticket_maintenance` |
+
+**Validation humaine :** l'agent ne peut que préparer un brouillon (`en_attente_validation`). La validation, la correction et le refus se font avec des boutons dans le panneau « Tickets de maintenance » de l'interface ; aucune fonction de validation n'est exposée à l'agent. Les corrections humaines (valeur avant/après) sont enregistrées dans `sav/data/tickets.json` (non versionné).
+
+### Mise en place de l'adaptateur
+
+L'adaptateur LoRA (environ 74 Mo) n'est pas versionné (`finetune/.gitignore`). Pour le régénérer : exécuter `finetune/colab.ipynb` sur Colab (GPU T4), télécharger `adaptateur/` et le placer dans `finetune/adaptateur/`.
+
+```bash
+pip install -r requirements-sav.txt     # inclut torch, transformers, peft
+python -m sav.ticket_classifier "Le distributeur est à l'arrêt, plus aucune boisson ne sort"
+```
+
+Exemple dans l'interface (mode « SAV agentique ») :
+*« Consulte l'historique de SN-1001 et prépare un ticket : le distributeur est à l'arrêt, plus aucune boisson ne sort »*
+
+### Limites connues
+
+- Le modèle fine-tuné n'a vu que 24 exemples génériques de gestion de tâches : sa priorité est correcte dans 71 % des cas sur la validation. D'où la validation et la correction humaines des tickets.
+- Pistes d'amélioration : plus d'exemples d'entraînement orientés maintenance (surtout `priorite` et `bloquant`) et un jeu de test distinct de la validation.
+- Non réalisé : client Telegram/Discord, API FastAPI avec authentification, déploiement Docker Compose complet.
