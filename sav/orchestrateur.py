@@ -35,10 +35,11 @@ SYNTH_PROMPT = (
     "Si un brouillon de ticket a été préparé, indique qu'il est en attente de validation humaine "
     "(panneau « Tickets de maintenance »). "
     "Pour la garantie, recopie EXACTEMENT le statut donné par l'agent garantie ; "
-    "s'il n'y en a pas, ne dis rien sur la garantie. Ne contredis jamais un résultat. "
+    "s'il n'y en a pas, ne dis rien sur la garantie. "
+    "Ne contredis jamais un résultat et n'ajoute aucune promesse ni information absente des résultats "
+    "(par exemple l'envoi d'un technicien). "
     "Réponds dans la langue du client, de façon structurée et concise."
 )
-
 
 class SAVState(TypedDict, total=False):
     question: str
