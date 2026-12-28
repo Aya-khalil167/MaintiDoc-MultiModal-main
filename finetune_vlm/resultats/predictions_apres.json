@@ -1,0 +1,3218 @@
+[
+ {
+  "image": "images/facture_00093.jpg",
+  "target": {
+   "numero": "FAC-2025-00093",
+   "date": "2025-08-06",
+   "date_echeance": "2025-10-05",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Distribution SARL",
+    "adresse": "206, avenue des Cèdres",
+    "ville": "Marrakech"
+   },
+   "client": {
+    "nom": "Kenzia Digital SARL",
+    "adresse": "127, rue des Jardins",
+    "ville": "Oujda"
+   },
+   "lignes": [
+    {
+     "designation": "Souris optique",
+     "quantite": 1,
+     "prix_unitaire_ht": 93.1,
+     "montant_ht": 93.1
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 6,
+     "prix_unitaire_ht": 739.2,
+     "montant_ht": 4435.2
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 8,
+     "prix_unitaire_ht": 186.45,
+     "montant_ht": 1491.6
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 8,
+     "prix_unitaire_ht": 1407.6,
+     "montant_ht": 11260.8
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 3,
+     "prix_unitaire_ht": 500.25,
+     "montant_ht": 1500.75
+    }
+   ],
+   "total_ht": 18781.45,
+   "taux_tva": 20,
+   "montant_tva": 3756.29,
+   "total_ttc": 22537.74
+  },
+  "brut": "{\"numero\":\"FAC-2025-00093\",\"date\":\"2025-08-06\",\"date_echeance\":\"2025-10-05\",\"mode_paiement\":\"Espèces\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Tazira Distribution SARL\",\"adresse\":\"206, avenue des Cèdres\",\"ville\":\"Marrakech\"},\"client\":{\"nom\":\"Kenzia Digital SARL\",\"adresse\":\"127, rue des Jardins\",\"ville\":\"Oujda\"},\"lignes\":[{\"designation\":\"Souris optique\",\"quantite\":1,\"prix_unitaire_ht\":93.1,\"montant_ht\":93.1},{\"designation\":\"Disque SSD 1 To\",\"quantite\":6,\"prix_unitaire_ht\":739.2,\"montant_ht\":4435.2},{\"designation\":\"Adaptateur USB-C\",\"quantite\":8,\"prix_unitaire_ht\":186.45,\"montant_ht\":1491.6},{\"designation\":\"Écran 24 pouces\",\"quantite\":8,\"prix_unitaire_ht\":1407.6,\"montant_ht\":11260.8},{\"designation\":\"Cartouche de toner\",\"quantite\":3,\"prix_unitaire_ht\":500.25,\"montant_ht\":1500.75}],\"total_ht\":18781.45,\"taux_tva\":20,\"montant_tva\":3756.29,\"total_ttc\":22537.74}",
+  "prediction": {
+   "numero": "FAC-2025-00093",
+   "date": "2025-08-06",
+   "date_echeance": "2025-10-05",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Distribution SARL",
+    "adresse": "206, avenue des Cèdres",
+    "ville": "Marrakech"
+   },
+   "client": {
+    "nom": "Kenzia Digital SARL",
+    "adresse": "127, rue des Jardins",
+    "ville": "Oujda"
+   },
+   "lignes": [
+    {
+     "designation": "Souris optique",
+     "quantite": 1,
+     "prix_unitaire_ht": 93.1,
+     "montant_ht": 93.1
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 6,
+     "prix_unitaire_ht": 739.2,
+     "montant_ht": 4435.2
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 8,
+     "prix_unitaire_ht": 186.45,
+     "montant_ht": 1491.6
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 8,
+     "prix_unitaire_ht": 1407.6,
+     "montant_ht": 11260.8
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 3,
+     "prix_unitaire_ht": 500.25,
+     "montant_ht": 1500.75
+    }
+   ],
+   "total_ht": 18781.45,
+   "taux_tva": 20,
+   "montant_tva": 3756.29,
+   "total_ttc": 22537.74
+  }
+ },
+ {
+  "image": "images/facture_00109.jpg",
+  "target": {
+   "numero": "FAC-2026-00109",
+   "date": "2026-09-28",
+   "date_echeance": "2026-10-28",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Conseil SARL",
+    "adresse": "5, rue des Oliviers",
+    "ville": "Safi"
+   },
+   "client": {
+    "nom": "Solvia Solutions SARL",
+    "adresse": "75, rue des Jardins",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Imprimante laser",
+     "quantite": 6,
+     "prix_unitaire_ht": 1971.2,
+     "montant_ht": 11827.2
+    },
+    {
+     "designation": "Câble réseau 5 m",
+     "quantite": 5,
+     "prix_unitaire_ht": 39.2,
+     "montant_ht": 196.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 10,
+     "prix_unitaire_ht": 250.95,
+     "montant_ht": 2509.5
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 3,
+     "prix_unitaire_ht": 350.3,
+     "montant_ht": 1050.9
+    }
+   ],
+   "total_ht": 15583.6,
+   "taux_tva": 20,
+   "montant_tva": 3116.72,
+   "total_ttc": 18700.32
+  },
+  "brut": "{\"numero\":\"FAC-2026-00109\",\"date\":\"2026-09-28\",\"date_echeance\":\"2026-10-28\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Kenzia Conseil SARL\",\"adresse\":\"5, rue des Oliviers\",\"ville\":\"Safi\"},\"client\":{\"nom\":\"Solvia Solutions SARL\",\"adresse\":\"75, rue des Jardins\",\"ville\":\"Casablanca\"},\"lignes\":[{\"designation\":\"Imprimante laser\",\"quantite\":6,\"prix_unitaire_ht\":1971.2,\"montant_ht\":11827.2},{\"designation\":\"Câble réseau 5 m\",\"quantite\":5,\"prix_unitaire_ht\":39.2,\"montant_ht\":196.0},{\"designation\":\"Support pour ordinateur\",\"quantite\":10,\"prix_unitaire_ht\":250.95,\"montant_ht\":2509.5},{\"designation\":\"Casque USB\",\"quantite\":3,\"prix_unitaire_ht\":350.3,\"montant_ht\":1050.9}],\"total_ht\":15583.6,\"taux_tva\":20,\"montant_tva\":3116.72,\"total_ttc\":18700.32}",
+  "prediction": {
+   "numero": "FAC-2026-00109",
+   "date": "2026-09-28",
+   "date_echeance": "2026-10-28",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Conseil SARL",
+    "adresse": "5, rue des Oliviers",
+    "ville": "Safi"
+   },
+   "client": {
+    "nom": "Solvia Solutions SARL",
+    "adresse": "75, rue des Jardins",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Imprimante laser",
+     "quantite": 6,
+     "prix_unitaire_ht": 1971.2,
+     "montant_ht": 11827.2
+    },
+    {
+     "designation": "Câble réseau 5 m",
+     "quantite": 5,
+     "prix_unitaire_ht": 39.2,
+     "montant_ht": 196.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 10,
+     "prix_unitaire_ht": 250.95,
+     "montant_ht": 2509.5
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 3,
+     "prix_unitaire_ht": 350.3,
+     "montant_ht": 1050.9
+    }
+   ],
+   "total_ht": 15583.6,
+   "taux_tva": 20,
+   "montant_tva": 3116.72,
+   "total_ttc": 18700.32
+  }
+ },
+ {
+  "image": "images/facture_00176.jpg",
+  "target": {
+   "numero": "FAC-2026-00176",
+   "date": "2026-08-31",
+   "date_echeance": "2026-10-15",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Zelvia Bureau SARL",
+    "adresse": "276, rue des Oliviers",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Kenzia Services SARL",
+    "adresse": "45, boulevard des Arts",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Souris optique",
+     "quantite": 6,
+     "prix_unitaire_ht": 77.9,
+     "montant_ht": 467.4
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 12,
+     "prix_unitaire_ht": 116.55,
+     "montant_ht": 1398.6
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 10,
+     "prix_unitaire_ht": 135.3,
+     "montant_ht": 1353.0
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 6,
+     "prix_unitaire_ht": 57.78,
+     "montant_ht": 346.68
+    }
+   ],
+   "total_ht": 3565.68,
+   "taux_tva": 20,
+   "montant_tva": 713.14,
+   "total_ttc": 4278.82
+  },
+  "brut": "{\"numero\":\"FAC-2026-00176\",\"date\":\"2026-08-31\",\"date_echeance\":\"2026-10-15\",\"mode_paiement\":\"Espèces\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Zelvia Bureau SARL\",\"adresse\":\"276, rue des Oliviers\",\"ville\":\"Oujda\"},\"client\":{\"nom\":\"Kenzia Services SARL\",\"adresse\":\"45, boulevard des Arts\",\"ville\":\"Rabat\"},\"lignes\":[{\"designation\":\"Souris optique\",\"quantite\":6,\"prix_unitaire_ht\":77.9,\"montant_ht\":467.4},{\"designation\":\"Clé USB 64 Go\",\"quantite\":12,\"prix_unitaire_ht\":116.55,\"montant_ht\":1398.6},{\"designation\":\"Adaptateur USB-C\",\"quantite\":10,\"prix_unitaire_ht\":135.3,\"montant_ht\":1353.0},{\"designation\":\"Ramette de papier A4\",\"quantite\":6,\"prix_unitaire_ht\":57.78,\"montant_ht\":346.68}],\"total_ht\":3565.68,\"taux_tva\":20,\"montant_tva\":713.14,\"total_ttc\":4278.82}",
+  "prediction": {
+   "numero": "FAC-2026-00176",
+   "date": "2026-08-31",
+   "date_echeance": "2026-10-15",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Zelvia Bureau SARL",
+    "adresse": "276, rue des Oliviers",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Kenzia Services SARL",
+    "adresse": "45, boulevard des Arts",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Souris optique",
+     "quantite": 6,
+     "prix_unitaire_ht": 77.9,
+     "montant_ht": 467.4
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 12,
+     "prix_unitaire_ht": 116.55,
+     "montant_ht": 1398.6
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 10,
+     "prix_unitaire_ht": 135.3,
+     "montant_ht": 1353.0
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 6,
+     "prix_unitaire_ht": 57.78,
+     "montant_ht": 346.68
+    }
+   ],
+   "total_ht": 3565.68,
+   "taux_tva": 20,
+   "montant_tva": 713.14,
+   "total_ttc": 4278.82
+  }
+ },
+ {
+  "image": "images/facture_00281.jpg",
+  "target": {
+   "numero": "FAC-2025-00281",
+   "date": "2025-11-20",
+   "date_echeance": "2026-01-04",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Solutions SARL",
+    "adresse": "186, boulevard des Arts",
+    "ville": "Marrakech"
+   },
+   "client": {
+    "nom": "Kenzia Services SARL",
+    "adresse": "240, rue des Jardins",
+    "ville": "Kénitra"
+   },
+   "lignes": [
+    {
+     "designation": "Station d’accueil",
+     "quantite": 9,
+     "prix_unitaire_ht": 1138.5,
+     "montant_ht": 10246.5
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 10,
+     "prix_unitaire_ht": 985.6,
+     "montant_ht": 9856.0
+    },
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 7,
+     "prix_unitaire_ht": 322.05,
+     "montant_ht": 2254.35
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 12,
+     "prix_unitaire_ht": 495.9,
+     "montant_ht": 5950.8
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 7,
+     "prix_unitaire_ht": 2150.4,
+     "montant_ht": 15052.8
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 8,
+     "prix_unitaire_ht": 105.45,
+     "montant_ht": 843.6
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 9,
+     "prix_unitaire_ht": 1377.0,
+     "montant_ht": 12393.0
+    }
+   ],
+   "total_ht": 56597.05,
+   "taux_tva": 20,
+   "montant_tva": 11319.41,
+   "total_ttc": 67916.46
+  },
+  "brut": "{\"numero\":\"FAC-2025-00281\",\"date\":\"2025-11-20\",\"date_echeance\":\"2026-01-04\",\"mode_paiement\":\"Espèces\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Kenzia Solutions SARL\",\"adresse\":\"186, boulevard des Arts\",\"ville\":\"Marrakech\"},\"client\":{\"nom\":\"Kenzia Services SARL\",\"adresse\":\"240, rue des Jardins\",\"ville\":\"Kénitra\"},\"lignes\":[{\"designation\":\"Station d’accueil\",\"quantite\":9,\"prix_unitaire_ht\":138.5,\"montant_ht\":10246.5},{\"designation\":\"Disque SSD 1 To\",\"quantite\":10,\"prix_unitaire_ht\":985.6,\"montant_ht\":9856.0},{\"designation\":\"Sacoche 15 pouces\",\"quantite\":7,\"prix_unitaire_ht\":322.05,\"montant_ht\":2254.35},{\"designation\":\"Cartouche de toner\",\"quantite\":12,\"prix_unitaire_ht\":495.9,\"montant_ht\":5950.8},{\"designation\":\"Imprimante laser\",\"quantite\":7,\"prix_unitaire_ht\":2150.4,\"montant_ht\":15052.8},{\"designation\":\"Souris optique\",\"quantite\":8,\"prix_unitaire_ht\":105.45,\"montant_ht\":843.6},{\"designation\":\"Écran 24 pouces\",\"quantite\":9,\"prix_unitaire_ht\":1377.0,\"montant_ht\":12393.0}],\"total_ht\":56597.05,\"taux_tva\":20,\"montant_tva\":11319.41,\"total_ttc\":67916.46}",
+  "prediction": {
+   "numero": "FAC-2025-00281",
+   "date": "2025-11-20",
+   "date_echeance": "2026-01-04",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Solutions SARL",
+    "adresse": "186, boulevard des Arts",
+    "ville": "Marrakech"
+   },
+   "client": {
+    "nom": "Kenzia Services SARL",
+    "adresse": "240, rue des Jardins",
+    "ville": "Kénitra"
+   },
+   "lignes": [
+    {
+     "designation": "Station d’accueil",
+     "quantite": 9,
+     "prix_unitaire_ht": 138.5,
+     "montant_ht": 10246.5
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 10,
+     "prix_unitaire_ht": 985.6,
+     "montant_ht": 9856.0
+    },
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 7,
+     "prix_unitaire_ht": 322.05,
+     "montant_ht": 2254.35
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 12,
+     "prix_unitaire_ht": 495.9,
+     "montant_ht": 5950.8
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 7,
+     "prix_unitaire_ht": 2150.4,
+     "montant_ht": 15052.8
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 8,
+     "prix_unitaire_ht": 105.45,
+     "montant_ht": 843.6
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 9,
+     "prix_unitaire_ht": 1377.0,
+     "montant_ht": 12393.0
+    }
+   ],
+   "total_ht": 56597.05,
+   "taux_tva": 20,
+   "montant_tva": 11319.41,
+   "total_ttc": 67916.46
+  }
+ },
+ {
+  "image": "images/facture_00070.jpg",
+  "target": {
+   "numero": "FAC-2026-00070",
+   "date": "2026-03-12",
+   "date_echeance": "2026-04-11",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Conseil SARL",
+    "adresse": "294, rue des Jardins",
+    "ville": "Tanger"
+   },
+   "client": {
+    "nom": "Azurio Bureau SARL",
+    "adresse": "61, avenue des Cèdres",
+    "ville": "Oujda"
+   },
+   "lignes": [
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 2,
+     "prix_unitaire_ht": 1759.5,
+     "montant_ht": 3519.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 5,
+     "prix_unitaire_ht": 193.59,
+     "montant_ht": 967.95
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 5,
+     "prix_unitaire_ht": 230.1,
+     "montant_ht": 1150.5
+    },
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 4,
+     "prix_unitaire_ht": 245.1,
+     "montant_ht": 980.4
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 10,
+     "prix_unitaire_ht": 2531.2,
+     "montant_ht": 25312.0
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 2,
+     "prix_unitaire_ht": 135.3,
+     "montant_ht": 270.6
+    },
+    {
+     "designation": "Station d’accueil",
+     "quantite": 1,
+     "prix_unitaire_ht": 1196.0,
+     "montant_ht": 1196.0
+    }
+   ],
+   "total_ht": 33396.45,
+   "taux_tva": 20,
+   "montant_tva": 6679.29,
+   "total_ttc": 40075.74
+  },
+  "brut": "{\"numero\":\"FAC-2026-00070\",\"date\":\"2026-03-12\",\"date_echeance\":\"2026-04-11\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Melora Conseil SARL\",\"adresse\":\"294, rue des Jardins\",\"ville\":\"Tanger\"},\"client\":{\"nom\":\"Azurio Bureau SARL\",\"adresse\":\"61, avenue des Cèdres\",\"ville\":\"Oujda\"},\"lignes\":[{\"designation\":\"Écran 24 pouces\",\"quantite\":2,\"prix_unitaire_ht\":1759.5,\"montant_ht\":3519.0},{\"designation\":\"Support pour ordinateur\",\"quantite\":5,\"prix_unitaire_ht\":193.59,\"montant_ht\":967.95},{\"designation\":\"Clavier sans fil\",\"quantite\":5,\"prix_unitaire_ht\":230.1,\"montant_ht\":1150.5},{\"designation\":\"Sacoche 15 pouces\",\"quantite\":4,\"prix_unitaire_ht\":245.1,\"montant_ht\":980.4},{\"designation\":\"Imprimante laser\",\"quantite\":10,\"prix_unitaire_ht\":2531.2,\"montant_ht\":25312.0},{\"designation\":\"Adaptateur USB-C\",\"quantite\":2,\"prix_unitaire_ht\":135.3,\"montant_ht\":270.6},{\"designation\":\"Station d’accueil\",\"quantite\":1,\"prix_unitaire_ht\":1196.0,\"montant_ht\":1196.0}],\"total_ht\":33396.45,\"taux_tva\":20,\"montant_tva\":6679.29,\"total_ttc\":40075.74}",
+  "prediction": {
+   "numero": "FAC-2026-00070",
+   "date": "2026-03-12",
+   "date_echeance": "2026-04-11",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Conseil SARL",
+    "adresse": "294, rue des Jardins",
+    "ville": "Tanger"
+   },
+   "client": {
+    "nom": "Azurio Bureau SARL",
+    "adresse": "61, avenue des Cèdres",
+    "ville": "Oujda"
+   },
+   "lignes": [
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 2,
+     "prix_unitaire_ht": 1759.5,
+     "montant_ht": 3519.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 5,
+     "prix_unitaire_ht": 193.59,
+     "montant_ht": 967.95
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 5,
+     "prix_unitaire_ht": 230.1,
+     "montant_ht": 1150.5
+    },
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 4,
+     "prix_unitaire_ht": 245.1,
+     "montant_ht": 980.4
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 10,
+     "prix_unitaire_ht": 2531.2,
+     "montant_ht": 25312.0
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 2,
+     "prix_unitaire_ht": 135.3,
+     "montant_ht": 270.6
+    },
+    {
+     "designation": "Station d’accueil",
+     "quantite": 1,
+     "prix_unitaire_ht": 1196.0,
+     "montant_ht": 1196.0
+    }
+   ],
+   "total_ht": 33396.45,
+   "taux_tva": 20,
+   "montant_tva": 6679.29,
+   "total_ttc": 40075.74
+  }
+ },
+ {
+  "image": "images/facture_00082.jpg",
+  "target": {
+   "numero": "FAC-2025-00082",
+   "date": "2025-06-21",
+   "date_echeance": "2025-07-06",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Lumero Design SARL",
+    "adresse": "143, rue des Orangers",
+    "ville": "Marrakech"
+   },
+   "client": {
+    "nom": "Azurio Digital SARL",
+    "adresse": "173, avenue des Cèdres",
+    "ville": "Fès"
+   },
+   "lignes": [
+    {
+     "designation": "Station d’accueil",
+     "quantite": 10,
+     "prix_unitaire_ht": 977.5,
+     "montant_ht": 9775.0
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 6,
+     "prix_unitaire_ht": 418.7,
+     "montant_ht": 2512.2
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 3,
+     "prix_unitaire_ht": 67.8,
+     "montant_ht": 203.4
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 4,
+     "prix_unitaire_ht": 176.55,
+     "montant_ht": 706.2
+    }
+   ],
+   "total_ht": 13196.8,
+   "taux_tva": 20,
+   "montant_tva": 2639.36,
+   "total_ttc": 15836.16
+  },
+  "brut": "{\"numero\":\"FAC-2025-00082\",\"date\":\"2025-06-21\",\"date_echeance\":\"2025-07-06\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Lumero Design SARL\",\"adresse\":\"143, rue des Orangers\",\"ville\":\"Marrakech\"},\"client\":{\"nom\":\"Azurio Digital SARL\",\"adresse\":\"173, avenue des Cèdres\",\"ville\":\"Fès\"},\"lignes\":[{\"designation\":\"Station d’accueil\",\"quantite\":10,\"prix_unitaire_ht\":977.5,\"montant_ht\":9775.0},{\"designation\":\"Webcam HD\",\"quantite\":6,\"prix_unitaire_ht\":418.7,\"montant_ht\":2512.2},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":3,\"prix_unitaire_ht\":67.8,\"montant_ht\":203.4},{\"designation\":\"Adaptateur USB-C\",\"quantite\":4,\"prix_unitaire_ht\":176.55,\"montant_ht\":706.2}],\"total_ht\":13196.8,\"taux_tva\":20,\"montant_tva\":2639.36,\"total_ttc\":15836.16}",
+  "prediction": {
+   "numero": "FAC-2025-00082",
+   "date": "2025-06-21",
+   "date_echeance": "2025-07-06",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Lumero Design SARL",
+    "adresse": "143, rue des Orangers",
+    "ville": "Marrakech"
+   },
+   "client": {
+    "nom": "Azurio Digital SARL",
+    "adresse": "173, avenue des Cèdres",
+    "ville": "Fès"
+   },
+   "lignes": [
+    {
+     "designation": "Station d’accueil",
+     "quantite": 10,
+     "prix_unitaire_ht": 977.5,
+     "montant_ht": 9775.0
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 6,
+     "prix_unitaire_ht": 418.7,
+     "montant_ht": 2512.2
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 3,
+     "prix_unitaire_ht": 67.8,
+     "montant_ht": 203.4
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 4,
+     "prix_unitaire_ht": 176.55,
+     "montant_ht": 706.2
+    }
+   ],
+   "total_ht": 13196.8,
+   "taux_tva": 20,
+   "montant_tva": 2639.36,
+   "total_ttc": 15836.16
+  }
+ },
+ {
+  "image": "images/facture_00206.jpg",
+  "target": {
+   "numero": "FAC-2025-00206",
+   "date": "2025-02-09",
+   "date_echeance": "2025-04-10",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Design SARL",
+    "adresse": "246, rue des Oliviers",
+    "ville": "Kénitra"
+   },
+   "client": {
+    "nom": "Orvani Digital SARL",
+    "adresse": "37, avenue des Cèdres",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 1,
+     "prix_unitaire_ht": 118.65,
+     "montant_ht": 118.65
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 3,
+     "prix_unitaire_ht": 97.85,
+     "montant_ht": 293.55
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 1,
+     "prix_unitaire_ht": 344.1,
+     "montant_ht": 344.1
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 8,
+     "prix_unitaire_ht": 188.1,
+     "montant_ht": 1504.8
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 12,
+     "prix_unitaire_ht": 1530.0,
+     "montant_ht": 18360.0
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 7,
+     "prix_unitaire_ht": 71.4,
+     "montant_ht": 499.8
+    }
+   ],
+   "total_ht": 21120.9,
+   "taux_tva": 20,
+   "montant_tva": 4224.18,
+   "total_ttc": 25345.08
+  },
+  "brut": "{\"numero\":\"FAC-2025-00206\",\"date\":\"2025-02-09\",\"date_echeance\":\"2025-04-10\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Melora Design SARL\",\"adresse\":\"246, rue des Oliviers\",\"ville\":\"Kénitra\"},\"client\":{\"nom\":\"Orvani Digital SARL\",\"adresse\":\"37, avenue des Cèdres\",\"ville\":\"Casablanca\"},\"lignes\":[{\"designation\":\"Clé USB 64 Go\",\"quantite\":1,\"prix_unitaire_ht\":118.65,\"montant_ht\":118.65},{\"designation\":\"Souris optique\",\"quantite\":3,\"prix_unitaire_ht\":97.85,\"montant_ht\":293.55},{\"designation\":\"Casque USB\",\"quantite\":1,\"prix_unitaire_ht\":344.1,\"montant_ht\":344.1},{\"designation\":\"Adaptateur USB-C\",\"quantite\":8,\"prix_unitaire_ht\":188.1,\"montant_ht\":1504.8},{\"designation\":\"Écran 24 pouces\",\"quantite\":12,\"prix_unitaire_ht\":1530.0,\"montant_ht\":18360.0},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":7,\"prix_unitaire_ht\":71.4,\"montant_ht\":499.8}],\"total_ht\":21120.9,\"taux_tva\":20,\"montant_tva\":4224.18,\"total_ttc\":25345.08}",
+  "prediction": {
+   "numero": "FAC-2025-00206",
+   "date": "2025-02-09",
+   "date_echeance": "2025-04-10",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Design SARL",
+    "adresse": "246, rue des Oliviers",
+    "ville": "Kénitra"
+   },
+   "client": {
+    "nom": "Orvani Digital SARL",
+    "adresse": "37, avenue des Cèdres",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 1,
+     "prix_unitaire_ht": 118.65,
+     "montant_ht": 118.65
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 3,
+     "prix_unitaire_ht": 97.85,
+     "montant_ht": 293.55
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 1,
+     "prix_unitaire_ht": 344.1,
+     "montant_ht": 344.1
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 8,
+     "prix_unitaire_ht": 188.1,
+     "montant_ht": 1504.8
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 12,
+     "prix_unitaire_ht": 1530.0,
+     "montant_ht": 18360.0
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 7,
+     "prix_unitaire_ht": 71.4,
+     "montant_ht": 499.8
+    }
+   ],
+   "total_ht": 21120.9,
+   "taux_tva": 20,
+   "montant_tva": 4224.18,
+   "total_ttc": 25345.08
+  }
+ },
+ {
+  "image": "images/facture_00114.jpg",
+  "target": {
+   "numero": "FAC-2025-00114",
+   "date": "2025-07-10",
+   "date_echeance": "2025-09-08",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Norali Services SARL",
+    "adresse": "239, rue des Jardins",
+    "ville": "Safi"
+   },
+   "client": {
+    "nom": "Zelvia Distribution SARL",
+    "adresse": "167, boulevard des Arts",
+    "ville": "Marrakech"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 4,
+     "prix_unitaire_ht": 229.44,
+     "montant_ht": 917.76
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 3,
+     "prix_unitaire_ht": 130.2,
+     "montant_ht": 390.6
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 1,
+     "prix_unitaire_ht": 63.18,
+     "montant_ht": 63.18
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 10,
+     "prix_unitaire_ht": 50.4,
+     "montant_ht": 504.0
+    },
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 1,
+     "prix_unitaire_ht": 713.0,
+     "montant_ht": 713.0
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 6,
+     "prix_unitaire_ht": 2508.8,
+     "montant_ht": 15052.8
+    },
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 4,
+     "prix_unitaire_ht": 279.3,
+     "montant_ht": 1117.2
+    }
+   ],
+   "total_ht": 18758.54,
+   "taux_tva": 20,
+   "montant_tva": 3751.71,
+   "total_ttc": 22510.25
+  },
+  "brut": "{\"numero\":\"FAC-2025-00114\",\"date\":\"2025-07-10\",\"date_echeance\":\"2025-09-08\",\"mode_paiement\":\"Espèces\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Norali Services SARL\",\"adresse\":\"239, rue des Jardins\",\"ville\":\"Safi\"},\"client\":{\"nom\":\"Zelvia Distribution SARL\",\"adresse\":\"167, boulevard des Arts\",\"ville\":\"Marrakech\"},\"lignes\":[{\"designation\":\"Support pour ordinateur\",\"quantite\":4,\"prix_unitaire_ht\":229.44,\"montant_ht\":917.76},{\"designation\":\"Multiprise 6 prises\",\"quantite\":3,\"prix_unitaire_ht\":130.2,\"montant_ht\":390.6},{\"designation\":\"Ramette de papier A4\",\"quantite\":1,\"prix_unitaire_ht\":63.18,\"montant_ht\":63.18},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":10,\"prix_unitaire_ht\":50.4,\"montant_ht\":504.0},{\"designation\":\"Routeur Wi-Fi\",\"quantite\":1,\"prix_unitaire_ht\":713.0,\"montant_ht\":713.0},{\"designation\":\"Imprimante laser\",\"quantite\":6,\"prix_unitaire_ht\":2508.8,\"montant_ht\":15052.8},{\"designation\":\"Sacoche 15 pouces\",\"quantite\":4,\"prix_unitaire_ht\":279.3,\"montant_ht\":1117.2}],\"total_ht\":18758.54,\"taux_tva\":20,\"montant_tva\":3751.71,\"total_ttc\":22510.25}",
+  "prediction": {
+   "numero": "FAC-2025-00114",
+   "date": "2025-07-10",
+   "date_echeance": "2025-09-08",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Norali Services SARL",
+    "adresse": "239, rue des Jardins",
+    "ville": "Safi"
+   },
+   "client": {
+    "nom": "Zelvia Distribution SARL",
+    "adresse": "167, boulevard des Arts",
+    "ville": "Marrakech"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 4,
+     "prix_unitaire_ht": 229.44,
+     "montant_ht": 917.76
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 3,
+     "prix_unitaire_ht": 130.2,
+     "montant_ht": 390.6
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 1,
+     "prix_unitaire_ht": 63.18,
+     "montant_ht": 63.18
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 10,
+     "prix_unitaire_ht": 50.4,
+     "montant_ht": 504.0
+    },
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 1,
+     "prix_unitaire_ht": 713.0,
+     "montant_ht": 713.0
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 6,
+     "prix_unitaire_ht": 2508.8,
+     "montant_ht": 15052.8
+    },
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 4,
+     "prix_unitaire_ht": 279.3,
+     "montant_ht": 1117.2
+    }
+   ],
+   "total_ht": 18758.54,
+   "taux_tva": 20,
+   "montant_tva": 3751.71,
+   "total_ttc": 22510.25
+  }
+ },
+ {
+  "image": "images/facture_00268.jpg",
+  "target": {
+   "numero": "FAC-2026-00268",
+   "date": "2026-09-06",
+   "date_echeance": "2026-09-21",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Solutions SARL",
+    "adresse": "184, rue des Oliviers",
+    "ville": "Agadir"
+   },
+   "client": {
+    "nom": "Zelvia Distribution SARL",
+    "adresse": "59, rue des Orangers",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Station d’accueil",
+     "quantite": 7,
+     "prix_unitaire_ht": 1058.0,
+     "montant_ht": 7406.0
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 8,
+     "prix_unitaire_ht": 1790.1,
+     "montant_ht": 14320.8
+    }
+   ],
+   "total_ht": 21726.8,
+   "taux_tva": 20,
+   "montant_tva": 4345.36,
+   "total_ttc": 26072.16
+  },
+  "brut": "{\"numero\":\"FAC-2026-00268\",\"date\":\"2026-09-06\",\"date_echeance\":\"2026-09-21\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Melora Solutions SARL\",\"adresse\":\"184, rue des Oliviers\",\"ville\":\"Agadir\"},\"client\":{\"nom\":\"Zelvia Distribution SARL\",\"adresse\":\"59, rue des Orangers\",\"ville\":\"Casablanca\"},\"lignes\":[{\"designation\":\"Station d’accueil\",\"quantite\":7,\"prix_unitaire_ht\":1058.0,\"montant_ht\":7406.0},{\"designation\":\"Écran 24 pouces\",\"quantite\":8,\"prix_unitaire_ht\":1790.1,\"montant_ht\":14320.8}],\"total_ht\":21726.8,\"taux_tva\":20,\"montant_tva\":4345.36,\"total_ttc\":26072.16}",
+  "prediction": {
+   "numero": "FAC-2026-00268",
+   "date": "2026-09-06",
+   "date_echeance": "2026-09-21",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Solutions SARL",
+    "adresse": "184, rue des Oliviers",
+    "ville": "Agadir"
+   },
+   "client": {
+    "nom": "Zelvia Distribution SARL",
+    "adresse": "59, rue des Orangers",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Station d’accueil",
+     "quantite": 7,
+     "prix_unitaire_ht": 1058.0,
+     "montant_ht": 7406.0
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 8,
+     "prix_unitaire_ht": 1790.1,
+     "montant_ht": 14320.8
+    }
+   ],
+   "total_ht": 21726.8,
+   "taux_tva": 20,
+   "montant_tva": 4345.36,
+   "total_ttc": 26072.16
+  }
+ },
+ {
+  "image": "images/facture_00058.jpg",
+  "target": {
+   "numero": "FAC-2026-00058",
+   "date": "2026-02-13",
+   "date_echeance": "2026-03-15",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Bureau SARL",
+    "adresse": "60, avenue des Cèdres",
+    "ville": "Kénitra"
+   },
+   "client": {
+    "nom": "Kenzia Digital SARL",
+    "adresse": "227, boulevard des Arts",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 1,
+     "prix_unitaire_ht": 491.55,
+     "montant_ht": 491.55
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 7,
+     "prix_unitaire_ht": 222.3,
+     "montant_ht": 1556.1
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 10,
+     "prix_unitaire_ht": 66.0,
+     "montant_ht": 660.0
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 6,
+     "prix_unitaire_ht": 173.25,
+     "montant_ht": 1039.5
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 8,
+     "prix_unitaire_ht": 383.15,
+     "montant_ht": 3065.2
+    }
+   ],
+   "total_ht": 6812.35,
+   "taux_tva": 20,
+   "montant_tva": 1362.47,
+   "total_ttc": 8174.82
+  },
+  "brut": "{\"numero\":\"FAC-2026-00058\",\"date\":\"2026-02-13\",\"date_echeance\":\"2026-03-15\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Melora Bureau SARL\",\"adresse\":\"60, avenue des Cèdres\",\"ville\":\"Kénitra\"},\"client\":{\"nom\":\"Kenzia Digital SARL\",\"adresse\":\"227, boulevard des Arts\",\"ville\":\"Casablanca\"},\"lignes\":[{\"designation\":\"Cartouche de toner\",\"quantite\":1,\"prix_unitaire_ht\":491.55,\"montant_ht\":491.55},{\"designation\":\"Clavier sans fil\",\"quantite\":7,\"prix_unitaire_ht\":222.3,\"montant_ht\":1556.1},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":10,\"prix_unitaire_ht\":66.0,\"montant_ht\":660.0},{\"designation\":\"Adaptateur USB-C\",\"quantite\":6,\"prix_unitaire_ht\":173.25,\"montant_ht\":1039.5},{\"designation\":\"Webcam HD\",\"quantite\":8,\"prix_unitaire_ht\":383.15,\"montant_ht\":3065.2}],\"total_ht\":6812.35,\"taux_tva\":20,\"montant_tva\":1362.47,\"total_ttc\":8174.82}",
+  "prediction": {
+   "numero": "FAC-2026-00058",
+   "date": "2026-02-13",
+   "date_echeance": "2026-03-15",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Bureau SARL",
+    "adresse": "60, avenue des Cèdres",
+    "ville": "Kénitra"
+   },
+   "client": {
+    "nom": "Kenzia Digital SARL",
+    "adresse": "227, boulevard des Arts",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 1,
+     "prix_unitaire_ht": 491.55,
+     "montant_ht": 491.55
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 7,
+     "prix_unitaire_ht": 222.3,
+     "montant_ht": 1556.1
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 10,
+     "prix_unitaire_ht": 66.0,
+     "montant_ht": 660.0
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 6,
+     "prix_unitaire_ht": 173.25,
+     "montant_ht": 1039.5
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 8,
+     "prix_unitaire_ht": 383.15,
+     "montant_ht": 3065.2
+    }
+   ],
+   "total_ht": 6812.35,
+   "taux_tva": 20,
+   "montant_tva": 1362.47,
+   "total_ttc": 8174.82
+  }
+ },
+ {
+  "image": "images/facture_00105.jpg",
+  "target": {
+   "numero": "FAC-2026-00105",
+   "date": "2026-03-15",
+   "date_echeance": "2026-04-29",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Services SARL",
+    "adresse": "74, boulevard des Arts",
+    "ville": "Casablanca"
+   },
+   "client": {
+    "nom": "Solvia Conseil SARL",
+    "adresse": "197, boulevard des Arts",
+    "ville": "Agadir"
+   },
+   "lignes": [
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 5,
+     "prix_unitaire_ht": 700.6,
+     "montant_ht": 3503.0
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 8,
+     "prix_unitaire_ht": 452.4,
+     "montant_ht": 3619.2
+    }
+   ],
+   "total_ht": 7122.2,
+   "taux_tva": 20,
+   "montant_tva": 1424.44,
+   "total_ttc": 8546.64
+  },
+  "brut": "{\"numero\":\"FAC-2026-00105\",\"date\":\"2026-03-15\",\"date_echeance\":\"2026-04-29\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Tazira Services SARL\",\"adresse\":\"74, boulevard des Arts\",\"ville\":\"Casablanca\"},\"client\":{\"nom\":\"Solvia Conseil SARL\",\"adresse\":\"197, boulevard des Arts\",\"ville\":\"Agadir\"},\"lignes\":[{\"designation\":\"Routeur Wi-Fi\",\"quantite\":5,\"prix_unitaire_ht\":700.6,\"montant_ht\":3503.0},{\"designation\":\"Cartouche de toner\",\"quantite\":8,\"prix_unitaire_ht\":452.4,\"montant_ht\":3619.2}],\"total_ht\":7122.2,\"taux_tva\":20,\"montant_tva\":1424.44,\"total_ttc\":8546.64}",
+  "prediction": {
+   "numero": "FAC-2026-00105",
+   "date": "2026-03-15",
+   "date_echeance": "2026-04-29",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Services SARL",
+    "adresse": "74, boulevard des Arts",
+    "ville": "Casablanca"
+   },
+   "client": {
+    "nom": "Solvia Conseil SARL",
+    "adresse": "197, boulevard des Arts",
+    "ville": "Agadir"
+   },
+   "lignes": [
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 5,
+     "prix_unitaire_ht": 700.6,
+     "montant_ht": 3503.0
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 8,
+     "prix_unitaire_ht": 452.4,
+     "montant_ht": 3619.2
+    }
+   ],
+   "total_ht": 7122.2,
+   "taux_tva": 20,
+   "montant_tva": 1424.44,
+   "total_ttc": 8546.64
+  }
+ },
+ {
+  "image": "images/facture_00192.jpg",
+  "target": {
+   "numero": "FAC-2026-00192",
+   "date": "2026-08-17",
+   "date_echeance": "2026-10-01",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Lumero Conseil SARL",
+    "adresse": "14, boulevard des Arts",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Zelvia Distribution SARL",
+    "adresse": "269, rue des Oliviers",
+    "ville": "Safi"
+   },
+   "lignes": [
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 1,
+     "prix_unitaire_ht": 62.4,
+     "montant_ht": 62.4
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 6,
+     "prix_unitaire_ht": 118.65,
+     "montant_ht": 711.9
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 6,
+     "prix_unitaire_ht": 1698.3,
+     "montant_ht": 10189.8
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 1,
+     "prix_unitaire_ht": 270.07,
+     "montant_ht": 270.07
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 4,
+     "prix_unitaire_ht": 500.25,
+     "montant_ht": 2001.0
+    }
+   ],
+   "total_ht": 13235.17,
+   "taux_tva": 20,
+   "montant_tva": 2647.03,
+   "total_ttc": 15882.2
+  },
+  "brut": "{\"numero\":\"FAC-2026-00192\",\"date\":\"2026-08-17\",\"date_echeance\":\"2026-10-01\",\"mode_paiement\":\"Espèces\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Lumero Conseil SARL\",\"adresse\":\"14, boulevard des Arts\",\"ville\":\"Oujda\"},\"client\":{\"nom\":\"Zelvia Distribution SARL\",\"adresse\":\"269, rue des Oliviers\",\"ville\":\"Safi\"},\"lignes\":[{\"designation\":\"Câble HDMI 2 m\",\"quantite\":1,\"prix_unitaire_ht\":62.4,\"montant_ht\":62.4},{\"designation\":\"Clé USB 64 Go\",\"quantite\":6,\"prix_unitaire_ht\":118.65,\"montant_ht\":711.9},{\"designation\":\"Écran 24 pouces\",\"quantite\":6,\"prix_unitaire_ht\":1698.3,\"montant_ht\":10189.8},{\"designation\":\"Support pour ordinateur\",\"quantite\":1,\"prix_unitaire_ht\":270.07,\"montant_ht\":270.07},{\"designation\":\"Cartouche de toner\",\"quantite\":4,\"prix_unitaire_ht\":500.25,\"montant_ht\":2001.0}],\"total_ht\":13235.17,\"taux_tva\":20,\"montant_tva\":2647.03,\"total_ttc\":15882.2}",
+  "prediction": {
+   "numero": "FAC-2026-00192",
+   "date": "2026-08-17",
+   "date_echeance": "2026-10-01",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Lumero Conseil SARL",
+    "adresse": "14, boulevard des Arts",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Zelvia Distribution SARL",
+    "adresse": "269, rue des Oliviers",
+    "ville": "Safi"
+   },
+   "lignes": [
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 1,
+     "prix_unitaire_ht": 62.4,
+     "montant_ht": 62.4
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 6,
+     "prix_unitaire_ht": 118.65,
+     "montant_ht": 711.9
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 6,
+     "prix_unitaire_ht": 1698.3,
+     "montant_ht": 10189.8
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 1,
+     "prix_unitaire_ht": 270.07,
+     "montant_ht": 270.07
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 4,
+     "prix_unitaire_ht": 500.25,
+     "montant_ht": 2001.0
+    }
+   ],
+   "total_ht": 13235.17,
+   "taux_tva": 20,
+   "montant_tva": 2647.03,
+   "total_ttc": 15882.2
+  }
+ },
+ {
+  "image": "images/facture_00191.jpg",
+  "target": {
+   "numero": "FAC-2026-00191",
+   "date": "2026-10-08",
+   "date_echeance": "2026-12-07",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Solutions SARL",
+    "adresse": "74, rue des Oliviers",
+    "ville": "Agadir"
+   },
+   "client": {
+    "nom": "Norali Conseil SARL",
+    "adresse": "262, avenue des Cèdres",
+    "ville": "Meknès"
+   },
+   "lignes": [
+    {
+     "designation": "Souris optique",
+     "quantite": 5,
+     "prix_unitaire_ht": 90.25,
+     "montant_ht": 451.25
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 10,
+     "prix_unitaire_ht": 2396.8,
+     "montant_ht": 23968.0
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 7,
+     "prix_unitaire_ht": 59.4,
+     "montant_ht": 415.8
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 2,
+     "prix_unitaire_ht": 132.0,
+     "montant_ht": 264.0
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 2,
+     "prix_unitaire_ht": 159.9,
+     "montant_ht": 319.8
+    }
+   ],
+   "total_ht": 25418.85,
+   "taux_tva": 20,
+   "montant_tva": 5083.77,
+   "total_ttc": 30502.62
+  },
+  "brut": "{\"numero\":\"FAC-2026-00191\",\"date\":\"2026-10-08\",\"date_echeance\":\"2026-12-07\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Tazira Solutions SARL\",\"adresse\":\"74, rue des Oliviers\",\"ville\":\"Agadir\"},\"client\":{\"nom\":\"Norali Conseil SARL\",\"adresse\":\"262, avenue des Cèdres\",\"ville\":\"Meknès\"},\"lignes\":[{\"designation\":\"Souris optique\",\"quantite\":5,\"prix_unitaire_ht\":90.25,\"montant_ht\":451.25},{\"designation\":\"Imprimante laser\",\"quantite\":10,\"prix_unitaire_ht\":2396.8,\"montant_ht\":23968.0},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":7,\"prix_unitaire_ht\":59.4,\"montant_ht\":415.8},{\"designation\":\"Adaptateur USB-C\",\"quantite\":2,\"prix_unitaire_ht\":132.0,\"montant_ht\":264.0},{\"designation\":\"Clavier sans fil\",\"quantite\":2,\"prix_unitaire_ht\":159.9,\"montant_ht\":319.8}],\"total_ht\":25418.85,\"taux_tva\":20,\"montant_tva\":5083.77,\"total_ttc\":30502.62}",
+  "prediction": {
+   "numero": "FAC-2026-00191",
+   "date": "2026-10-08",
+   "date_echeance": "2026-12-07",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Solutions SARL",
+    "adresse": "74, rue des Oliviers",
+    "ville": "Agadir"
+   },
+   "client": {
+    "nom": "Norali Conseil SARL",
+    "adresse": "262, avenue des Cèdres",
+    "ville": "Meknès"
+   },
+   "lignes": [
+    {
+     "designation": "Souris optique",
+     "quantite": 5,
+     "prix_unitaire_ht": 90.25,
+     "montant_ht": 451.25
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 10,
+     "prix_unitaire_ht": 2396.8,
+     "montant_ht": 23968.0
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 7,
+     "prix_unitaire_ht": 59.4,
+     "montant_ht": 415.8
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 2,
+     "prix_unitaire_ht": 132.0,
+     "montant_ht": 264.0
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 2,
+     "prix_unitaire_ht": 159.9,
+     "montant_ht": 319.8
+    }
+   ],
+   "total_ht": 25418.85,
+   "taux_tva": 20,
+   "montant_tva": 5083.77,
+   "total_ttc": 30502.62
+  }
+ },
+ {
+  "image": "images/facture_00100.jpg",
+  "target": {
+   "numero": "FAC-2025-00100",
+   "date": "2025-11-16",
+   "date_echeance": "2025-12-01",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Zelvia Pro SARL",
+    "adresse": "159, rue des Jardins",
+    "ville": "Fès"
+   },
+   "client": {
+    "nom": "Tazira Pro SARL",
+    "adresse": "129, avenue des Cèdres",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 3,
+     "prix_unitaire_ht": 217.49,
+     "montant_ht": 652.47
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 10,
+     "prix_unitaire_ht": 355.5,
+     "montant_ht": 3555.0
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 9,
+     "prix_unitaire_ht": 56.4,
+     "montant_ht": 507.6
+    },
+    {
+     "designation": "Câble réseau 5 m",
+     "quantite": 5,
+     "prix_unitaire_ht": 41.65,
+     "montant_ht": 208.25
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 7,
+     "prix_unitaire_ht": 61.56,
+     "montant_ht": 430.92
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 12,
+     "prix_unitaire_ht": 1038.4,
+     "montant_ht": 12460.8
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 5,
+     "prix_unitaire_ht": 1269.9,
+     "montant_ht": 6349.5
+    }
+   ],
+   "total_ht": 24164.54,
+   "taux_tva": 20,
+   "montant_tva": 4832.91,
+   "total_ttc": 28997.45
+  },
+  "brut": "{\"numero\":\"FAC-2025-00100\",\"date\":\"2025-11-16\",\"date_echeance\":\"2025-12-01\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Zelvia Pro SARL\",\"adresse\":\"159, rue des Jardins\",\"ville\":\"Fès\"},\"client\":{\"nom\":\"Tazira Pro SARL\",\"adresse\":\"129, avenue des Cèdres\",\"ville\":\"Casablanca\"},\"lignes\":[{\"designation\":\"Support pour ordinateur\",\"quantite\":3,\"prix_unitaire_ht\":217.49,\"montant_ht\":652.47},{\"designation\":\"Webcam HD\",\"quantite\":10,\"prix_unitaire_ht\":355.5,\"montant_ht\":3555.0},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":9,\"prix_unitaire_ht\":56.4,\"montant_ht\":507.6},{\"designation\":\"Câble réseau 5 m\",\"quantite\":5,\"prix_unitaire_ht\":41.65,\"montant_ht\":208.25},{\"designation\":\"Ramette de papier A4\",\"quantite\":7,\"prix_unitaire_ht\":61.56,\"montant_ht\":430.92},{\"designation\":\"Disque SSD 1 To\",\"quantite\":12,\"prix_unitaire_ht\":1038.4,\"montant_ht\":12460.8},{\"designation\":\"Écran 24 pouces\",\"quantite\":5,\"prix_unitaire_ht\":1269.9,\"montant_ht\":6349.5}],\"total_ht\":24164.54,\"taux_tva\":20,\"montant_tva\":4832.91,\"total_ttc\":28997.45}",
+  "prediction": {
+   "numero": "FAC-2025-00100",
+   "date": "2025-11-16",
+   "date_echeance": "2025-12-01",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Zelvia Pro SARL",
+    "adresse": "159, rue des Jardins",
+    "ville": "Fès"
+   },
+   "client": {
+    "nom": "Tazira Pro SARL",
+    "adresse": "129, avenue des Cèdres",
+    "ville": "Casablanca"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 3,
+     "prix_unitaire_ht": 217.49,
+     "montant_ht": 652.47
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 10,
+     "prix_unitaire_ht": 355.5,
+     "montant_ht": 3555.0
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 9,
+     "prix_unitaire_ht": 56.4,
+     "montant_ht": 507.6
+    },
+    {
+     "designation": "Câble réseau 5 m",
+     "quantite": 5,
+     "prix_unitaire_ht": 41.65,
+     "montant_ht": 208.25
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 7,
+     "prix_unitaire_ht": 61.56,
+     "montant_ht": 430.92
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 12,
+     "prix_unitaire_ht": 1038.4,
+     "montant_ht": 12460.8
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 5,
+     "prix_unitaire_ht": 1269.9,
+     "montant_ht": 6349.5
+    }
+   ],
+   "total_ht": 24164.54,
+   "taux_tva": 20,
+   "montant_tva": 4832.91,
+   "total_ttc": 28997.45
+  }
+ },
+ {
+  "image": "images/facture_00245.jpg",
+  "target": {
+   "numero": "FAC-2025-00245",
+   "date": "2025-09-24",
+   "date_echeance": "2025-10-24",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Orvani Solutions SARL",
+    "adresse": "97, boulevard des Arts",
+    "ville": "Kénitra"
+   },
+   "client": {
+    "nom": "Melora Services SARL",
+    "adresse": "241, rue des Oliviers",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 6,
+     "prix_unitaire_ht": 508.4,
+     "montant_ht": 3050.4
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 11,
+     "prix_unitaire_ht": 347.2,
+     "montant_ht": 3819.2
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 1,
+     "prix_unitaire_ht": 414.75,
+     "montant_ht": 414.75
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 4,
+     "prix_unitaire_ht": 185.25,
+     "montant_ht": 741.0
+    }
+   ],
+   "total_ht": 8025.35,
+   "taux_tva": 20,
+   "montant_tva": 1605.07,
+   "total_ttc": 9630.42
+  },
+  "brut": "{\"numero\":\"FAC-2025-00245\",\"date\":\"2025-09-24\",\"date_echeance\":\"2025-10-24\",\"mode_paiement\":\"Espèces\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Orvani Solutions SARL\",\"adresse\":\"97, boulevard des Arts\",\"ville\":\"Kénitra\"},\"client\":{\"nom\":\"Melora Services SARL\",\"adresse\":\"241, rue des Oliviers\",\"ville\":\"Rabat\"},\"lignes\":[{\"designation\":\"Routeur Wi-Fi\",\"quantite\":6,\"prix_unitaire_ht\":508.4,\"montant_ht\":3050.4},{\"designation\":\"Casque USB\",\"quantite\":11,\"prix_unitaire_ht\":347.2,\"montant_ht\":3819.2},{\"designation\":\"Webcam HD\",\"quantite\":1,\"prix_unitaire_ht\":414.75,\"montant_ht\":414.75},{\"designation\":\"Clavier sans fil\",\"quantite\":4,\"prix_unitaire_ht\":185.25,\"montant_ht\":741.0}],\"total_ht\":8025.35,\"taux_tva\":20,\"montant_tva\":1605.07,\"total_ttc\":9630.42}",
+  "prediction": {
+   "numero": "FAC-2025-00245",
+   "date": "2025-09-24",
+   "date_echeance": "2025-10-24",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Orvani Solutions SARL",
+    "adresse": "97, boulevard des Arts",
+    "ville": "Kénitra"
+   },
+   "client": {
+    "nom": "Melora Services SARL",
+    "adresse": "241, rue des Oliviers",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 6,
+     "prix_unitaire_ht": 508.4,
+     "montant_ht": 3050.4
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 11,
+     "prix_unitaire_ht": 347.2,
+     "montant_ht": 3819.2
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 1,
+     "prix_unitaire_ht": 414.75,
+     "montant_ht": 414.75
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 4,
+     "prix_unitaire_ht": 185.25,
+     "montant_ht": 741.0
+    }
+   ],
+   "total_ht": 8025.35,
+   "taux_tva": 20,
+   "montant_tva": 1605.07,
+   "total_ttc": 9630.42
+  }
+ },
+ {
+  "image": "images/facture_00097.jpg",
+  "target": {
+   "numero": "FAC-2025-00097",
+   "date": "2025-02-11",
+   "date_echeance": "2025-04-12",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Conseil SARL",
+    "adresse": "234, boulevard des Arts",
+    "ville": "Casablanca"
+   },
+   "client": {
+    "nom": "Zelvia Conseil SARL",
+    "adresse": "276, avenue des Cèdres",
+    "ville": "Agadir"
+   },
+   "lignes": [
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 11,
+     "prix_unitaire_ht": 58.32,
+     "montant_ht": 641.52
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 5,
+     "prix_unitaire_ht": 55.8,
+     "montant_ht": 279.0
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 10,
+     "prix_unitaire_ht": 156.8,
+     "montant_ht": 1568.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 6,
+     "prix_unitaire_ht": 219.88,
+     "montant_ht": 1319.28
+    },
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 6,
+     "prix_unitaire_ht": 663.4,
+     "montant_ht": 3980.4
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 5,
+     "prix_unitaire_ht": 210.6,
+     "montant_ht": 1053.0
+    }
+   ],
+   "total_ht": 8841.2,
+   "taux_tva": 20,
+   "montant_tva": 1768.24,
+   "total_ttc": 10609.44
+  },
+  "brut": "{\"numero\":\"FAC-2025-00097\",\"date\":\"2025-02-11\",\"date_echeance\":\"2025-04-12\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Melora Conseil SARL\",\"adresse\":\"234, boulevard des Arts\",\"ville\":\"Casablanca\"},\"client\":{\"nom\":\"Zelvia Conseil SARL\",\"adresse\":\"276, avenue des Cèdres\",\"ville\":\"Agadir\"},\"lignes\":[{\"designation\":\"Ramette de papier A4\",\"quantite\":11,\"prix_unitaire_ht\":58.32,\"montant_ht\":641.52},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":5,\"prix_unitaire_ht\":55.8,\"montant_ht\":279.0},{\"designation\":\"Multiprise 6 prises\",\"quantite\":10,\"prix_unitaire_ht\":156.8,\"montant_ht\":1568.0},{\"designation\":\"Support pour ordinateur\",\"quantite\":6,\"prix_unitaire_ht\":219.88,\"montant_ht\":1319.28},{\"designation\":\"Routeur Wi-Fi\",\"quantite\":6,\"prix_unitaire_ht\":663.4,\"montant_ht\":3980.4},{\"designation\":\"Clavier sans fil\",\"quantite\":5,\"prix_unitaire_ht\":210.6,\"montant_ht\":1053.0}],\"total_ht\":8841.2,\"taux_tva\":20,\"montant_tva\":1768.24,\"total_ttc\":10609.44}",
+  "prediction": {
+   "numero": "FAC-2025-00097",
+   "date": "2025-02-11",
+   "date_echeance": "2025-04-12",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Conseil SARL",
+    "adresse": "234, boulevard des Arts",
+    "ville": "Casablanca"
+   },
+   "client": {
+    "nom": "Zelvia Conseil SARL",
+    "adresse": "276, avenue des Cèdres",
+    "ville": "Agadir"
+   },
+   "lignes": [
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 11,
+     "prix_unitaire_ht": 58.32,
+     "montant_ht": 641.52
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 5,
+     "prix_unitaire_ht": 55.8,
+     "montant_ht": 279.0
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 10,
+     "prix_unitaire_ht": 156.8,
+     "montant_ht": 1568.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 6,
+     "prix_unitaire_ht": 219.88,
+     "montant_ht": 1319.28
+    },
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 6,
+     "prix_unitaire_ht": 663.4,
+     "montant_ht": 3980.4
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 5,
+     "prix_unitaire_ht": 210.6,
+     "montant_ht": 1053.0
+    }
+   ],
+   "total_ht": 8841.2,
+   "taux_tva": 20,
+   "montant_tva": 1768.24,
+   "total_ttc": 10609.44
+  }
+ },
+ {
+  "image": "images/facture_00208.jpg",
+  "target": {
+   "numero": "FAC-2026-00208",
+   "date": "2026-09-14",
+   "date_echeance": "2026-10-14",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Solvia Services SARL",
+    "adresse": "122, rue des Oliviers",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Orvani Design SARL",
+    "adresse": "131, boulevard des Arts",
+    "ville": "Meknès"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 12,
+     "prix_unitaire_ht": 274.85,
+     "montant_ht": 3298.2
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 3,
+     "prix_unitaire_ht": 54.6,
+     "montant_ht": 163.8
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 1,
+     "prix_unitaire_ht": 1056.0,
+     "montant_ht": 1056.0
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 11,
+     "prix_unitaire_ht": 97.65,
+     "montant_ht": 1074.15
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 3,
+     "prix_unitaire_ht": 1881.6,
+     "montant_ht": 5644.8
+    }
+   ],
+   "total_ht": 11236.95,
+   "taux_tva": 20,
+   "montant_tva": 2247.39,
+   "total_ttc": 13484.34
+  },
+  "brut": "{\"numero\":\"FAC-2026-00208\",\"date\":\"2026-09-14\",\"date_echeance\":\"2026-10-14\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Solvia Services SARL\",\"adresse\":\"122, rue des Oliviers\",\"ville\":\"Oujda\"},\"client\":{\"nom\":\"Orvani Design SARL\",\"adresse\":\"131, boulevard des Arts\",\"ville\":\"Meknès\"},\"lignes\":[{\"designation\":\"Support pour ordinateur\",\"quantite\":12,\"prix_unitaire_ht\":274.85,\"montant_ht\":3298.2},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":3,\"prix_unitaire_ht\":54.6,\"montant_ht\":163.8},{\"designation\":\"Disque SSD 1 To\",\"quantite\":1,\"prix_unitaire_ht\":1056.0,\"montant_ht\":1056.0},{\"designation\":\"Clé USB 64 Go\",\"quantite\":11,\"prix_unitaire_ht\":97.65,\"montant_ht\":1074.15},{\"designation\":\"Imprimante laser\",\"quantite\":3,\"prix_unitaire_ht\":1881.6,\"montant_ht\":5644.8}],\"total_ht\":11236.95,\"taux_tva\":20,\"montant_tva\":2247.39,\"total_ttc\":13484.34}",
+  "prediction": {
+   "numero": "FAC-2026-00208",
+   "date": "2026-09-14",
+   "date_echeance": "2026-10-14",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Solvia Services SARL",
+    "adresse": "122, rue des Oliviers",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Orvani Design SARL",
+    "adresse": "131, boulevard des Arts",
+    "ville": "Meknès"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 12,
+     "prix_unitaire_ht": 274.85,
+     "montant_ht": 3298.2
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 3,
+     "prix_unitaire_ht": 54.6,
+     "montant_ht": 163.8
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 1,
+     "prix_unitaire_ht": 1056.0,
+     "montant_ht": 1056.0
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 11,
+     "prix_unitaire_ht": 97.65,
+     "montant_ht": 1074.15
+    },
+    {
+     "designation": "Imprimante laser",
+     "quantite": 3,
+     "prix_unitaire_ht": 1881.6,
+     "montant_ht": 5644.8
+    }
+   ],
+   "total_ht": 11236.95,
+   "taux_tva": 20,
+   "montant_tva": 2247.39,
+   "total_ttc": 13484.34
+  }
+ },
+ {
+  "image": "images/facture_00113.jpg",
+  "target": {
+   "numero": "FAC-2026-00113",
+   "date": "2026-06-06",
+   "date_echeance": "2026-07-06",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Design SARL",
+    "adresse": "96, boulevard des Arts",
+    "ville": "Fès"
+   },
+   "client": {
+    "nom": "Norali Conseil SARL",
+    "adresse": "282, boulevard des Arts",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 2,
+     "prix_unitaire_ht": 495.9,
+     "montant_ht": 991.8
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 10,
+     "prix_unitaire_ht": 362.7,
+     "montant_ht": 3627.0
+    },
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 2,
+     "prix_unitaire_ht": 336.3,
+     "montant_ht": 672.6
+    }
+   ],
+   "total_ht": 5291.4,
+   "taux_tva": 20,
+   "montant_tva": 1058.28,
+   "total_ttc": 6349.68
+  },
+  "brut": "{\"numero\":\"FAC-2026-00113\",\"date\":\"2026-06-06\",\"date_echeance\":\"2026-07-06\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Kenzia Design SARL\",\"adresse\":\"96, boulevard des Arts\",\"ville\":\"Fès\"},\"client\":{\"nom\":\"Norali Conseil SARL\",\"adresse\":\"282, boulevard des Arts\",\"ville\":\"Rabat\"},\"lignes\":[{\"designation\":\"Cartouche de toner\",\"quantite\":2,\"prix_unitaire_ht\":495.9,\"montant_ht\":991.8},{\"designation\":\"Casque USB\",\"quantite\":10,\"prix_unitaire_ht\":362.7,\"montant_ht\":3627.0},{\"designation\":\"Sacoche 15 pouces\",\"quantite\":2,\"prix_unitaire_ht\":336.3,\"montant_ht\":672.6}],\"total_ht\":5291.4,\"taux_tva\":20,\"montant_tva\":1058.28,\"total_ttc\":6349.68}",
+  "prediction": {
+   "numero": "FAC-2026-00113",
+   "date": "2026-06-06",
+   "date_echeance": "2026-07-06",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Design SARL",
+    "adresse": "96, boulevard des Arts",
+    "ville": "Fès"
+   },
+   "client": {
+    "nom": "Norali Conseil SARL",
+    "adresse": "282, boulevard des Arts",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 2,
+     "prix_unitaire_ht": 495.9,
+     "montant_ht": 991.8
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 10,
+     "prix_unitaire_ht": 362.7,
+     "montant_ht": 3627.0
+    },
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 2,
+     "prix_unitaire_ht": 336.3,
+     "montant_ht": 672.6
+    }
+   ],
+   "total_ht": 5291.4,
+   "taux_tva": 20,
+   "montant_tva": 1058.28,
+   "total_ttc": 6349.68
+  }
+ },
+ {
+  "image": "images/facture_00275.jpg",
+  "target": {
+   "numero": "FAC-2026-00275",
+   "date": "2026-06-23",
+   "date_echeance": "2026-07-23",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Norali Digital SARL",
+    "adresse": "212, boulevard des Arts",
+    "ville": "Fès"
+   },
+   "client": {
+    "nom": "Solvia Conseil SARL",
+    "adresse": "298, rue des Orangers",
+    "ville": "Tanger"
+   },
+   "lignes": [
+    {
+     "designation": "Webcam HD",
+     "quantite": 3,
+     "prix_unitaire_ht": 379.2,
+     "montant_ht": 1137.6
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 5,
+     "prix_unitaire_ht": 1805.4,
+     "montant_ht": 9027.0
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 10,
+     "prix_unitaire_ht": 58.2,
+     "montant_ht": 582.0
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 12,
+     "prix_unitaire_ht": 181.5,
+     "montant_ht": 2178.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 3,
+     "prix_unitaire_ht": 243.78,
+     "montant_ht": 731.34
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 5,
+     "prix_unitaire_ht": 108.3,
+     "montant_ht": 541.5
+    }
+   ],
+   "total_ht": 14197.44,
+   "taux_tva": 20,
+   "montant_tva": 2839.49,
+   "total_ttc": 17036.93
+  },
+  "brut": "{\"numero\":\"FAC-2026-00275\",\"date\":\"2026-06-23\",\"date_echeance\":\"2026-07-23\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Norali Digital SARL\",\"adresse\":\"212, boulevard des Arts\",\"ville\":\"Fès\"},\"client\":{\"nom\":\"Solvia Conseil SARL\",\"adresse\":\"298, rue des Orangers\",\"ville\":\"Tanger\"},\"lignes\":[{\"designation\":\"Webcam HD\",\"quantite\":3,\"prix_unitaire_ht\":379.2,\"montant_ht\":1137.6},{\"designation\":\"Écran 24 pouces\",\"quantite\":5,\"prix_unitaire_ht\":1805.4,\"montant_ht\":9027.0},{\"designation\":\"Câble HDMI 2 m\",\"quantite\":10,\"prix_unitaire_ht\":58.2,\"montant_ht\":582.0},{\"designation\":\"Adaptateur USB-C\",\"quantite\":12,\"prix_unitaire_ht\":181.5,\"montant_ht\":2178.0},{\"designation\":\"Support pour ordinateur\",\"quantite\":3,\"prix_unitaire_ht\":243.78,\"montant_ht\":731.34},{\"designation\":\"Souris optique\",\"quantite\":5,\"prix_unitaire_ht\":108.3,\"montant_ht\":541.5}],\"total_ht\":14197.44,\"taux_tva\":20,\"montant_tva\":2839.49,\"total_ttc\":17036.93}",
+  "prediction": {
+   "numero": "FAC-2026-00275",
+   "date": "2026-06-23",
+   "date_echeance": "2026-07-23",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Norali Digital SARL",
+    "adresse": "212, boulevard des Arts",
+    "ville": "Fès"
+   },
+   "client": {
+    "nom": "Solvia Conseil SARL",
+    "adresse": "298, rue des Orangers",
+    "ville": "Tanger"
+   },
+   "lignes": [
+    {
+     "designation": "Webcam HD",
+     "quantite": 3,
+     "prix_unitaire_ht": 379.2,
+     "montant_ht": 1137.6
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 5,
+     "prix_unitaire_ht": 1805.4,
+     "montant_ht": 9027.0
+    },
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 10,
+     "prix_unitaire_ht": 58.2,
+     "montant_ht": 582.0
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 12,
+     "prix_unitaire_ht": 181.5,
+     "montant_ht": 2178.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 3,
+     "prix_unitaire_ht": 243.78,
+     "montant_ht": 731.34
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 5,
+     "prix_unitaire_ht": 108.3,
+     "montant_ht": 541.5
+    }
+   ],
+   "total_ht": 14197.44,
+   "taux_tva": 20,
+   "montant_tva": 2839.49,
+   "total_ttc": 17036.93
+  }
+ },
+ {
+  "image": "images/facture_00168.jpg",
+  "target": {
+   "numero": "FAC-2025-00168",
+   "date": "2025-12-28",
+   "date_echeance": "2026-01-12",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Bureau SARL",
+    "adresse": "148, rue des Oliviers",
+    "ville": "Agadir"
+   },
+   "client": {
+    "nom": "Norali Digital SARL",
+    "adresse": "97, rue des Jardins",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 2,
+     "prix_unitaire_ht": 71.4,
+     "montant_ht": 142.8
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 12,
+     "prix_unitaire_ht": 351.55,
+     "montant_ht": 4218.6
+    }
+   ],
+   "total_ht": 4361.4,
+   "taux_tva": 20,
+   "montant_tva": 872.28,
+   "total_ttc": 5233.68
+  },
+  "brut": "{\"numero\":\"FAC-2025-00168\",\"date\":\"2025-12-28\",\"date_echeance\":\"2026-01-12\",\"mode_paiement\":\"Espèces\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Melora Bureau SARL\",\"adresse\":\"148, rue des Oliviers\",\"ville\":\"Agadir\"},\"client\":{\"nom\":\"Norali Digital SARL\",\"adresse\":\"97, rue des Jardins\",\"ville\":\"Rabat\"},\"lignes\":[{\"designation\":\"Câble HDMI 2 m\",\"quantite\":2,\"prix_unitaire_ht\":71.4,\"montant_ht\":142.8},{\"designation\":\"Webcam HD\",\"quantite\":12,\"prix_unitaire_ht\":351.55,\"montant_ht\":4218.6}],\"total_ht\":4361.4,\"taux_tva\":20,\"montant_tva\":872.28,\"total_ttc\":5233.68}",
+  "prediction": {
+   "numero": "FAC-2025-00168",
+   "date": "2025-12-28",
+   "date_echeance": "2026-01-12",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Melora Bureau SARL",
+    "adresse": "148, rue des Oliviers",
+    "ville": "Agadir"
+   },
+   "client": {
+    "nom": "Norali Digital SARL",
+    "adresse": "97, rue des Jardins",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 2,
+     "prix_unitaire_ht": 71.4,
+     "montant_ht": 142.8
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 12,
+     "prix_unitaire_ht": 351.55,
+     "montant_ht": 4218.6
+    }
+   ],
+   "total_ht": 4361.4,
+   "taux_tva": 20,
+   "montant_tva": 872.28,
+   "total_ttc": 5233.68
+  }
+ },
+ {
+  "image": "images/facture_00214.jpg",
+  "target": {
+   "numero": "FAC-2026-00214",
+   "date": "2026-08-26",
+   "date_echeance": "2026-09-10",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Zelvia Bureau SARL",
+    "adresse": "214, rue des Jardins",
+    "ville": "Safi"
+   },
+   "client": {
+    "nom": "Tazira Distribution SARL",
+    "adresse": "91, rue des Oliviers",
+    "ville": "Agadir"
+   },
+   "lignes": [
+    {
+     "designation": "Webcam HD",
+     "quantite": 1,
+     "prix_unitaire_ht": 359.45,
+     "montant_ht": 359.45
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 3,
+     "prix_unitaire_ht": 117.6,
+     "montant_ht": 352.8
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 1,
+     "prix_unitaire_ht": 85.5,
+     "montant_ht": 85.5
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 10,
+     "prix_unitaire_ht": 844.8,
+     "montant_ht": 8448.0
+    }
+   ],
+   "total_ht": 9245.75,
+   "taux_tva": 20,
+   "montant_tva": 1849.15,
+   "total_ttc": 11094.9
+  },
+  "brut": "{\"numero\":\"FAC-2026-00214\",\"date\":\"2026-08-26\",\"date_echeance\":\"2026-09-10\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Zelvia Bureau SARL\",\"adresse\":\"214, rue des Jardins\",\"ville\":\"Safi\"},\"client\":{\"nom\":\"Tazira Distribution SARL\",\"adresse\":\"91, rue des Oliviers\",\"ville\":\"Agadir\"},\"lignes\":[{\"designation\":\"Webcam HD\",\"quantite\":1,\"prix_unitaire_ht\":359.45,\"montant_ht\":359.45},{\"designation\":\"Clé USB 64 Go\",\"quantite\":3,\"prix_unitaire_ht\":117.6,\"montant_ht\":352.8},{\"designation\":\"Souris optique\",\"quantite\":1,\"prix_unitaire_ht\":85.5,\"montant_ht\":85.5},{\"designation\":\"Disque SSD 1 To\",\"quantite\":10,\"prix_unitaire_ht\":844.8,\"montant_ht\":8448.0}],\"total_ht\":9245.75,\"taux_tva\":20,\"montant_tva\":1849.15,\"total_ttc\":11094.9}",
+  "prediction": {
+   "numero": "FAC-2026-00214",
+   "date": "2026-08-26",
+   "date_echeance": "2026-09-10",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Zelvia Bureau SARL",
+    "adresse": "214, rue des Jardins",
+    "ville": "Safi"
+   },
+   "client": {
+    "nom": "Tazira Distribution SARL",
+    "adresse": "91, rue des Oliviers",
+    "ville": "Agadir"
+   },
+   "lignes": [
+    {
+     "designation": "Webcam HD",
+     "quantite": 1,
+     "prix_unitaire_ht": 359.45,
+     "montant_ht": 359.45
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 3,
+     "prix_unitaire_ht": 117.6,
+     "montant_ht": 352.8
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 1,
+     "prix_unitaire_ht": 85.5,
+     "montant_ht": 85.5
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 10,
+     "prix_unitaire_ht": 844.8,
+     "montant_ht": 8448.0
+    }
+   ],
+   "total_ht": 9245.75,
+   "taux_tva": 20,
+   "montant_tva": 1849.15,
+   "total_ttc": 11094.9
+  }
+ },
+ {
+  "image": "images/facture_00272.jpg",
+  "target": {
+   "numero": "FAC-2026-00272",
+   "date": "2026-09-20",
+   "date_echeance": "2026-10-20",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Azurio Bureau SARL",
+    "adresse": "164, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Zelvia Conseil SARL",
+    "adresse": "231, avenue des Cèdres",
+    "ville": "Marrakech"
+   },
+   "lignes": [
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 12,
+     "prix_unitaire_ht": 66.0,
+     "montant_ht": 792.0
+    },
+    {
+     "designation": "Câble réseau 5 m",
+     "quantite": 7,
+     "prix_unitaire_ht": 53.9,
+     "montant_ht": 377.3
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 7,
+     "prix_unitaire_ht": 224.25,
+     "montant_ht": 1569.75
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 10,
+     "prix_unitaire_ht": 106.4,
+     "montant_ht": 1064.0
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 5,
+     "prix_unitaire_ht": 316.2,
+     "montant_ht": 1581.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 11,
+     "prix_unitaire_ht": 250.95,
+     "montant_ht": 2760.45
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 3,
+     "prix_unitaire_ht": 173.25,
+     "montant_ht": 519.75
+    }
+   ],
+   "total_ht": 8664.25,
+   "taux_tva": 20,
+   "montant_tva": 1732.85,
+   "total_ttc": 10397.1
+  },
+  "brut": "{\"numero\":\"FAC-2026-00272\",\"date\":\"2026-09-20\",\"date_echeance\":\"2026-10-20\",\"mode_paiement\":\"Espèces\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Azurio Bureau SARL\",\"adresse\":\"164, rue des Orangers\",\"ville\":\"Rabat\"},\"client\":{\"nom\":\"Zelvia Conseil SARL\",\"adresse\":\"231, avenue des Cèdres\",\"ville\":\"Marrakech\"},\"lignes\":[{\"designation\":\"Câble HDMI 2 m\",\"quantite\":12,\"prix_unitaire_ht\":66.0,\"montant_ht\":792.0},{\"designation\":\"Câble réseau 5 m\",\"quantite\":7,\"prix_unitaire_ht\":53.9,\"montant_ht\":377.3},{\"designation\":\"Clavier sans fil\",\"quantite\":7,\"prix_unitaire_ht\":224.25,\"montant_ht\":1569.75},{\"designation\":\"Souris optique\",\"quantite\":10,\"prix_unitaire_ht\":106.4,\"montant_ht\":1064.0},{\"designation\":\"Casque USB\",\"quantite\":5,\"prix_unitaire_ht\":316.2,\"montant_ht\":1581.0},{\"designation\":\"Support pour ordinateur\",\"quantite\":11,\"prix_unitaire_ht\":250.95,\"montant_ht\":2760.45},{\"designation\":\"Adaptateur USB-C\",\"quantite\":3,\"prix_unitaire_ht\":173.25,\"montant_ht\":519.75}],\"total_ht\":8664.25,\"taux_tva\":20,\"montant_tva\":1732.85,\"total_ttc\":10397.1}",
+  "prediction": {
+   "numero": "FAC-2026-00272",
+   "date": "2026-09-20",
+   "date_echeance": "2026-10-20",
+   "mode_paiement": "Espèces",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Azurio Bureau SARL",
+    "adresse": "164, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Zelvia Conseil SARL",
+    "adresse": "231, avenue des Cèdres",
+    "ville": "Marrakech"
+   },
+   "lignes": [
+    {
+     "designation": "Câble HDMI 2 m",
+     "quantite": 12,
+     "prix_unitaire_ht": 66.0,
+     "montant_ht": 792.0
+    },
+    {
+     "designation": "Câble réseau 5 m",
+     "quantite": 7,
+     "prix_unitaire_ht": 53.9,
+     "montant_ht": 377.3
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 7,
+     "prix_unitaire_ht": 224.25,
+     "montant_ht": 1569.75
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 10,
+     "prix_unitaire_ht": 106.4,
+     "montant_ht": 1064.0
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 5,
+     "prix_unitaire_ht": 316.2,
+     "montant_ht": 1581.0
+    },
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 11,
+     "prix_unitaire_ht": 250.95,
+     "montant_ht": 2760.45
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 3,
+     "prix_unitaire_ht": 173.25,
+     "montant_ht": 519.75
+    }
+   ],
+   "total_ht": 8664.25,
+   "taux_tva": 20,
+   "montant_tva": 1732.85,
+   "total_ttc": 10397.1
+  }
+ },
+ {
+  "image": "images/facture_00116.jpg",
+  "target": {
+   "numero": "FAC-2026-00116",
+   "date": "2026-08-05",
+   "date_echeance": "2026-09-04",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Norali Digital SARL",
+    "adresse": "69, avenue des Cèdres",
+    "ville": "Meknès"
+   },
+   "client": {
+    "nom": "Zelvia Digital SARL",
+    "adresse": "11, avenue des Cèdres",
+    "ville": "Meknès"
+   },
+   "lignes": [
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 7,
+     "prix_unitaire_ht": 336.3,
+     "montant_ht": 2354.1
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 1,
+     "prix_unitaire_ht": 888.8,
+     "montant_ht": 888.8
+    },
+    {
+     "designation": "Station d’accueil",
+     "quantite": 4,
+     "prix_unitaire_ht": 1334.0,
+     "montant_ht": 5336.0
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 11,
+     "prix_unitaire_ht": 117.6,
+     "montant_ht": 1293.6
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 1,
+     "prix_unitaire_ht": 1637.1,
+     "montant_ht": 1637.1
+    }
+   ],
+   "total_ht": 11509.6,
+   "taux_tva": 20,
+   "montant_tva": 2301.92,
+   "total_ttc": 13811.52
+  },
+  "brut": "{\"numero\":\"FAC-2026-00116\",\"date\":\"2026-08-05\",\"date_echeance\":\"2026-09-04\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Norali Digital SARL\",\"adresse\":\"69, avenue des Cèdres\",\"ville\":\"Meknès\"},\"client\":{\"nom\":\"Zelvia Digital SARL\",\"adresse\":\"11, avenue des Cèdres\",\"ville\":\"Meknès\"},\"lignes\":[{\"designation\":\"Sacoche 15 pouces\",\"quantite\":7,\"prix_unitaire_ht\":336.3,\"montant_ht\":2354.1},{\"designation\":\"Disque SSD 1 To\",\"quantite\":1,\"prix_unitaire_ht\":888.8,\"montant_ht\":888.8},{\"designation\":\"Station d’accueil\",\"quantite\":4,\"prix_unitaire_ht\":1334.0,\"montant_ht\":5336.0},{\"designation\":\"Multiprise 6 prises\",\"quantite\":11,\"prix_unitaire_ht\":117.6,\"montant_ht\":1293.6},{\"designation\":\"Écran 24 pouces\",\"quantite\":1,\"prix_unitaire_ht\":1637.1,\"montant_ht\":1637.1}],\"total_ht\":11509.6,\"taux_tva\":20,\"montant_tva\":2301.92,\"total_ttc\":13811.52}",
+  "prediction": {
+   "numero": "FAC-2026-00116",
+   "date": "2026-08-05",
+   "date_echeance": "2026-09-04",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Norali Digital SARL",
+    "adresse": "69, avenue des Cèdres",
+    "ville": "Meknès"
+   },
+   "client": {
+    "nom": "Zelvia Digital SARL",
+    "adresse": "11, avenue des Cèdres",
+    "ville": "Meknès"
+   },
+   "lignes": [
+    {
+     "designation": "Sacoche 15 pouces",
+     "quantite": 7,
+     "prix_unitaire_ht": 336.3,
+     "montant_ht": 2354.1
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 1,
+     "prix_unitaire_ht": 888.8,
+     "montant_ht": 888.8
+    },
+    {
+     "designation": "Station d’accueil",
+     "quantite": 4,
+     "prix_unitaire_ht": 1334.0,
+     "montant_ht": 5336.0
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 11,
+     "prix_unitaire_ht": 117.6,
+     "montant_ht": 1293.6
+    },
+    {
+     "designation": "Écran 24 pouces",
+     "quantite": 1,
+     "prix_unitaire_ht": 1637.1,
+     "montant_ht": 1637.1
+    }
+   ],
+   "total_ht": 11509.6,
+   "taux_tva": 20,
+   "montant_tva": 2301.92,
+   "total_ttc": 13811.52
+  }
+ },
+ {
+  "image": "images/facture_00033.jpg",
+  "target": {
+   "numero": "FAC-2025-00033",
+   "date": "2025-09-15",
+   "date_echeance": "2025-09-30",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Bureau SARL",
+    "adresse": "245, rue des Oliviers",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Zelvia Digital SARL",
+    "adresse": "270, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 2,
+     "prix_unitaire_ht": 169.65,
+     "montant_ht": 339.3
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 12,
+     "prix_unitaire_ht": 102.9,
+     "montant_ht": 1234.8
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 11,
+     "prix_unitaire_ht": 151.8,
+     "montant_ht": 1669.8
+    },
+    {
+     "designation": "Station d’accueil",
+     "quantite": 3,
+     "prix_unitaire_ht": 1138.5,
+     "montant_ht": 3415.5
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 8,
+     "prix_unitaire_ht": 1038.4,
+     "montant_ht": 8307.2
+    }
+   ],
+   "total_ht": 14966.6,
+   "taux_tva": 20,
+   "montant_tva": 2993.32,
+   "total_ttc": 17959.92
+  },
+  "brut": "{\"numero\":\"FAC-2025-00033\",\"date\":\"2025-09-15\",\"date_echeance\":\"2025-09-30\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Tazira Bureau SARL\",\"adresse\":\"245, rue des Oliviers\",\"ville\":\"Rabat\"},\"client\":{\"nom\":\"Zelvia Digital SARL\",\"adresse\":\"270, rue des Orangers\",\"ville\":\"Rabat\"},\"lignes\":[{\"designation\":\"Clavier sans fil\",\"quantite\":2,\"prix_unitaire_ht\":169.65,\"montant_ht\":339.3},{\"designation\":\"Clé USB 64 Go\",\"quantite\":12,\"prix_unitaire_ht\":102.9,\"montant_ht\":1234.8},{\"designation\":\"Adaptateur USB-C\",\"quantite\":11,\"prix_unitaire_ht\":151.8,\"montant_ht\":1669.8},{\"designation\":\"Station d’accueil\",\"quantite\":3,\"prix_unitaire_ht\":1138.5,\"montant_ht\":3415.5},{\"designation\":\"Disque SSD 1 To\",\"quantite\":8,\"prix_unitaire_ht\":1038.4,\"montant_ht\":8307.2}],\"total_ht\":14966.6,\"taux_tva\":20,\"montant_tva\":2993.32,\"total_ttc\":17959.92}",
+  "prediction": {
+   "numero": "FAC-2025-00033",
+   "date": "2025-09-15",
+   "date_echeance": "2025-09-30",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Bureau SARL",
+    "adresse": "245, rue des Oliviers",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Zelvia Digital SARL",
+    "adresse": "270, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 2,
+     "prix_unitaire_ht": 169.65,
+     "montant_ht": 339.3
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 12,
+     "prix_unitaire_ht": 102.9,
+     "montant_ht": 1234.8
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 11,
+     "prix_unitaire_ht": 151.8,
+     "montant_ht": 1669.8
+    },
+    {
+     "designation": "Station d’accueil",
+     "quantite": 3,
+     "prix_unitaire_ht": 1138.5,
+     "montant_ht": 3415.5
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 8,
+     "prix_unitaire_ht": 1038.4,
+     "montant_ht": 8307.2
+    }
+   ],
+   "total_ht": 14966.6,
+   "taux_tva": 20,
+   "montant_tva": 2993.32,
+   "total_ttc": 17959.92
+  }
+ },
+ {
+  "image": "images/facture_00039.jpg",
+  "target": {
+   "numero": "FAC-2026-00039",
+   "date": "2026-07-01",
+   "date_echeance": "2026-08-15",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Design SARL",
+    "adresse": "243, rue des Oliviers",
+    "ville": "Tanger"
+   },
+   "client": {
+    "nom": "Kenzia Conseil SARL",
+    "adresse": "24, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Souris optique",
+     "quantite": 3,
+     "prix_unitaire_ht": 79.8,
+     "montant_ht": 239.4
+    },
+    {
+     "designation": "Station d’accueil",
+     "quantite": 1,
+     "prix_unitaire_ht": 966.0,
+     "montant_ht": 966.0
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 5,
+     "prix_unitaire_ht": 61.02,
+     "montant_ht": 305.1
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 6,
+     "prix_unitaire_ht": 181.35,
+     "montant_ht": 1088.1
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 3,
+     "prix_unitaire_ht": 439.35,
+     "montant_ht": 1318.05
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 6,
+     "prix_unitaire_ht": 371.3,
+     "montant_ht": 2227.8
+    }
+   ],
+   "total_ht": 6144.45,
+   "taux_tva": 20,
+   "montant_tva": 1228.89,
+   "total_ttc": 7373.34
+  },
+  "brut": "{\"numero\":\"FAC-2026-00039\",\"date\":\"2026-07-01\",\"date_echeance\":\"2026-08-15\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Kenzia Design SARL\",\"adresse\":\"243, rue des Oliviers\",\"ville\":\"Tanger\"},\"client\":{\"nom\":\"Kenzia Conseil SARL\",\"adresse\":\"24, rue des Orangers\",\"ville\":\"Rabat\"},\"lignes\":[{\"designation\":\"Souris optique\",\"quantite\":3,\"prix_unitaire_ht\":79.8,\"montant_ht\":239.4},{\"designation\":\"Station d’accueil\",\"quantite\":1,\"prix_unitaire_ht\":966.0,\"montant_ht\":966.0},{\"designation\":\"Ramette de papier A4\",\"quantite\":5,\"prix_unitaire_ht\":61.02,\"montant_ht\":305.1},{\"designation\":\"Clavier sans fil\",\"quantite\":6,\"prix_unitaire_ht\":181.35,\"montant_ht\":1088.1},{\"designation\":\"Cartouche de toner\",\"quantite\":3,\"prix_unitaire_ht\":439.35,\"montant_ht\":1318.05},{\"designation\":\"Webcam HD\",\"quantite\":6,\"prix_unitaire_ht\":371.3,\"montant_ht\":2227.8}],\"total_ht\":6144.45,\"taux_tva\":20,\"montant_tva\":1228.89,\"total_ttc\":7373.34}",
+  "prediction": {
+   "numero": "FAC-2026-00039",
+   "date": "2026-07-01",
+   "date_echeance": "2026-08-15",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Design SARL",
+    "adresse": "243, rue des Oliviers",
+    "ville": "Tanger"
+   },
+   "client": {
+    "nom": "Kenzia Conseil SARL",
+    "adresse": "24, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "lignes": [
+    {
+     "designation": "Souris optique",
+     "quantite": 3,
+     "prix_unitaire_ht": 79.8,
+     "montant_ht": 239.4
+    },
+    {
+     "designation": "Station d’accueil",
+     "quantite": 1,
+     "prix_unitaire_ht": 966.0,
+     "montant_ht": 966.0
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 5,
+     "prix_unitaire_ht": 61.02,
+     "montant_ht": 305.1
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 6,
+     "prix_unitaire_ht": 181.35,
+     "montant_ht": 1088.1
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 3,
+     "prix_unitaire_ht": 439.35,
+     "montant_ht": 1318.05
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 6,
+     "prix_unitaire_ht": 371.3,
+     "montant_ht": 2227.8
+    }
+   ],
+   "total_ht": 6144.45,
+   "taux_tva": 20,
+   "montant_tva": 1228.89,
+   "total_ttc": 7373.34
+  }
+ },
+ {
+  "image": "images/facture_00241.jpg",
+  "target": {
+   "numero": "FAC-2025-00241",
+   "date": "2025-02-20",
+   "date_echeance": "2025-03-07",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Design SARL",
+    "adresse": "116, avenue des Cèdres",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Melora Bureau SARL",
+    "adresse": "68, rue des Orangers",
+    "ville": "Marrakech"
+   },
+   "lignes": [
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 4,
+     "prix_unitaire_ht": 51.84,
+     "montant_ht": 207.36
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 1,
+     "prix_unitaire_ht": 285.2,
+     "montant_ht": 285.2
+    },
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 8,
+     "prix_unitaire_ht": 669.6,
+     "montant_ht": 5356.8
+    }
+   ],
+   "total_ht": 5849.36,
+   "taux_tva": 20,
+   "montant_tva": 1169.87,
+   "total_ttc": 7019.23
+  },
+  "brut": "{\"numero\":\"FAC-2025-00241\",\"date\":\"2025-02-20\",\"date_echeance\":\"2025-03-07\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Kenzia Design SARL\",\"adresse\":\"116, avenue des Cèdres\",\"ville\":\"Oujda\"},\"client\":{\"nom\":\"Melora Bureau SARL\",\"adresse\":\"68, rue des Orangers\",\"ville\":\"Marrakech\"},\"lignes\":[{\"designation\":\"Ramette de papier A4\",\"quantite\":4,\"prix_unitaire_ht\":51.84,\"montant_ht\":207.36},{\"designation\":\"Casque USB\",\"quantite\":1,\"prix_unitaire_ht\":285.2,\"montant_ht\":285.2},{\"designation\":\"Routeur Wi-Fi\",\"quantite\":8,\"prix_unitaire_ht\":669.6,\"montant_ht\":5356.8}],\"total_ht\":5849.36,\"taux_tva\":20,\"montant_tva\":1169.87,\"total_ttc\":7019.23}",
+  "prediction": {
+   "numero": "FAC-2025-00241",
+   "date": "2025-02-20",
+   "date_echeance": "2025-03-07",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Kenzia Design SARL",
+    "adresse": "116, avenue des Cèdres",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Melora Bureau SARL",
+    "adresse": "68, rue des Orangers",
+    "ville": "Marrakech"
+   },
+   "lignes": [
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 4,
+     "prix_unitaire_ht": 51.84,
+     "montant_ht": 207.36
+    },
+    {
+     "designation": "Casque USB",
+     "quantite": 1,
+     "prix_unitaire_ht": 285.2,
+     "montant_ht": 285.2
+    },
+    {
+     "designation": "Routeur Wi-Fi",
+     "quantite": 8,
+     "prix_unitaire_ht": 669.6,
+     "montant_ht": 5356.8
+    }
+   ],
+   "total_ht": 5849.36,
+   "taux_tva": 20,
+   "montant_tva": 1169.87,
+   "total_ttc": 7019.23
+  }
+ },
+ {
+  "image": "images/facture_00142.jpg",
+  "target": {
+   "numero": "FAC-2025-00142",
+   "date": "2025-08-09",
+   "date_echeance": "2025-09-08",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Darylo Digital SARL",
+    "adresse": "5, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Solvia Solutions SARL",
+    "adresse": "39, avenue des Cèdres",
+    "ville": "Kénitra"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 10,
+     "prix_unitaire_ht": 265.29,
+     "montant_ht": 2652.9
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 7,
+     "prix_unitaire_ht": 46.98,
+     "montant_ht": 328.86
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 9,
+     "prix_unitaire_ht": 165.2,
+     "montant_ht": 1486.8
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 4,
+     "prix_unitaire_ht": 469.8,
+     "montant_ht": 1879.2
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 7,
+     "prix_unitaire_ht": 115.5,
+     "montant_ht": 808.5
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 11,
+     "prix_unitaire_ht": 160.05,
+     "montant_ht": 1760.55
+    }
+   ],
+   "total_ht": 8916.81,
+   "taux_tva": 20,
+   "montant_tva": 1783.36,
+   "total_ttc": 10700.17
+  },
+  "brut": "{\"numero\":\"FAC-2025-00142\",\"date\":\"2025-08-09\",\"date_echeance\":\"2025-09-08\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Darylo Digital SARL\",\"adresse\":\"5, rue des Orangers\",\"ville\":\"Rabat\"},\"client\":{\"nom\":\"Solvia Solutions SARL\",\"adresse\":\"39, avenue des Cédres\",\"ville\":\"Kénitra\"},\"lignes\":[{\"designation\":\"Support pour ordinateur\",\"quantite\":10,\"prix_unitaire_ht\":265.29,\"montant_ht\":2652.9},{\"designation\":\"Ramette de papier A4\",\"quantite\":7,\"prix_unitaire_ht\":46.98,\"montant_ht\":328.86},{\"designation\":\"Multiprise 6 prises\",\"quantite\":9,\"prix_unitaire_ht\":165.2,\"montant_ht\":1486.8},{\"designation\":\"Cartouche de toner\",\"quantite\":4,\"prix_unitaire_ht\":489.8,\"montant_ht\":1879.2},{\"designation\":\"Clé USB 64 Go\",\"quantite\":7,\"prix_unitaire_ht\":115.5,\"montant_ht\":808.5},{\"designation\":\"Adaptateur USB-C\",\"quantite\":11,\"prix_unitaire_ht\":160.05,\"montant_ht\":1760.55}],\"total_ht\":8916.81,\"taux_tva\":20,\"montant_tva\":1783.36,\"total_ttc\":10700.17}",
+  "prediction": {
+   "numero": "FAC-2025-00142",
+   "date": "2025-08-09",
+   "date_echeance": "2025-09-08",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Darylo Digital SARL",
+    "adresse": "5, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Solvia Solutions SARL",
+    "adresse": "39, avenue des Cédres",
+    "ville": "Kénitra"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 10,
+     "prix_unitaire_ht": 265.29,
+     "montant_ht": 2652.9
+    },
+    {
+     "designation": "Ramette de papier A4",
+     "quantite": 7,
+     "prix_unitaire_ht": 46.98,
+     "montant_ht": 328.86
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 9,
+     "prix_unitaire_ht": 165.2,
+     "montant_ht": 1486.8
+    },
+    {
+     "designation": "Cartouche de toner",
+     "quantite": 4,
+     "prix_unitaire_ht": 489.8,
+     "montant_ht": 1879.2
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 7,
+     "prix_unitaire_ht": 115.5,
+     "montant_ht": 808.5
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 11,
+     "prix_unitaire_ht": 160.05,
+     "montant_ht": 1760.55
+    }
+   ],
+   "total_ht": 8916.81,
+   "taux_tva": 20,
+   "montant_tva": 1783.36,
+   "total_ttc": 10700.17
+  }
+ },
+ {
+  "image": "images/facture_00037.jpg",
+  "target": {
+   "numero": "FAC-2026-00037",
+   "date": "2026-06-10",
+   "date_echeance": "2026-07-25",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Solvia Conseil SARL",
+    "adresse": "248, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Darylo Pro SARL",
+    "adresse": "41, rue des Oliviers",
+    "ville": "Safi"
+   },
+   "lignes": [
+    {
+     "designation": "Webcam HD",
+     "quantite": 8,
+     "prix_unitaire_ht": 375.25,
+     "montant_ht": 3002.0
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 6,
+     "prix_unitaire_ht": 91.2,
+     "montant_ht": 547.2
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 12,
+     "prix_unitaire_ht": 149.8,
+     "montant_ht": 1797.6
+    },
+    {
+     "designation": "Câble réseau 5 m",
+     "quantite": 9,
+     "prix_unitaire_ht": 50.47,
+     "montant_ht": 454.23
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 6,
+     "prix_unitaire_ht": 88.2,
+     "montant_ht": 529.2
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 12,
+     "prix_unitaire_ht": 161.85,
+     "montant_ht": 1942.2
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 11,
+     "prix_unitaire_ht": 183.15,
+     "montant_ht": 2014.65
+    }
+   ],
+   "total_ht": 10287.08,
+   "taux_tva": 20,
+   "montant_tva": 2057.42,
+   "total_ttc": 12344.5
+  },
+  "brut": "{\"numero\":\"FAC-2026-00037\",\"date\":\"2026-06-10\",\"date_echeance\":\"2026-07-25\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Solvia Conseil SARL\",\"adresse\":\"248, rue des Orangers\",\"ville\":\"Rabat\"},\"client\":{\"nom\":\"Darylo Pro SARL\",\"adresse\":\"41, rue des Oliviers\",\"ville\":\"Safi\"},\"lignes\":[{\"designation\":\"Webcam HD\",\"quantite\":8,\"prix_unitaire_ht\":375.25,\"montant_ht\":3002.0},{\"designation\":\"Souris optique\",\"quantite\":6,\"prix_unitaire_ht\":91.2,\"montant_ht\":547.2},{\"designation\":\"Multiprise 6 prises\",\"quantite\":12,\"prix_unitaire_ht\":149.8,\"montant_ht\":1797.6},{\"designation\":\"Câble réseau 5 m\",\"quantite\":9,\"prix_unitaire_ht\":50.47,\"montant_ht\":454.23},{\"designation\":\"Clé USB 64 Go\",\"quantite\":6,\"prix_unitaire_ht\":88.2,\"montant_ht\":529.2},{\"designation\":\"Clavier sans fil\",\"quantite\":12,\"prix_unitaire_ht\":161.85,\"montant_ht\":1942.2},{\"designation\":\"Adaptateur USB-C\",\"quantite\":11,\"prix_unitaire_ht\":183.15,\"montant_ht\":2014.65}],\"total_ht\":10287.08,\"taux_tva\":20,\"montant_tva\":2057.42,\"total_ttc\":12344.5}",
+  "prediction": {
+   "numero": "FAC-2026-00037",
+   "date": "2026-06-10",
+   "date_echeance": "2026-07-25",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Solvia Conseil SARL",
+    "adresse": "248, rue des Orangers",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Darylo Pro SARL",
+    "adresse": "41, rue des Oliviers",
+    "ville": "Safi"
+   },
+   "lignes": [
+    {
+     "designation": "Webcam HD",
+     "quantite": 8,
+     "prix_unitaire_ht": 375.25,
+     "montant_ht": 3002.0
+    },
+    {
+     "designation": "Souris optique",
+     "quantite": 6,
+     "prix_unitaire_ht": 91.2,
+     "montant_ht": 547.2
+    },
+    {
+     "designation": "Multiprise 6 prises",
+     "quantite": 12,
+     "prix_unitaire_ht": 149.8,
+     "montant_ht": 1797.6
+    },
+    {
+     "designation": "Câble réseau 5 m",
+     "quantite": 9,
+     "prix_unitaire_ht": 50.47,
+     "montant_ht": 454.23
+    },
+    {
+     "designation": "Clé USB 64 Go",
+     "quantite": 6,
+     "prix_unitaire_ht": 88.2,
+     "montant_ht": 529.2
+    },
+    {
+     "designation": "Clavier sans fil",
+     "quantite": 12,
+     "prix_unitaire_ht": 161.85,
+     "montant_ht": 1942.2
+    },
+    {
+     "designation": "Adaptateur USB-C",
+     "quantite": 11,
+     "prix_unitaire_ht": 183.15,
+     "montant_ht": 2014.65
+    }
+   ],
+   "total_ht": 10287.08,
+   "taux_tva": 20,
+   "montant_tva": 2057.42,
+   "total_ttc": 12344.5
+  }
+ },
+ {
+  "image": "images/facture_00248.jpg",
+  "target": {
+   "numero": "FAC-2025-00248",
+   "date": "2025-08-03",
+   "date_echeance": "2025-09-17",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Conseil SARL",
+    "adresse": "112, rue des Jardins",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Norali Distribution SARL",
+    "adresse": "22, boulevard des Arts",
+    "ville": "Oujda"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 2,
+     "prix_unitaire_ht": 258.12,
+     "montant_ht": 516.24
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 9,
+     "prix_unitaire_ht": 721.6,
+     "montant_ht": 6494.4
+    }
+   ],
+   "total_ht": 7010.64,
+   "taux_tva": 20,
+   "montant_tva": 1402.13,
+   "total_ttc": 8412.77
+  },
+  "brut": "{\"numero\":\"FAC-2025-00248\",\"date\":\"2025-08-03\",\"date_echeance\":\"2025-09-17\",\"mode_paiement\":\"Virement\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Tazira Conseil SARL\",\"adresse\":\"112, rue des Jardins\",\"ville\":\"Rabat\"},\"client\":{\"nom\":\"Norali Distribution SARL\",\"adresse\":\"22, boulevard des Arts\",\"ville\":\"Oujda\"},\"lignes\":[{\"designation\":\"Support pour ordinateur\",\"quantite\":2,\"prix_unitaire_ht\":258.12,\"montant_ht\":516.24},{\"designation\":\"Disque SSD 1 To\",\"quantite\":9,\"prix_unitaire_ht\":721.6,\"montant_ht\":6494.4}],\"total_ht\":7010.64,\"taux_tva\":20,\"montant_tva\":1402.13,\"total_ttc\":8412.77}",
+  "prediction": {
+   "numero": "FAC-2025-00248",
+   "date": "2025-08-03",
+   "date_echeance": "2025-09-17",
+   "mode_paiement": "Virement",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Tazira Conseil SARL",
+    "adresse": "112, rue des Jardins",
+    "ville": "Rabat"
+   },
+   "client": {
+    "nom": "Norali Distribution SARL",
+    "adresse": "22, boulevard des Arts",
+    "ville": "Oujda"
+   },
+   "lignes": [
+    {
+     "designation": "Support pour ordinateur",
+     "quantite": 2,
+     "prix_unitaire_ht": 258.12,
+     "montant_ht": 516.24
+    },
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 9,
+     "prix_unitaire_ht": 721.6,
+     "montant_ht": 6494.4
+    }
+   ],
+   "total_ht": 7010.64,
+   "taux_tva": 20,
+   "montant_tva": 1402.13,
+   "total_ttc": 8412.77
+  }
+ },
+ {
+  "image": "images/facture_00236.jpg",
+  "target": {
+   "numero": "FAC-2025-00236",
+   "date": "2025-03-30",
+   "date_echeance": "2025-04-29",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Lumero Distribution SARL",
+    "adresse": "221, rue des Jardins",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Lumero Conseil SARL",
+    "adresse": "260, boulevard des Arts",
+    "ville": "Oujda"
+   },
+   "lignes": [
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 7,
+     "prix_unitaire_ht": 827.2,
+     "montant_ht": 5790.4
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 10,
+     "prix_unitaire_ht": 410.8,
+     "montant_ht": 4108.0
+    }
+   ],
+   "total_ht": 9898.4,
+   "taux_tva": 20,
+   "montant_tva": 1979.68,
+   "total_ttc": 11878.08
+  },
+  "brut": "{\"numero\":\"FAC-2025-00236\",\"date\":\"2025-03-30\",\"date_echeance\":\"2025-04-29\",\"mode_paiement\":\"Chèque\",\"devise\":\"MAD\",\"fournisseur\":{\"nom\":\"Lumero Distribution SARL\",\"adresse\":\"221, rue des Jardins\",\"ville\":\"Oujda\"},\"client\":{\"nom\":\"Lumero Conseil SARL\",\"adresse\":\"260, boulevard des Arts\",\"ville\":\"Oujda\"},\"lignes\":[{\"designation\":\"Disque SSD 1 To\",\"quantite\":7,\"prix_unitaire_ht\":827.2,\"montant_ht\":5790.4},{\"designation\":\"Webcam HD\",\"quantite\":10,\"prix_unitaire_ht\":410.8,\"montant_ht\":4108.0}],\"total_ht\":9898.4,\"taux_tva\":20,\"montant_tva\":1979.68,\"total_ttc\":11878.08}",
+  "prediction": {
+   "numero": "FAC-2025-00236",
+   "date": "2025-03-30",
+   "date_echeance": "2025-04-29",
+   "mode_paiement": "Chèque",
+   "devise": "MAD",
+   "fournisseur": {
+    "nom": "Lumero Distribution SARL",
+    "adresse": "221, rue des Jardins",
+    "ville": "Oujda"
+   },
+   "client": {
+    "nom": "Lumero Conseil SARL",
+    "adresse": "260, boulevard des Arts",
+    "ville": "Oujda"
+   },
+   "lignes": [
+    {
+     "designation": "Disque SSD 1 To",
+     "quantite": 7,
+     "prix_unitaire_ht": 827.2,
+     "montant_ht": 5790.4
+    },
+    {
+     "designation": "Webcam HD",
+     "quantite": 10,
+     "prix_unitaire_ht": 410.8,
+     "montant_ht": 4108.0
+    }
+   ],
+   "total_ht": 9898.4,
+   "taux_tva": 20,
+   "montant_tva": 1979.68,
+   "total_ttc": 11878.08
+  }
+ }
+]
