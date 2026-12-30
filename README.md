@@ -291,3 +291,19 @@ Exemple dans l'interface (mode « SAV agentique ») :
 - Le modèle fine-tuné n'a vu que 24 exemples génériques de gestion de tâches : sa priorité est correcte dans 71 % des cas sur la validation. D'où la validation et la correction humaines des tickets.
 - Pistes d'amélioration : plus d'exemples d'entraînement orientés maintenance (surtout `priorite` et `bloquant`) et un jeu de test distinct de la validation.
 - Non réalisé : client Telegram/Discord, API FastAPI avec authentification, déploiement Docker Compose complet.
+
+## Activité pratique n°7 — Fine-tuning d'un VLM pour l'extraction de factures
+
+Un modèle vision-langage (`Qwen2.5-VL-3B-Instruct`) est affiné avec LoRA (`q_proj`, `v_proj`) pour lire l'image d'une facture et produire un JSON structuré (numéro, dates, fournisseur, client, lignes, totaux). Entraînement sur Google Colab (GPU T4), dossier `finetune_vlm/`.
+
+| Métrique (30 factures de test) | Avant | Après |
+|---|---:|---:|
+| JSON strict | 100 % | 100 % |
+| Champs exacts | 98,47 % | 99,75 % |
+| **Facture exacte** | **63,33 %** | **93,33 %** |
+| **Lignes exactes** | **73,33 %** | **93,33 %** |
+
+Dans l'interface, la page **Extraction factures** (barre latérale de Streamlit, dossier `pages/`) présente les résultats, les courbes de loss et des exemples de prédictions (JSON attendu, modèle de base, modèle fine-tuné).
+Les prédictions ont été calculées sur Colab ; l'inférence en direct demande un GPU et se fait dans `finetune_vlm/colab_vlm_factures.ipynb`.
+
+Dépôt dédié à l'activité : https://github.com/Aya-khalil167/FineTuning-VLM-Factures
