@@ -124,3 +124,12 @@ def test_ancien_ticket_normalise(tmp_path):
 
 def test_historique():
     assert M.get_equipment_history("sn-1001")[0]["date"] >= M.get_equipment_history("SN-1001")[-1]["date"]
+
+
+def test_approuver_et_creer():
+    t = brouillon()
+    ouvert = M.approuver_et_creer(t["id"], "aya")
+    assert ouvert["statut"] == M.OUVERT
+    assert M.approuver_et_creer(t["id"], "aya") is None          # déjà traité
+    with pytest.raises(S.AccesRefuse):
+        M.approuver_et_creer(brouillon("Autre panne : fuite d'eau")["id"], "stagiaire")

@@ -202,43 +202,7 @@ if q := st.chat_input("Posez votre question sur le document…"):
     st.session_state.chat.append({"role": "assistant", "content": ans, "calls": calls,
                                   "sources": sources, "show_figs": show_figs, "sav": sav_res})
 
-    # ---------------- Tickets de maintenance (validation humaine) ----------------
-from sav import maintenance as MT
+# ---------------- Tickets de maintenance (approbation humaine, droits vérifiés côté serveur) ----------------
+from sav.ui_tickets import panneau_tickets
 
-CATEGORIES = ["developpement", "bug", "reunion", "redaction", "analyse_donnees",
-              "administratif", "support_client", "autre"]
-PRIORITES = ["haute", "moyenne", "basse"]
-
-
-def _decider(ticket_id, accepte):
-    """Appelé par les boutons : c'est l'humain qui décide, jamais l'agent."""
-    corrections = {"categorie": st.session_state.get(f"cat_{ticket_id}"),
-                   "priorite": st.session_state.get(f"pri_{ticket_id}"),
-                   "bloquant": st.session_state.get(f"blo_{ticket_id}")}
-    MT.decider_ticket(ticket_id, accepte, corrections)
-
-
-with st.sidebar:
-    st.header("3. Tickets de maintenance")
-    attente = MT.lister_tickets(MT.EN_ATTENTE)
-    st.caption(f"{len(attente)} ticket(s) en attente de validation humaine")
-    for t in attente:
-        with st.container(border=True):
-            st.markdown(f"**{t['id']}** · {t['numero_serie']}")
-            st.write(t["description"])
-            st.caption("Proposition du modèle fine-tuné, à vérifier avant validation :")
-            cat = t["categorie"] if t["categorie"] in CATEGORIES else "autre"
-            pri = t["priorite"] if t["priorite"] in PRIORITES else "moyenne"
-            st.selectbox("Catégorie", CATEGORIES, index=CATEGORIES.index(cat), key=f"cat_{t['id']}")
-            st.selectbox("Priorité", PRIORITES, index=PRIORITES.index(pri), key=f"pri_{t['id']}")
-            st.checkbox("Bloquant", value=bool(t["bloquant"]), key=f"blo_{t['id']}")
-            c1, c2 = st.columns(2)
-            c1.button("✅ Valider", key=f"ok_{t['id']}", on_click=_decider, args=(t["id"], True))
-            c2.button("❌ Refuser", key=f"no_{t['id']}", on_click=_decider, args=(t["id"], False))
-    traites = [t for t in MT.lister_tickets() if t["statut"] != MT.EN_ATTENTE]
-    if traites:
-        with st.expander(f"Tickets traités ({len(traites)})"):
-            for t in traites:
-                icone = "✅" if t["statut"] == MT.VALIDE else "❌"
-                corr = " (corrigé par l'humain)" if t.get("corrections_humaines") else ""
-                st.write(f"{icone} {t['id']} · {t['numero_serie']} · {t['categorie']} / {t['priorite']}{corr}")
+panneau_tickets()

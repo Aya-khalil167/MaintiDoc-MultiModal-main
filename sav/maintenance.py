@@ -18,7 +18,6 @@ INTERVENTIONS = DATA / "interventions.json"
 TICKETS = DATA / "tickets.json"
 
 EN_ATTENTE, OUVERT, REFUSE, ANNULE = "en_attente_validation", "ouvert", "refuse", "annule"
-VALIDE = OUVERT  # ancien nom, conservé pour compatibilité
 
 
 def _now() -> str:
@@ -193,11 +192,9 @@ def ticket_texte(t: dict) -> str:
             f"Statut : {t['statut']} (le ticket n'est créé qu'après approbation humaine).")
 
 
-# ------------------------------------------------------------------ Compatibilité (supprimé à l'étape 3, commit 4)
-def decider_ticket(ticket_id: str, accepte: bool, corrections: dict | None = None, utilisateur: str = "aya") -> dict | None:
-    """Ancienne interface (bouton Valider/Refuser) : utilisée jusqu'à la nouvelle interface."""
-    if not accepte:
-        return refuser_brouillon(ticket_id, utilisateur)
+def approuver_et_creer(ticket_id: str, utilisateur: str, corrections: dict | None = None) -> dict | None:
+    """Parcours de l'interface : approbation humaine (jeton signé) puis création vérifiée par create_ticket.
+    Renvoie None si le brouillon n'est plus en attente ; lève AccesRefuse si l'utilisateur n'a pas le droit."""
     jeton = approuver_brouillon(ticket_id, utilisateur, corrections)
     if jeton is None:
         return None
