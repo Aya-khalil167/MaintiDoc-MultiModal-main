@@ -59,3 +59,11 @@ def test_jeton_expire():
 
 def test_empreinte_insensible_aux_espaces_et_a_la_casse_du_sn():
     assert S.empreinte_contenu("sn-1001", " Panne ", "a  b") == S.empreinte_contenu("SN-1001", "Panne", "a b")
+
+
+def test_jeton_invalide_si_le_secret_change(monkeypatch):
+    monkeypatch.setenv("SAV_SECRET", "secret-A")
+    jeton = S.creer_jeton("T-0001", *ARGS, "aya")
+    monkeypatch.setenv("SAV_SECRET", "secret-B")
+    with pytest.raises(S.JetonInvalide):
+        S.verifier_jeton(jeton, *ARGS)

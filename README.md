@@ -257,8 +257,8 @@ Le gain porte sur le choix des valeurs (catégorie, priorité), pas sur le forma
 ```
 Orchestrateur ──► Agent Dépanneur (LLM + ToolNode) ──► MCP (Streamable HTTP) ──► serveur MCP
                                                                                    ├─ rag_multimodal ──► ChromaDB
-                                                                                   ├─ historique_equipement ──► interventions.json
-                                                                                   └─ preparer_ticket_maintenance
+                                                                                   ├─ get_equipment_history / get_open_tickets ──► interventions.json, tickets.json
+                                                                                   └─ prepare_ticket_draft  (create_ticket : refusé à l'agent, voir étape 3)
                                                                                           └─► modèle fine-tuné (LoRA) : catégorie, priorité, bloquant
                                                                                                    │ brouillon « en attente de validation »
                                                                                                    ▼
@@ -270,7 +270,7 @@ Orchestrateur ──► Agent Dépanneur (LLM + ToolNode) ──► MCP (Streama
 | `sav/ticket_classifier.py` | Charge le modèle de base + l'adaptateur LoRA ; outil `classer_ticket` |
 | `sav/maintenance.py` | Historique des interventions, brouillons de tickets, décision humaine tracée |
 | `sav/data/interventions.json` | Historique fictif des interventions par numéro de série |
-| `sav/mcp_server.py` | Expose `rag_multimodal`, `historique_equipement`, `preparer_ticket_maintenance` |
+| `sav/mcp_server.py` | Expose `rag_multimodal`, `get_equipment_history`, `get_open_tickets`, `prepare_ticket_draft`, `create_ticket` |
 
 **Validation humaine :** l'agent ne peut que préparer un brouillon (`en_attente_validation`). La validation, la correction et le refus se font avec des boutons dans le panneau « Tickets de maintenance » de l'interface ; aucune fonction de validation n'est exposée à l'agent. Les corrections humaines (valeur avant/après) sont enregistrées dans `sav/data/tickets.json` (non versionné).
 
@@ -307,3 +307,45 @@ Dans l'interface, la page **Extraction factures** (barre latérale de Streamlit,
 Les prédictions ont été calculées sur Colab ; l'inférence en direct demande un GPU et se fait dans `finetune_vlm/colab_vlm_factures.ipynb`.
 
 Dépôt dédié à l'activité : https://github.com/Aya-khalil167/FineTuning-VLM-Factures
+
+
+## Feuille de route — Étape 3 : agent LangGraph, outils MCP et approbation humaine
+
+L'agent peut **préparer** un ticket, jamais le créer. La création exige un jeton d'approbation que seul un humain autorisé obtient, et le serveur le vérifie à chaque appel.
+
+```
+Agent (LangGraph)  ──liste blanche──►  serveur MCP
+   rag_multimodal · get_equipment_history · get_open_tickets · prepare_ticket_draft
+                                          │ brouillon « en_attente_validation »
+Humain (technicien) ── Approuver ──► jeton HMAC (contenu exact + utilisateur + expiration 15 min)
+                                          ▼
+              create_ticket(equipment_id, title, description, approval_token)
+              signature · expiration · contenu · droits revérifiés côté serveur → ticket « ouvert »
+```
+
+| Fichier | Rôle |
+|---|---|
+| `sav/securite.py` | Utilisateurs et rôles (`sav/data/utilisateurs.json`), jetons d'approbation signés (HMAC-SHA256) |
+| `sav/maintenance.py` | Brouillons, `get_open_tickets`, `create_ticket`, refus, annulation, anti-doublon |
+| `sav/mcp_server.py` | Outils MCP : `rag_multimodal`, `get_equipment_history`, `get_open_tickets`, `prepare_ticket_draft`, `create_ticket` |
+| `sav/politique_outils.py` | Liste blanche des outils de l'agent (sans `create_ticket`) |
+| `sav/ui_tickets.py` | Panneau Streamlit : choix de l'utilisateur, Approuver / Refuser / Annuler |
+| `tests/` | 34 tests pytest (jetons, rôles, doublons, MCP, panneau Streamlit) |
+
+**Garanties vérifiées par les tests**
+- sans jeton, avec un jeton falsifié, expiré, ou après modification du contenu : aucune création ;
+- un rôle « lecteur » ne peut ni approuver ni annuler (refus côté serveur, pas seulement boutons grisés) ;
+- idempotence : un même contenu ne donne jamais deux tickets, rejouer un jeton renvoie le ticket existant ;
+- un brouillon refusé ou annulé ne peut plus être créé avec un ancien jeton ;
+- `create_ticket` n'est pas dans les outils donnés à l'agent.
+
+**Secret de signature :** variable d'environnement `SAV_SECRET`, sinon fichier local `sav/data/.secret` généré automatiquement (non versionné).
+
+```bash
+python -m pytest tests -q
+```
+
+**Limites connues**
+- L'identité de l'utilisateur est choisie dans une liste (démo) : pas d'authentification réelle avant l'API FastAPI (étape 4).
+- Le serveur MCP n'authentifie pas encore l'appelant : la sécurité repose sur le jeton signé.
+- Les tests utilisent un faux classifieur et un faux RAG ; le parcours complet avec Ollama, ChromaDB et le modèle LoRA se vérifie à la main.
