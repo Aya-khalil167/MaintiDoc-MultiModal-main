@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip("langgraph")
 pytest.importorskip("langchain_ollama")
 
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, ToolMessage
 
 from sav.orchestrateur import SYNTH_PROMPT, build_orchestrator
 
@@ -21,36 +21,70 @@ class FauxLLM:
 
 
 class FauxAgent:
-    def __init__(self, texte):
-        self.texte, self.recu = texte, None
+    def __init__(self, texte, messages=None):
+        self.texte, self.recu, self.messages = texte, None, messages
 
     async def ainvoke(self, entree):
         self.recu = entree["messages"][-1].content
-        return {"messages": [AIMessage(content=self.texte)]}
+        return {"messages": self.messages or [AIMessage(content=self.texte)]}
 
 
-def lancer(question):
-    dep, gar = FauxAgent("Brouillon T-0001 préparé."), FauxAgent("Sous garantie.")
-    graphe = build_orchestrator(FauxLLM('{"depanneur": true, "garantie": false}'), FauxLLM("ok"), dep, gar)
+class FauxDrafter:
+    def __init__(self):
+        self.appels = []
+
+    async def __call__(self, equipment_id, description):
+        self.appels.append((equipment_id, description))
+        return "Brouillon de ticket T-0007 préparé pour SN-1001. Statut : en_attente_validation."
+
+
+def lancer(question, dep=None, synth="Voici le diagnostic. Votre ticket a été créé avec succès (T-1234)."):
+    dep, gar, dr, sy = dep or FauxAgent("Erreur E42."), FauxAgent("Sous garantie."), FauxDrafter(), FauxLLM(synth)
+    graphe = build_orchestrator(FauxLLM('{"depanneur": true, "garantie": false}'), sy, dep, gar, drafter=dr)
     res = asyncio.run(graphe.ainvoke({"question": question, "image_path": None}))
-    return res, dep, gar
+    return res, dep, dr, sy
 
 
 def test_numero_de_serie_rappele_au_depanneur():
-    _, dep, _ = lancer("Mon distributeur SN-1001 affiche l'erreur E42, crée-moi un ticket")
+    _, dep, _, _ = lancer("Mon distributeur SN-1001 affiche l'erreur E42, crée-moi un ticket")
     assert "SN-1001" in dep.recu and "Ne le redemande pas" in dep.recu
 
 
 def test_pas_de_rappel_sans_numero_de_serie():
-    _, dep, _ = lancer("Mon distributeur affiche l'erreur E42")
+    _, dep, _, _ = lancer("Mon distributeur affiche l'erreur E42")
     assert "Ne le redemande pas" not in dep.recu
 
 
 def test_prompt_de_synthese_interdit_les_inventions():
     assert "ne le redemande jamais" in SYNTH_PROMPT
-    assert "T-xxxx" in SYNTH_PROMPT
+    assert "JAMAIS de ticket" in SYNTH_PROMPT
 
 
 def test_demande_de_ticket_route_vers_depanneur_et_garantie():
-    res, _, _ = lancer("SN-1001 erreur E42, crée-moi un ticket")
+    res, _, _, _ = lancer("SN-1001 erreur E42, crée-moi un ticket")
     assert res["need_depanneur"] and res["need_garantie"]
+
+
+def test_brouillon_prepare_par_le_code_et_ajoute_a_la_reponse():
+    res, dep, dr, sy = lancer("Mon distributeur SN-1001 affiche l'erreur E42, crée-moi un ticket")
+    assert dr.appels and dr.appels[0][0] == "SN-1001"
+    assert "ne prépare aucun ticket" in dep.recu
+    assert res["final"].endswith("Brouillon de ticket T-0007 préparé pour SN-1001. Statut : en_attente_validation.")
+    entree_synthese = sy.appels[0][-1].content
+    assert "T-0007" not in entree_synthese            # le LLM de synthèse ne reçoit aucune info de ticket
+
+
+def test_pas_de_brouillon_sans_demande_de_ticket():
+    res, _, dr, _ = lancer("Mon distributeur SN-1001 affiche l'erreur E42")
+    assert dr.appels == [] and "🎫" not in res["final"]
+
+
+def test_pas_de_brouillon_sans_numero_de_serie():
+    _, _, dr, _ = lancer("Crée-moi un ticket, mon distributeur est en panne")
+    assert dr.appels == []
+
+
+def test_reponse_vide_de_l_agent_replie_sur_les_outils():
+    msgs = [AIMessage(content=""), ToolMessage(content="Historique : E42 capteur remplacé", tool_call_id="1")]
+    res, _, _, _ = lancer("SN-1001 erreur E42", dep=FauxAgent("", messages=msgs))
+    assert "capteur remplacé" in res["rep_depanneur"]

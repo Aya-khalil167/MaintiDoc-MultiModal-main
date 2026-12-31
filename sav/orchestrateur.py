@@ -12,10 +12,11 @@ from langchain_ollama import ChatOllama
 from langgraph.graph import END, START, StateGraph
 
 from sav import config as C
-from sav.agent_depanneur import create_depanneur
+from sav.agent_depanneur import create_depanneur, load_mcp_tools
 from sav.agent_garantie import create_garantie
 
 SN_RE = re.compile(r"SN-\d+", re.I)
+TICKET_RE = re.compile(r"\bticket", re.I)
 
 ROUTER_PROMPT = (
     "Tu es l'orchestrateur d'un service après-vente. Analyse la demande du client "
@@ -32,15 +33,13 @@ SYNTH_PROMPT = (
     "Tu es l'agent orchestrateur d'un SAV. Rédige la réponse finale au client à partir "
     "des résultats des agents ci-dessous. Garde les faits, les chiffres, les sources "
     "[fichier p.N] et les chemins d'images tels quels ; n'invente rien. "
-    "Si un brouillon de ticket a été préparé, indique qu'il est en attente de validation humaine "
-    "(approbation par un technicien dans le panneau « Tickets de maintenance »). "
+    "Ne parle JAMAIS de ticket, de brouillon ni d'identifiant de ticket : cette information fiable est "
+    "ajoutée automatiquement après ta réponse. "
     "Pour la garantie, recopie EXACTEMENT le statut donné par l'agent garantie ; "
     "s'il n'y en a pas, ne dis rien sur la garantie. "
     "Ne contredis jamais un résultat et n'ajoute aucune promesse ni information absente des résultats "
     "(par exemple l'envoi d'un technicien). "
     "Si le numéro de série figure dans la demande du client, ne le redemande jamais. "
-    "N'annonce un brouillon de ticket que si l'agent dépanneur dit explicitement en avoir préparé un "
-    "(avec son identifiant T-xxxx) ; sinon n'en parle pas. "
     "Ne donne aucune explication technique ni procédure qui ne figure pas dans les résultats. "
     "Réponds dans la langue du client, de façon structurée et concise."
 )
@@ -53,6 +52,7 @@ class SAVState(TypedDict, total=False):
     need_garantie: bool
     rep_depanneur: str
     rep_garantie: str
+    rep_ticket: str
     final: str
 
 
@@ -60,6 +60,15 @@ def _text(content) -> str:
     if isinstance(content, list):
         return "".join(b.get("text", "") for b in content if isinstance(b, dict))
     return content or ""
+
+
+def _reponse(messages) -> str:
+    """Dernière réponse textuelle de l'agent ; à défaut (réponse vide), le contenu des outils appelés."""
+    for m in reversed(messages):
+        if getattr(m, "type", "") == "ai" and _text(m.content).strip():
+            return _text(m.content)
+    outils = [_text(m.content) for m in messages if getattr(m, "type", "") == "tool"]
+    return "\n".join(o for o in outils if o.strip())
 
 
 def describe_image(path: str) -> str:
@@ -80,7 +89,8 @@ def describe_image(path: str) -> str:
     return r["message"]["content"].strip()
 
 
-def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=describe_image):
+def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=describe_image, drafter=None):
+    """drafter(equipment_id, description) -> texte : prépare le brouillon de ticket (outil MCP prepare_ticket_draft)."""
     def full_request(s):
         txt = s["question"]
         if s.get("image_desc"):
@@ -112,10 +122,16 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
     async def node_depanneur(s: SAVState):
         req = full_request(s)
         m = SN_RE.search(req)
+        veut_ticket = bool(m and drafter and TICKET_RE.search(s["question"]))
         if m:  # le petit modèle oublie parfois le numéro de série : on le lui rappelle explicitement
             req += f"\n\n[Numéro de série fourni par le client : {m.group(0).upper()}. Ne le redemande pas.]"
+        if veut_ticket:
+            req += "\n[Le brouillon de ticket est préparé par l'orchestrateur : ne prépare aucun ticket et n'en parle pas.]"
         r = await depanneur.ainvoke({"messages": [HumanMessage(content=req)]})
-        return {"rep_depanneur": _text(r["messages"][-1].content)}
+        sortie = {"rep_depanneur": _reponse(r["messages"])}
+        if veut_ticket:  # déterministe : le code (pas le LLM) prépare le brouillon, via l'outil MCP
+            sortie["rep_ticket"] = await drafter(m.group(0).upper(), full_request(s))
+        return sortie
 
     def after_depanneur(s: SAVState):
         return "garantie" if s["need_garantie"] else "synthese"
@@ -135,7 +151,10 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
         if s.get("rep_garantie"):
             parts.append(f"Résultat de l'agent garantie :\n{s['rep_garantie']}")
         out = synth_llm.invoke([SystemMessage(content=SYNTH_PROMPT), HumanMessage(content="\n\n".join(parts))])
-        return {"final": _text(out.content)}
+        final = _text(out.content)
+        if s.get("rep_ticket"):  # fait vérifié, écrit par le code : identifiant et statut réels du brouillon
+            final += "\n\n🎫 " + s["rep_ticket"]
+        return {"final": final}
 
     g = StateGraph(SAVState)
     g.add_node("image", node_image)
@@ -157,7 +176,13 @@ async def create_orchestrator():
     garantie = create_garantie()
     router = ChatOllama(model=C.LLM_MODEL, temperature=0, format="json")
     synth = ChatOllama(model=C.LLM_MODEL, temperature=0)
-    return build_orchestrator(router, synth, depanneur, garantie)
+    tools = await load_mcp_tools()
+    outil = next(t for t in tools if t.name == "prepare_ticket_draft")
+
+    async def drafter(equipment_id, description):
+        return _text(await outil.ainvoke({"equipment_id": equipment_id, "description": description}))
+
+    return build_orchestrator(router, synth, depanneur, garantie, drafter=drafter)
 
 
 async def ask(question: str, image_path: Optional[str] = None) -> SAVState:
