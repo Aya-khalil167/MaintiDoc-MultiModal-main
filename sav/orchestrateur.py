@@ -33,7 +33,7 @@ SYNTH_PROMPT = (
     "des résultats des agents ci-dessous. Garde les faits, les chiffres, les sources "
     "[fichier p.N] et les chemins d'images tels quels ; n'invente rien. "
     "Si un brouillon de ticket a été préparé, indique qu'il est en attente de validation humaine "
-    "(panneau « Tickets de maintenance »). "
+    "(approbation par un technicien dans le panneau « Tickets de maintenance »). "
     "Pour la garantie, recopie EXACTEMENT le statut donné par l'agent garantie ; "
     "s'il n'y en a pas, ne dis rien sur la garantie. "
     "Ne contredis jamais un résultat et n'ajoute aucune promesse ni information absente des résultats "

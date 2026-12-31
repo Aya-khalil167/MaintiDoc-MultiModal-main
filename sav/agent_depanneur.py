@@ -9,18 +9,21 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from sav import config as C
+from sav.politique_outils import filtrer_outils
 
 SYSTEM_PROMPT = (
     "Tu es l'agent DÉPANNEUR d'un service après-vente.\n"
     "Outils disponibles :\n"
     "- `rag_multimodal` : recherche dans la documentation technique (texte, tableaux, figures). "
     "Appelle-le pour toute question technique avant de répondre.\n"
-    "- `historique_equipement(numero_serie)` : interventions passées d'un équipement. "
+    "- `get_equipment_history(equipment_id)` : interventions passées d'un équipement (numéro de série). "
     "Appelle-le si le client demande l'historique ou si cela aide au diagnostic.\n"
-    "- `preparer_ticket_maintenance(numero_serie, description)` : prépare un BROUILLON de ticket. "
+    "- `get_open_tickets(equipment_id)` : tickets déjà ouverts pour un équipement. "
+    "Appelle-le avant de préparer un ticket pour éviter un doublon.\n"
+    "- `prepare_ticket_draft(equipment_id, description)` : prépare un BROUILLON de ticket. "
     "Appelle-le seulement si le client demande un ticket, ou si la panne est bloquante, ET qu'un numéro de série "
-    "est fourni. Sans numéro de série, demande-le. Précise toujours que le ticket est en attente de validation "
-    "humaine : ne dis jamais qu'il est créé.\n"
+    "est fourni. Sans numéro de série, demande-le. Précise toujours que le ticket est en attente d'approbation "
+    "humaine : ne dis jamais qu'il est créé. Tu ne peux pas créer de ticket toi-même.\n"
     "Règles : réponds uniquement à partir des résultats des outils ; n'invente rien ; "
         "pour la documentation (résultats de rag_multimodal uniquement), cite tes sources sous la forme [fichier p.N] "
     "et mentionne les figures (chemin de l'image) ; n'ajoute aucune citation ni image pour l'historique ou les "
@@ -47,7 +50,7 @@ def build_graph(llm, tools):
 
 async def load_mcp_tools():
     client = MultiServerMCPClient({"sav": {"url": C.MCP_URL, "transport": "streamable_http"}})
-    return await client.get_tools()
+    return filtrer_outils(await client.get_tools())  # liste blanche : create_ticket est refusé à l'agent
 
 
 async def create_depanneur():
