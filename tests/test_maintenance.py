@@ -133,3 +133,11 @@ def test_approuver_et_creer():
     assert M.approuver_et_creer(t["id"], "aya") is None          # déjà traité
     with pytest.raises(S.AccesRefuse):
         M.approuver_et_creer(brouillon("Autre panne : fuite d'eau")["id"], "stagiaire")
+
+
+def test_texte_ticket_deja_ouvert():
+    t = brouillon()
+    M.approuver_et_creer(t["id"], "aya")
+    texte = M.ticket_texte(brouillon())
+    assert "déjà OUVERT" in texte and "approbation humaine" not in texte
+    assert "en_attente_validation" in M.ticket_texte(brouillon("Autre panne : fuite d'eau"))

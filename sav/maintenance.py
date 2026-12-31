@@ -186,9 +186,11 @@ def create_ticket(equipment_id: str, title: str, description: str, approval_toke
 def ticket_texte(t: dict) -> str:
     if "erreur" in t:
         return t["erreur"]
+    detail = f"catégorie={t['categorie']}, priorité={t['priorite']}, bloquant={t['bloquant']}"
+    if t["statut"] == OUVERT:
+        return f"Ticket {t['id']} déjà OUVERT pour {t['equipment_id']} : {detail}. Aucun nouveau brouillon n'a été créé."
     debut = "Brouillon déjà existant" if t.get("doublon") else "Brouillon de ticket"
-    return (f"{debut} {t['id']} préparé pour {t['equipment_id']} : "
-            f"catégorie={t['categorie']}, priorité={t['priorite']}, bloquant={t['bloquant']}. "
+    return (f"{debut} {t['id']} préparé pour {t['equipment_id']} : {detail}. "
             f"Statut : {t['statut']} (le ticket n'est créé qu'après approbation humaine).")
 
 
