@@ -38,6 +38,10 @@ SYNTH_PROMPT = (
     "s'il n'y en a pas, ne dis rien sur la garantie. "
     "Ne contredis jamais un résultat et n'ajoute aucune promesse ni information absente des résultats "
     "(par exemple l'envoi d'un technicien). "
+    "Si le numéro de série figure dans la demande du client, ne le redemande jamais. "
+    "N'annonce un brouillon de ticket que si l'agent dépanneur dit explicitement en avoir préparé un "
+    "(avec son identifiant T-xxxx) ; sinon n'en parle pas. "
+    "Ne donne aucune explication technique ni procédure qui ne figure pas dans les résultats. "
     "Réponds dans la langue du client, de façon structurée et concise."
 )
 
@@ -106,7 +110,11 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
         return "depanneur" if s["need_depanneur"] else ("garantie" if s["need_garantie"] else "synthese")
 
     async def node_depanneur(s: SAVState):
-        r = await depanneur.ainvoke({"messages": [HumanMessage(content=full_request(s))]})
+        req = full_request(s)
+        m = SN_RE.search(req)
+        if m:  # le petit modèle oublie parfois le numéro de série : on le lui rappelle explicitement
+            req += f"\n\n[Numéro de série fourni par le client : {m.group(0).upper()}. Ne le redemande pas.]"
+        r = await depanneur.ainvoke({"messages": [HumanMessage(content=req)]})
         return {"rep_depanneur": _text(r["messages"][-1].content)}
 
     def after_depanneur(s: SAVState):
