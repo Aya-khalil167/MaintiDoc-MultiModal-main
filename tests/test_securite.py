@@ -67,3 +67,23 @@ def test_jeton_invalide_si_le_secret_change(monkeypatch):
     monkeypatch.setenv("SAV_SECRET", "secret-B")
     with pytest.raises(S.JetonInvalide):
         S.verifier_jeton(jeton, *ARGS)
+
+
+def test_session_valide_expiree_et_confusion_de_jetons():
+    session = S.creer_session("aya", maintenant=1_000)
+    assert S.verifier_session(session, maintenant=1_001) == "aya"
+    with pytest.raises(S.JetonInvalide):
+        S.verifier_session(session, maintenant=1_000 + S.DUREE_SESSION + 1)
+    approbation = S.creer_jeton("T-0001", *ARGS, "aya")
+    with pytest.raises(S.JetonInvalide):
+        S.verifier_session(approbation)           # un jeton d'approbation n'ouvre pas de session
+    with pytest.raises(S.JetonInvalide):
+        S.verifier_jeton(session, *ARGS)          # une session ne vaut pas approbation
+
+
+def test_session_falsifiee_ou_compte_inconnu():
+    corps, sig = S.creer_session("aya").rsplit(".", 1)
+    with pytest.raises(S.JetonInvalide):
+        S.verifier_session(f"{corps}.{'0' * len(sig)}")
+    with pytest.raises(S.AccesRefuse):
+        S.creer_session("inconnu")

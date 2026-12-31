@@ -20,7 +20,7 @@ SECRET_FILE = DATA / ".secret"                 # généré automatiquement, jama
 DUREE_JETON = 15 * 60                          # secondes
 
 PERMISSIONS = {
-    "technicien": {"lire", "approuver", "annuler"},
+    "technicien": {"lire", "brouillon", "approuver", "annuler"},
     "lecteur": {"lire"},
 }
 
@@ -84,7 +84,7 @@ def creer_jeton(ticket_id: str, equipment_id: str, title: str, description: str,
     """Jeton signé, délivré après une approbation humaine (l'utilisateur doit avoir le droit « approuver »)."""
     verifier_permission(utilisateur, "approuver")
     t = time.time() if maintenant is None else maintenant
-    payload = {"tid": ticket_id, "h": empreinte_contenu(equipment_id, title, description),
+    payload = {"typ": "approval", "tid": ticket_id, "h": empreinte_contenu(equipment_id, title, description),
                "u": utilisateur, "exp": int(t + DUREE_JETON), "jti": secrets.token_hex(8)}
     corps = _b64(json.dumps(payload, sort_keys=True).encode())
     return f"{corps}.{_signature(corps)}"
@@ -103,9 +103,46 @@ def verifier_jeton(jeton: str, equipment_id: str, title: str, description: str,
     except Exception:
         raise JetonInvalide("Jeton illisible.")
     t = time.time() if maintenant is None else maintenant
+    if payload.get("typ") != "approval":
+        raise JetonInvalide("Ce jeton n'est pas un jeton d'approbation.")
     if payload.get("exp", 0) < t:
         raise JetonInvalide("Jeton expiré : l'approbation doit être renouvelée.")
     if payload.get("h") != empreinte_contenu(equipment_id, title, description):
         raise JetonInvalide("Le contenu du ticket a changé depuis l'approbation.")
     verifier_permission(payload["u"], "approuver")   # droits revérifiés côté serveur au moment de la création
     return payload
+
+
+# ------------------------------------------------------------- jetons de session (API)
+DUREE_SESSION = 8 * 3600
+
+
+def creer_session(utilisateur: str, maintenant: float | None = None) -> str:
+    """Jeton de session signé, remis après une authentification réussie (mot de passe)."""
+    if utilisateur not in liste_utilisateurs():
+        raise AccesRefuse(f"Utilisateur inconnu : {utilisateur!r}.")
+    t = time.time() if maintenant is None else maintenant
+    payload = {"typ": "session", "u": utilisateur, "exp": int(t + DUREE_SESSION), "jti": secrets.token_hex(8)}
+    corps = _b64(json.dumps(payload, sort_keys=True).encode())
+    return f"{corps}.{_signature(corps)}"
+
+
+def verifier_session(jeton: str, maintenant: float | None = None) -> str:
+    """Renvoie le nom d'utilisateur si le jeton de session est valide (signature, expiration, type, compte existant)."""
+    if not jeton or "." not in jeton:
+        raise JetonInvalide("Session absente ou mal formée.")
+    corps, sig = jeton.rsplit(".", 1)
+    if not hmac.compare_digest(sig, _signature(corps)):
+        raise JetonInvalide("Signature de session invalide.")
+    try:
+        payload = json.loads(_unb64(corps))
+    except Exception:
+        raise JetonInvalide("Session illisible.")
+    t = time.time() if maintenant is None else maintenant
+    if payload.get("typ") != "session":
+        raise JetonInvalide("Ce jeton n'est pas un jeton de session.")
+    if payload.get("exp", 0) < t:
+        raise JetonInvalide("Session expirée : reconnectez-vous.")
+    if payload["u"] not in liste_utilisateurs():
+        raise JetonInvalide("Compte supprimé.")
+    return payload["u"]
