@@ -41,8 +41,15 @@ def search_images(question: str, k: int = 2) -> list[dict]:
     return _query(col_img, embed_clip_text(question), k)
 
 
-def rag_search(question: str, k_text: int = 4, k_images: int = 2) -> str:
-    """Recherche multimodale : renvoie un contexte texte prêt à être donné au LLM."""
+def rag_search(question: str, k_text: int = 4, k_images: int = 2, image_path: str | None = None) -> str:
+    """Recherche Qdrant (sémantique + lexicale + CLIP), puis compatibilité Chroma si absent."""
+    try:
+        from sav.qdrant_rag import formater, rechercher
+        resultats = rechercher(question, limit=max(k_text + k_images, 1), image_path=image_path)
+        if resultats:
+            return formater(resultats)
+    except Exception as error:
+        print(f"[rag] Qdrant indisponible, repli Chroma : {type(error).__name__}")
     blocs = []
     for r in search_text(question, k_text):
         m = r["meta"]
