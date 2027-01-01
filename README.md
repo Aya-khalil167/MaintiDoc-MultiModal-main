@@ -349,3 +349,12 @@ python -m pytest tests -q
 - L'identité de l'utilisateur est choisie dans une liste (démo) : pas d'authentification réelle avant l'API FastAPI (étape 4).
 - Le serveur MCP n'authentifie pas encore l'appelant : la sécurité repose sur le jeton signé.
 - Les tests utilisent un faux classifieur et un faux RAG ; le parcours complet avec Ollama, ChromaDB et le modèle LoRA se vérifie à la main.
+
+
+## Feuille de route — Étape 4 : API FastAPI et bot Telegram
+
+- **API** (`api/main.py`) : `POST /auth/login`, `GET /me`, `GET /equipment/{id}/history`, `GET /tickets`, `POST /tickets/draft`, `POST /tickets/{id}/approve|refuse|cancel`, `POST /ask`. Documentation interactive : `http://127.0.0.1:8080/docs`.
+- **Comptes** : `python -m sav.comptes aya` enregistre une empreinte PBKDF2 (jamais le mot de passe) dans `sav/data/comptes.json` (non versionné).
+- **Bot Telegram** (`bot/`) : `/start CODE`, `/ask`, `/analyze`, `/history`, `/tickets`, `/create_ticket`, `/approve`, `/cancel`. Le compte Telegram est lié à un compte autorisé par un code à usage unique ; les droits sont vérifiés par l'API.
+- **Variables d'environnement** (voir `.env.example`) : `SAV_SECRET`, `BOT_SERVICE_KEY`, `TELEGRAM_BOT_TOKEN`, `PGPASSWORD`.
+- Le détail de l'architecture, de la sécurité et des écarts avec la feuille de route est dans [`explication.md`](explication.md).
