@@ -1,5 +1,9 @@
 import os
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 PG = dict(
     host=os.getenv("PGHOST", "localhost"),
     port=int(os.getenv("PGPORT", 5432)),

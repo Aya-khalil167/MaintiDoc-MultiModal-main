@@ -9,12 +9,15 @@ import os
 import time
 from typing import Literal
 
+from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
 from sav import comptes, securite, telegram_liens
 from sav import maintenance as MT
+
+load_dotenv()
 
 app = FastAPI(title="MaintiDoc SAV API", version="0.1")
 bearer = HTTPBearer(auto_error=False)

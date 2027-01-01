@@ -11,6 +11,7 @@ import base64
 import logging
 import os
 
+from dotenv import load_dotenv
 import httpx
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
@@ -21,6 +22,7 @@ COMMANDES = ["start", "help", "ask", "analyze", "history", "tickets", "create_ti
 logging.basicConfig(level=logging.WARNING)          # journalisation minimale : jamais le contenu des messages
 log = logging.getLogger("bot")
 MAX_IMAGE = 5 * 1024 * 1024
+load_dotenv()
 
 
 def construire_api() -> ApiClient:

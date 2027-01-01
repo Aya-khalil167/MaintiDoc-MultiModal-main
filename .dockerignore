@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+**/__pycache__
+*.py[cod]
+data/corpus/pdfs
+sav/data/images
+sav/chroma_db
+finetune/resultats
+finetune/adaptateur
