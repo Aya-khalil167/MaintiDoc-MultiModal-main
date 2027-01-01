@@ -24,7 +24,7 @@ MAX_IMAGE = 5 * 1024 * 1024
 
 
 def construire_api() -> ApiClient:
-    http = httpx.Client(base_url=os.getenv("API_URL", "http://127.0.0.1:8080"), timeout=180)
+    http = httpx.Client(base_url=os.getenv("API_URL", "http://127.0.0.1:8080"), timeout=600)   # /ask peut durer plusieurs minutes avec un modèle local
     return ApiClient(http, os.environ["BOT_SERVICE_KEY"])
 
 
@@ -40,7 +40,14 @@ async def repondre(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await msg.reply_text("Image trop volumineuse (5 Mo maximum).")
             return
         image = base64.b64encode(bytes(await photo.download_as_bytearray())).decode()
-    reponse = await asyncio.to_thread(traiter, context.bot_data["api"], commande, args, update.effective_user.id, image)
+    if commande in ("ask", "analyze", "create_ticket"):   # commandes lentes (modèles locaux)
+        await msg.reply_text("⏳ Traitement en cours, cela peut prendre quelques minutes…")
+    try:
+        reponse = await asyncio.to_thread(traiter, context.bot_data["api"], commande, args,
+                                          update.effective_user.id, image)
+    except Exception as e:                       # API arrêtée, délai dépassé, etc. : toujours répondre
+        log.warning("erreur commande=%s : %s", commande, type(e).__name__)
+        reponse = f"⚠️ Échec de la commande ({type(e).__name__}). Vérifiez que l'API est lancée, puis réessayez."
     log.info("commande=%s utilisateur_telegram=%s", commande, update.effective_user.id)
     await msg.reply_text(reponse[:4000])
 
