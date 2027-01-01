@@ -7,10 +7,13 @@ Cycle de vie d'un ticket :
 Un brouillon peut aussi être refusé ou annulé. Création idempotente : même contenu = même ticket (pas de doublon).
 Données fictives : sav/data/interventions.json (historique) et sav/data/tickets.json (créé automatiquement).
 """
+import hashlib
 import json
+import time
 from datetime import datetime
 from pathlib import Path
 
+from sav import business_db as B
 from sav import securite
 
 DATA = Path(__file__).resolve().parent / "data"
@@ -18,6 +21,9 @@ INTERVENTIONS = DATA / "interventions.json"
 TICKETS = DATA / "tickets.json"
 
 EN_ATTENTE, OUVERT, REFUSE, ANNULE = "en_attente_validation", "ouvert", "refuse", "annule"
+
+def _use_postgres() -> bool:
+    return B.enabled() and TICKETS == DATA / "tickets.json"
 
 
 def _now() -> str:
@@ -27,6 +33,8 @@ def _now() -> str:
 # ---------------------------------------------------------------- Historique
 def get_equipment_history(equipment_id: str) -> list[dict]:
     """Interventions d'un équipement, de la plus récente à la plus ancienne."""
+    if _use_postgres():
+        return B.equipment_history(equipment_id)
     sn = equipment_id.strip().upper()
     with open(INTERVENTIONS, encoding="utf-8") as f:
         items = [i for i in json.load(f) if i["numero_serie"].upper() == sn]
@@ -60,6 +68,8 @@ def _normaliser(t: dict) -> dict:
 
 
 def _charger_tickets() -> list[dict]:
+    if _use_postgres():
+        return B.list_tickets()
     if not TICKETS.exists():
         return []
     with open(TICKETS, encoding="utf-8") as f:
@@ -67,6 +77,10 @@ def _charger_tickets() -> list[dict]:
 
 
 def _sauver_tickets(tickets: list[dict]) -> None:
+    if _use_postgres():
+        for ticket in tickets:
+            B.save_ticket(ticket)
+        return
     with open(TICKETS, "w", encoding="utf-8") as f:
         json.dump(tickets, f, ensure_ascii=False, indent=2)
 
@@ -92,8 +106,12 @@ def preparer_ticket(numero_serie: str, description: str, classer=None) -> dict:
     Aucun ticket n'est créé. Idempotent : un brouillon ou ticket identique existant est renvoyé tel quel."""
     from sav.garantie import verifier_garantie
 
-    if verifier_garantie(numero_serie)["statut"] == "inconnu":
-        return {"erreur": f"Numéro de série {numero_serie} inconnu : ticket non préparé."}
+    if _use_postgres():
+        connu = B.get_equipment(numero_serie) is not None
+    else:
+        connu = verifier_garantie(numero_serie)["statut"] != "inconnu"
+    if not connu:
+        return {"erreur": f"Num?ro de s?rie {numero_serie} inconnu : ticket non pr?par?."}
     equipment_id, title = numero_serie.strip().upper(), _titre(description)
     empreinte = securite.empreinte_contenu(equipment_id, title, description)
     tickets = _charger_tickets()
@@ -119,6 +137,8 @@ def preparer_ticket(numero_serie: str, description: str, classer=None) -> dict:
         "decide_le": None,
         "approuve_par": None,
     }
+    if _use_postgres():
+        return B.create_draft(ticket)
     tickets.append(ticket)
     _sauver_tickets(tickets)
     return ticket
@@ -143,7 +163,11 @@ def approuver_brouillon(ticket_id: str, utilisateur: str, corrections: dict | No
             t.setdefault("corrections_humaines", {})[cle] = {"avant": t[cle], "apres": corrections[cle]}
             t[cle] = corrections[cle]
     _sauver_tickets(tickets)
-    return securite.creer_jeton(t["id"], t["equipment_id"], t["title"], t["description"], utilisateur)
+    jeton = securite.creer_jeton(t["id"], t["equipment_id"], t["title"], t["description"], utilisateur)
+    if _use_postgres():
+        B.save_confirmation(t["id"], hashlib.sha256(jeton.encode()).hexdigest(), utilisateur,
+                            int(time.time()) + securite.DUREE_JETON)
+    return jeton
 
 
 def _cloturer(ticket_id: str, utilisateur: str, statut: str) -> dict | None:
@@ -154,6 +178,8 @@ def _cloturer(ticket_id: str, utilisateur: str, statut: str) -> dict | None:
         return None
     t["statut"], t["decide_le"], t["approuve_par"] = statut, _now(), utilisateur
     _sauver_tickets(tickets)
+    if _use_postgres():
+        B.cancel_confirmations(ticket_id)
     return t
 
 
@@ -180,6 +206,8 @@ def create_ticket(equipment_id: str, title: str, description: str, approval_toke
         raise securite.JetonInvalide(f"Le brouillon {t['id']} est « {t['statut']} » : création impossible.")
     t["statut"], t["decide_le"], t["approuve_par"] = OUVERT, _now(), payload["u"]
     _sauver_tickets(tickets)
+    if _use_postgres():
+        B.mark_confirmation_used(hashlib.sha256(approval_token.encode()).hexdigest())
     return t
 
 

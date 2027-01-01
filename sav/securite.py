@@ -46,6 +46,9 @@ def _secret() -> bytes:
 
 # ---------------------------------------------------------------- utilisateurs
 def liste_utilisateurs() -> dict:
+    from sav import business_db as B
+    if B.enabled() and UTILISATEURS == DATA / "utilisateurs.json":
+        return B.user_roles()
     with open(UTILISATEURS, encoding="utf-8") as f:
         return json.load(f)
 
@@ -54,8 +57,13 @@ def verifier_permission(utilisateur: str, action: str) -> None:
     role = liste_utilisateurs().get(utilisateur)
     if role is None:
         raise AccesRefuse(f"Utilisateur inconnu : {utilisateur!r}.")
-    if action not in PERMISSIONS.get(role, set()):
-        raise AccesRefuse(f"Le rôle « {role} » n'est pas autorisé à « {action} ».")
+    from sav import business_db as B
+    if B.enabled() and UTILISATEURS == DATA / "utilisateurs.json":
+        autorisations = B.role_permissions(role)
+    else:
+        autorisations = PERMISSIONS.get(role, set())
+    if action not in autorisations:
+        raise AccesRefuse(f"Le r?le ? {role} ? n'est pas autoris? ? ? {action} ?.")
 
 
 # ------------------------------------------------------------- jetons d'approbation

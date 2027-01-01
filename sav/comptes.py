@@ -12,6 +12,7 @@ import secrets
 import sys
 from pathlib import Path
 
+from sav import business_db as B
 from sav import securite
 
 COMPTES = Path(__file__).resolve().parent / "data" / "comptes.json"
@@ -37,7 +38,11 @@ def definir_mot_de_passe(utilisateur: str, mot_de_passe: str) -> None:
         raise ValueError(f"Mot de passe trop court (minimum {MIN_LONGUEUR} caractères).")
     sel = secrets.token_bytes(16)
     comptes = _charger()
-    comptes[utilisateur] = {"sel": sel.hex(), "hash": _hash(mot_de_passe, sel)}
+    compte = {"sel": sel.hex(), "hash": _hash(mot_de_passe, sel)}
+    if B.enabled() and COMPTES == Path(__file__).resolve().parent / "data" / "comptes.json":
+        B.save_user_credentials(utilisateur, compte["sel"], compte["hash"])
+        return
+    comptes[utilisateur] = compte
     COMPTES.parent.mkdir(parents=True, exist_ok=True)
     with open(COMPTES, "w", encoding="utf-8") as f:
         json.dump(comptes, f, indent=2)
@@ -45,7 +50,14 @@ def definir_mot_de_passe(utilisateur: str, mot_de_passe: str) -> None:
 
 def authentifier(utilisateur: str, mot_de_passe: str) -> bool:
     """Vrai si le couple est valide. Le temps de calcul est le même pour un compte inconnu (pas de fuite)."""
-    compte = _charger().get(utilisateur)
+    if B.enabled() and COMPTES == Path(__file__).resolve().parent / "data" / "comptes.json":
+        compte = B.user_credentials(utilisateur)
+        if compte:
+            compte = {"sel": compte["password_salt"], "hash": compte["password_hash"]}
+        else:
+            compte = None
+    else:
+        compte = _charger().get(utilisateur)
     sel = bytes.fromhex(compte["sel"]) if compte else b"\x00" * 16
     attendu = compte["hash"] if compte else "0" * 64
     ok = hmac.compare_digest(_hash(mot_de_passe, sel), attendu)
