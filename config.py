@@ -3,7 +3,9 @@ import os
 PG = dict(
     host=os.getenv("PGHOST", "localhost"),
     port=int(os.getenv("PGPORT", 5432)),
-    user="maintidoc", password="maintidoc", database="maintidoc",
+    user=os.getenv("PGUSER", "maintidoc"),
+    password=os.getenv("PGPASSWORD", "maintidoc"),   # défaut de développement local : définir PGPASSWORD ailleurs
+    database=os.getenv("PGDATABASE", "maintidoc"),
 )
 EMBED_MODEL, EMBED_DIM = "BAAI/bge-m3", 1024          # texte (multilingue, open source)
 CLIP_MODEL, CLIP_DIM = "clip-ViT-B-32", 512            # images
