@@ -7,6 +7,7 @@ Les droits sont vérifiés CÔTÉ SERVEUR à chaque appel (sav/securite.py). L'I
 import hmac
 import os
 import time
+from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -96,8 +97,10 @@ class SessionIn(BaseModel):
 
 
 class Corrections(BaseModel):
-    categorie: str | None = None
-    priorite: str | None = None
+    """Corrections humaines : seules les valeurs connues du classifieur sont acceptées."""
+    categorie: Literal["developpement", "bug", "reunion", "redaction", "analyse_donnees",
+                       "administratif", "support_client", "autre"] | None = None
+    priorite: Literal["haute", "moyenne", "basse"] | None = None
     bloquant: bool | None = None
 
 
