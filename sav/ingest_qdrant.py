@@ -19,7 +19,7 @@ from sav import config as C
 
 MANIFEST = Path("data/corpus/manifest.csv")
 CHUNK_SIZE, CHUNK_OVERLAP = 1200, 150
-ALLOWED_RIGHTS = {"public-domain-us", "CC-BY-4.0"}
+ALLOWED_RIGHTS = {"public-domain-us", "CC-BY-4.0", "public-release-unlimited"}
 NAMESPACE = uuid.UUID("ef741a41-4ff4-40f8-9751-810289734a3f")
 
 

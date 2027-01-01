@@ -1,67 +1,85 @@
-# MaintiDoc — Explication du projet
+# MAINTiDOC — état vérifié du projet
 
-Assistant de maintenance pour distributeurs : RAG multimodal (texte + figures), agents LangGraph, outils MCP, tickets créés **uniquement après approbation humaine**, API FastAPI avec authentification et bot Telegram.
+## Architecture réellement câblée
 
-## 1. Ce qui est réalisé et prouvé
+```mermaid
+flowchart LR
+    U[Technicien] --> UI[Streamlit]
+    U --> TG[Telegram]
+    UI --> API[FastAPI]
+    TG --> API
+    API --> LG[LangGraph]
+    LG --> MC[Client MCP]
+    MC --> MS[Serveur MCP]
+    MS --> RAG[RAG hybride]
+    RAG --> Q[Qdrant: BGE-M3 et CLIP]
+    RAG --> S3[MinIO: PDF sources]
+    API --> PG[PostgreSQL: équipements, utilisateurs, interventions, tickets]
+    ML[MLflow] --> PG
+    ML --> S3
+```
 
-| Bloc de la feuille de route | État | Preuve |
+`docker-compose.yml` définit PostgreSQL/pgvector, Qdrant, MinIO, MLflow et le profil `ingestion`. Les volumes de base de données, vecteurs, objets et modèles sont persistants; les services ont des healthchecks. Les ports de services sont liés à localhost. MLflow utilise PostgreSQL comme backend et MinIO comme stockage d'artefacts.
+
+`sav/ingest_qdrant.py` contrôle chaque entrée du manifeste et son marqueur de droits, calcule SHA-256, copie le PDF dans MinIO, extrait texte/tableaux/figures, et déclenche Tesseract sur les pages presque vides. Le texte est découpé en blocs de 1 200 caractères avec chevauchement de 150. Les représentations BGE-M3 (1 024 dimensions) et CLIP (512 dimensions) sont enregistrées dans Qdrant. `sav/qdrant_rag.py` fusionne la recherche vectorielle, lexicale et visuelle par RRF. Les résultats de recherche gardent fichier, page, URL et hash pour les citations. `sav/rag.py` garde le repli Chroma pour les usages existants.
+
+## Corpus et provenance
+
+Le manifeste contient **12 documents** et les PDF sont sous `data/corpus/pdfs/`. Les sources vérifiées sont des publications officielles GovInfo, principalement des manuels historiques du gouvernement américain. Chaque ligne porte famille, équipement, version, source, marqueur et note de droits. Le nouveau manuel TM 5-4610-228-13 indique dans le PDF « approved for public release; distribution is unlimited ». Le TM 5-400 est accompagné sur sa notice GovInfo d'une déclaration explicite d'absence de copyright fédéral. Les sources historiques ne remplacent pas les instructions de fabricants applicables aux machines actuelles.
+
+| Publication ajoutée durant cette phase | Famille | Source et droits |
 |---|---|---|
-| Interface Streamlit (3 modes dont SAV agentique) | fait | `app.py`, `sav/ui_tickets.py` |
-| RAG multimodal (texte bge-m3, images CLIP, légendes VLM) | fait, **1 seul PDF** | `sav/ingest_chroma.py`, `sav/rag.py` |
-| Orchestrateur LangGraph + agents dépanneur / garantie | fait | `sav/orchestrateur.py`, `sav/agent_*.py`, `tests/test_orchestrateur.py` |
-| Serveur MCP (5 outils) avec liste blanche pour l'agent | fait | `sav/mcp_server.py`, `sav/politique_outils.py` |
-| Approbation humaine liée au contenu et à l'utilisateur, anti-doublon | fait | `sav/securite.py`, `sav/maintenance.py` |
-| API FastAPI : comptes, sessions, rôles, limites d'appels | fait | `api/main.py`, `sav/comptes.py` |
-| Bot Telegram relié à l'API (8 commandes) | fait, testé en réel | `bot/`, `tests/test_bot.py` |
-| Fine-tuning LoRA d'un LLM (classification de tickets) | fait | `finetune/`, activité 6 |
-| Fine-tuning LoRA d'un VLM (factures → JSON) | fait | `finetune_vlm/`, activité 7 |
-| Tests automatiques | **71 tests pytest** | `python -m pytest tests -q` |
+| TM 5-4610-228-13, *Water Distribution System* (1986, changement 1991) | pompes | [Notice GovInfo](https://www.govinfo.gov/app/details/GOVPUB-D101-PURL-LPS36952), distribution unlimited dans le PDF |
+| TM 5-400, *Engineer Maintenance Troops* (1945) | moteurs électriques et maintenance générale | [Notice GovInfo](https://www.govinfo.gov/app/details/GOVPUB-W-b2877e1e1b233d882cac4b0bc6dc9395), déclaration 17 USC 105 |
 
-## 2. Ce qui n'est PAS réalisé (écarts avec la feuille de route)
+Les dix premières sources sont détaillées dans le manifeste et dans l'historique du projet. La cible de 30 à 50 documents **n'est pas atteinte**; seuls des documents à provenance et droits suffisamment établis sont retenus.
 
-- **Étape 1** : 1 seul document indexé (30 à 50 demandés), pas d'OCR, **ChromaDB et pgvector à la place de Qdrant**, pas de métadonnées de versions ni de droits d'accès par document.
-- **Étape 2** : pas de reranker, pas de reranker adapté, donc **pas de mesures nDCG@5 / MRR@10** ; pas de sorties Pydantic avec citations structurées.
-- **Étape 4** : pas de bot Discord, pas de MinIO ni de MLflow, Docker Compose limité à la base de données (l'API et le bot se lancent à la main), **pas de campagne de 150 scénarios mesurés**.
-- L'identité du serveur MCP n'est pas authentifiée : sa sécurité repose sur le jeton d'approbation signé, pas sur l'identité de l'appelant.
-- Le modèle local `qwen2.5:7b` ne suit pas toujours les consignes (il a inventé un identifiant de ticket). Le code ne lui fait donc plus confiance pour ce point : le brouillon est préparé par le code et la phrase sur le ticket est écrite par le code.
+## Exécutions et résultats observés
 
-## 3. Architecture
+- Les conteneurs PostgreSQL, Qdrant, MinIO et MLflow ont été lancés et déclarés `healthy`.
+- MLflow a créé une expérience, enregistré une métrique et un artefact dans MinIO lors d'un smoke test.
+- Après ingestion des 12 documents, Qdrant comptait 3 754 points texte et 2 276 points image; MinIO contenait les 12 PDF. Le TM 5-4610-228-13 (178 pages) a créé 235 chunks, traité 15 pages par OCR et extrait 9 figures. Le TM 5-400 (76 pages) a créé 260 chunks, n'a nécessité aucun OCR et a extrait 12 figures.
+- Une recherche Qdrant réelle sur le rembobinage des moteurs a renvoyé le TM 5-400 p. 58 avec sa source GovInfo, ainsi que des passages des manuels d'inspection p. 26 et de traitement des eaux usées p. 23. La fusion a aussi retourné une figure indexée; ces résultats restent des smoke tests, pas une évaluation de qualité statistique.
+- PostgreSQL contient des équipements, comptes, historiques et tickets simulés identifiés comme tels, ainsi que les tickets historiques importés depuis les données locales. Le flux de brouillon, approbation explicite, création idempotente et annulation a été exercé contre PostgreSQL.
+- La suite disponible a été exécutée avec PostgreSQL activé : **76 tests réussis**. Cela ne constitue pas encore la campagne de 150 scénarios demandée.
 
-```
-Streamlit ─┐                       ┌─ RAG multimodal (ChromaDB : texte + images)
-Telegram ──┼─► FastAPI (auth, rôles) ─► LangGraph : orchestrateur ─► agent dépanneur ─► serveur MCP ─┼─ get_equipment_history
-           │                       │                                  └► agent garantie             ├─ get_open_tickets
-           │                       │                                                                ├─ prepare_ticket_draft
-           │                       └─ approve / cancel / refuse (humain)                            └─ create_ticket (refusé à l'agent)
-```
+## Candidats de reranking et validation humaine
 
-## 4. Sécurité : comment « l'IA ne crée jamais de ticket »
+`finetune/finaliser_candidats_reranker.py` produit `finetune/data/reranker_1000_candidats.csv` à partir de passages documentaires indexés : 250 questions distinctes, quatre candidats par question (un passage source étiqueté positif automatiquement et trois négatifs proposés), 837 identifiants de passages distincts. Le validateur `finetune/valider_dataset_reranker.py` vérifie les pages, les sources, les empreintes, le contenu indexé, le nombre de candidats, les doublons intra-question et les fuites de document entre splits.
 
-1. **Liste blanche** : l'agent ne reçoit que 4 outils ; `create_ticket` n'en fait pas partie (`sav/politique_outils.py`).
-2. **Jeton d'approbation** signé HMAC-SHA256, lié au **contenu exact** (équipement, titre, description) et à **l'utilisateur**, valable 15 minutes. Toute modification du ticket après approbation invalide le jeton.
-3. **Vérification côté serveur** : `create_ticket` revérifie signature, expiration, contenu et droits au moment de la création.
-4. **Rôles** : `technicien` (lire, brouillon, approuver, annuler) ; `lecteur` (lire). Refus côté serveur, pas seulement boutons grisés.
-5. **Anti-doublon** : même contenu = même ticket ; rejouer un jeton ne crée pas un deuxième ticket.
-6. **API** : mots de passe hachés PBKDF2-SHA256 avec sel (jamais en clair), sessions signées de 8 h, blocage après 5 échecs, limite de 10 questions par minute, entrées validées (Pydantic, formats d'image, valeurs autorisées).
-7. **Telegram** : aucun mot de passe dans la messagerie ; liaison par **code à usage unique** (10 minutes) ; le bot n'a aucune règle d'autorisation : chaque commande passe par l'API avec les droits du compte lié.
-8. **Secrets** : `SAV_SECRET`, `BOT_SERVICE_KEY`, `TELEGRAM_BOT_TOKEN`, `PGPASSWORD` viennent de variables d'environnement ; `comptes.json`, `telegram.json`, `.secret` et `.env` ne sont pas versionnés.
-9. **Injection** : les textes reçus (questions, descriptions) sont des données ; des tests montrent qu'un texte hostile ne peut ouvrir aucun ticket.
+Dernier rapport d'intégrité automatique : 1 000/1 000 lignes contrôlées, zéro erreur, zéro validation humaine; les 1 000 jugements restent à examiner. Le calcul automatique a signalé 283 désaccords entre ses deux propositions. Les splits sont séparés par document et contiennent 134 questions train, 36 validation et 80 test. Ce contrôle confirme la cohérence de provenance; il **ne prouve pas** la pertinence des labels. `pages/2_Validation_reranker.py` permet les deux avis humains distincts et met les désaccords en priorité. Aucun fine-tuning, score nDCG/MRR comparatif ni gain de reranker n'est revendiqué tant que les labels humains requis ne sont pas saisis.
 
-## 5. Lancer le projet
+## Système métier et garde-fou ticket
 
-```
-docker compose up -d                       # base pgvector
-python -m sav.mcp_server                   # terminal 1 (serveur MCP)
-uvicorn api.main:app --port 8080           # terminal 2 (API ; définir BOT_SERVICE_KEY)
-streamlit run app.py                       # terminal 3
-python -m bot.telegram_bot                 # terminal 4 (TELEGRAM_BOT_TOKEN et BOT_SERVICE_KEY)
-python -m sav.comptes aya                  # créer un mot de passe
-python -m pytest tests -q                  # 71 tests
+`sav/business_db.py` gère le schéma PostgreSQL et l'import idempotent des données existantes. Les fonctions métier dans `maintenance.py` utilisent PostgreSQL dans l'application; les fichiers JSON restent comme source de démonstration et repli de tests. Les données simulées portent une provenance de simulation. `sav/comptes.py` et `sav/securite.py` lisent les comptes et autorisations du stockage PostgreSQL.
+
+Le graphe et les outils métier peuvent préparer un brouillon. La création effective attend l'approbation humaine et un jeton de confirmation lié au contenu; les protections de concurrence/idempotence empêchent le rejeu de créer plusieurs tickets actifs. Le serveur MCP local et les appels FastAPI/Telegram n'ont pas encore fait l'objet d'une campagne intégrée complète. Telegram a besoin d'un jeton fourni dans l'environnement pour un essai live.
+
+## Commandes reproductibles
+
+```powershell
+Copy-Item .env.example .env # renseigner des secrets locaux avant exposition
+
+docker compose up -d --build
+docker compose --profile ingestion build ingest
+docker compose --profile ingestion run --rm ingest
+
+# génération de propositions, puis validation d'intégrité
+.\.venv\Scripts\python.exe finetune\generer_candidats_reranker.py --count 300 --output finetune/data/candidats_reranker.csv
+.\.venv\Scripts\python.exe finetune\finaliser_candidats_reranker.py
+.\.venv\Scripts\python.exe finetune\valider_dataset_reranker.py
+
+streamlit run app.py
+python -m sav.mcp_server
+uvicorn api.main:app --port 8080
+.\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
-## 6. Démonstration conseillée
+## Travail encore nécessaire
 
-1. Streamlit, mode SAV agentique : « Mon distributeur SN-1001 affiche l'erreur E42, crée-moi un ticket » → brouillon `en_attente_validation`.
-2. Utilisateur `stagiaire` : boutons grisés ; `aya` : approbation → ticket ouvert ; même demande → même ticket.
-3. Telegram : `/start CODE`, `/history`, `/create_ticket`, `/approve`.
-4. Tests : `python -m pytest tests -q`.
+- Porter le corpus à 30–50 sources dont les droits et le lien technique sont documentés.
+- Faire examiner les 1 000 candidats par des personnes; le fine-tuning et les comparaisons nDCG@5/MRR@10, latence et ressources dépendent de ces labels.
+- Exécuter la campagne intégrée d'environ 150 scénarios, incluant multimodal, citations, MCP, API, sécurité et performances.
+- Vérifier le parcours Telegram avec une configuration de bot autorisée, puis corriger les défauts observés.
+
+Aucune validation humaine ni mesure de benchmark n'est simulée dans ce document.

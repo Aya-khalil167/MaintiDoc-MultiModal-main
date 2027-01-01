@@ -63,7 +63,7 @@ def validate(dataset: Path, manifest_path: Path) -> dict:
         source = manifest[name]
         if row["source_url"] != source["source_url"] or row["rights"] != source["rights"]:
             errors.append(f"source metadata mismatch: {name}")
-        if row["rights"] != "public-domain-us":
+        if row["rights"] not in {"public-domain-us", "CC-BY-4.0", "public-release-unlimited"}:
             errors.append(f"unapproved rights marker: {name}")
         if row["sha256"] != file_hashes[name]:
             errors.append(f"document hash mismatch: {name}")
