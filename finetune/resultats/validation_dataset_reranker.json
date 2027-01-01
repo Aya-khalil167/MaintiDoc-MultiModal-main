@@ -1,0 +1,32 @@
+{
+  "examples": 1000,
+  "questions": 250,
+  "passage_ids_unique": 837,
+  "automatic_integrity_verified": 1000,
+  "human_validated": 0,
+  "human_review_pending": 1000,
+  "automatic_independent_disagreements": 283,
+  "split_examples": {
+    "test": 320,
+    "train": 536,
+    "validation": 144
+  },
+  "split_questions": {
+    "test": 80,
+    "train": 134,
+    "validation": 36
+  },
+  "families": {
+    "pompes": 708,
+    "moteurs_electriques": 292
+  },
+  "documents": [
+    "Inspections_and_Preventive_Maintenance_Electrical_Facilities.pdf",
+    "Sewage_Treatment_Pumps_Maintenance.pdf",
+    "TM55-405_preventive-maintenance-electric-motors.pdf",
+    "fire-pump-installation-instructions.pdf",
+    "waterworks-engineering-in-disaster.pdf"
+  ],
+  "errors": [],
+  "error_count": 0
+}
