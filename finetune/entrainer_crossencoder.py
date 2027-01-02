@@ -1,4 +1,4 @@
-"""Fine-tune un CrossEncoder seulement sur des labels humains acceptés."""
+"""Fine-tune le CrossEncoder sur un jeu hybride passé par ses contrôles humains/automatiques."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,8 @@ import os
 import time
 from pathlib import Path
 
+HUMAN_ACCEPTED = {"verified_agreement", "adjudicated"}
+
 
 def charger_exemples(path: Path) -> tuple[list[dict], list[dict], str]:
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -16,24 +18,54 @@ def charger_exemples(path: Path) -> tuple[list[dict], list[dict], str]:
         rows = list(csv.DictReader(stream))
     if not rows:
         raise ValueError("Dataset vide.")
-    accepted = {"verified_agreement", "adjudicated"}
-    pending = [r for r in rows if r.get("validation_status", "pending_human") not in accepted]
-    if pending:
-        raise ValueError(f"Fine-tuning bloqué : {len(pending)} exemples n'ont pas de label humain accepté.")
-    if any(r.get("human_label", "").strip() not in {"0", "1", "2", "3"}
-           or r.get("relevance", "").strip() != r.get("human_label", "").strip() for r in rows):
-        raise ValueError("Chaque exemple doit porter un label humain 0–3 cohérent avec relevance.")
     by_query: dict[str, list[dict]] = {}
     for row in rows:
         by_query.setdefault(row["query_id"], []).append(row)
     if any(len(group) != 4 for group in by_query.values()):
         raise ValueError("Chaque question doit conserver ses quatre candidats validés.")
-    train = [r for r in rows if r["split"] == "train"]
-    validation = [r for r in rows if r["split"] == "validation"]
-    if not train or not validation:
-        raise ValueError("Les splits train et validation doivent contenir des labels humains.")
     if any(r["split"] not in {"train", "validation", "test"} for r in rows):
         raise ValueError("Split inconnu dans le dataset.")
+    accepted = HUMAN_ACCEPTED | {"auto_verified"}
+    complete = [group for group in by_query.values()
+                if all(r.get("validation_status", "pending_human") in accepted for r in group)]
+    for group in complete:
+        for row in group:
+            if row["validation_status"] == "auto_verified":
+                if row["split"] == "test" or row.get("human_label", "").strip():
+                    raise ValueError("Les labels automatiques vérifiés sont interdits dans le test et restent distincts des humains.")
+                try:
+                    auto_ok = (row.get("relevance", "").strip() == row.get("auto_label", "")
+                               and row.get("auto_qc_status") == "sampled_stratum_precision_passed"
+                               and int(row.get("auto_qc_sample_size", "0")) > 0
+                               and float(row.get("auto_qc_sample_precision", "0")) >= .90)
+                except ValueError:
+                    auto_ok = False
+                if not auto_ok:
+                    raise ValueError("Un exemple auto_verified ne passe pas le seuil documenté de contrôle hybride.")
+                continue
+            label = row.get("human_label", "").strip()
+            reviewer_1, reviewer_2 = row.get("reviewer_1_id", "").strip(), row.get("reviewer_2_id", "").strip()
+            if label not in {"0", "1", "2", "3"} or row.get("relevance", "").strip() != label:
+                raise ValueError("Chaque exemple vérifié doit avoir un label humain 0–3 cohérent avec relevance.")
+            if not reviewer_1 or not reviewer_2 or reviewer_1 == reviewer_2:
+                raise ValueError("Deux validateurs indépendants sont requis pour chaque exemple.")
+            if row["validation_status"] == "verified_agreement" and row.get("reviewer_1") != row.get("reviewer_2"):
+                raise ValueError("Les avis humains ne concordent pas pour un exemple déclaré comme vérifié.")
+            if row["validation_status"] == "adjudicated":
+                adjudicator = row.get("adjudicator_id", "").strip()
+                if not adjudicator or adjudicator in {reviewer_1, reviewer_2}:
+                    raise ValueError("Un arbitre distinct des validateurs initiaux est requis.")
+    query_counts = {split: sum(group[0]["split"] == split for group in complete)
+                    for split in ("train", "validation", "test")}
+    minimums = {"train": 80, "validation": 20, "test": 20}
+    insufficient = [f"{split}={query_counts[split]}/{minimums[split]} questions complètes"
+                    for split in minimums if query_counts[split] < minimums[split]]
+    if insufficient:
+        raise ValueError("Fine-tuning bloqué : trop peu de questions entièrement validées humainement; "
+                         + ", ".join(insufficient) + ".")
+    verified_rows = [row for group in complete for row in group]
+    train = [r for r in verified_rows if r["split"] == "train"]
+    validation = [r for r in verified_rows if r["split"] == "validation"]
     return train, validation, digest
 
 
@@ -61,7 +93,8 @@ def main() -> None:
     torch.manual_seed(2027)
     model = CrossEncoder(args.base_model, num_labels=1, device="cpu")
     examples = [InputExample(texts=[row["question"], row["passage"]],
-                             label=float(row["human_label"])) for row in training]
+                             label=float(row["auto_label"] if row["validation_status"] == "auto_verified"
+                                         else row["human_label"])) for row in training]
     loader = DataLoader(examples, shuffle=True, batch_size=args.batch_size)
     args.output.mkdir(parents=True, exist_ok=True)
     mlflow.set_tracking_uri(args.mlflow_uri)
@@ -72,7 +105,9 @@ def main() -> None:
                            "batch_size": args.batch_size, "learning_rate": args.learning_rate,
                            "cpu_threads": args.cpu_threads, "train_examples": len(training),
                            "validation_examples": len(validation), "dataset_sha256": digest,
-                           "label_source": "two human reviewers or independent human adjudication"})
+                           "label_sources": "human judgments plus auto_verified train/validation only; human-only test",
+                           "auto_verified_train_examples": sum(r["validation_status"] == "auto_verified" for r in training),
+                           "human_train_examples": sum(r["validation_status"] in HUMAN_ACCEPTED for r in training)})
         model.fit(train_dataloader=loader, epochs=args.epochs, warmup_steps=max(1, len(loader) // 10),
                   optimizer_params={"lr": args.learning_rate}, weight_decay=0.01,
                   loss_fct=torch.nn.MSELoss(), output_path=str(args.output),

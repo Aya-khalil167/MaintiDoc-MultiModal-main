@@ -21,6 +21,11 @@ def test_lit_les_jugements_du_split_demande(tmp_path):
                              document="manuel.pdf", page=2, relevance=3, split="test", human_label=3,
                              validation_status="verified_agreement", reviewer_1=3, reviewer_2=3,
                              reviewer_1_id="r1", reviewer_2_id="r2"))
+        for index in range(2, 5):
+            writer.writerow(dict(query_id="q1", question="pompe", passage_id=f"p{index}", passage="texte",
+                                 document="manuel.pdf", page=index, relevance=0, split="test", human_label=0,
+                                 validation_status="verified_agreement", reviewer_1=0, reviewer_2=0,
+                                 reviewer_1_id="r1", reviewer_2_id="r2"))
         writer.writerow(dict(query_id="q2", question="moteur", passage_id="p2", passage="texte",
                              document="manuel.pdf", page=3, relevance=1, split="train", human_label=1,
                              validation_status="verified_agreement", reviewer_1=1, reviewer_2=1,

@@ -63,6 +63,23 @@ Le graphe et les outils métier peuvent préparer un brouillon. La création eff
 
 Le compte Aya a été lié avec un code à usage unique. Le bot réel a répondu à `/help`, `/history SN-1001` et `/tickets SN-1001`. `/create_ticket SN-1002 ...` a produit le brouillon `T-0004`, puis `/cancel T-0004` l’a annulé. Lors d’un essai ultérieur, le bot a créé un ticket simulé sur `SN-1002` après `/approve`; `/tickets SN-1002` a montré une entrée ouverte avec la description « test approbation ». Le rejeu du même `/approve` a répondu « brouillon introuvable ou déjà traité » et aucun second ticket n’apparaît. Une demande documentaire a rendu des extraits avec références; une photo de pompe a rendu une description visuelle. Des essais antérieurs avec le modèle 7B ont expiré; le chemin local a ensuite été adapté à `qwen2.5vl:3b`, avec routage explicite des outils MCP, description d’image courte et récupération documentaire uniquement pour une question technique. Les numéros de série réels et les secrets ne sont pas consignés ici.
 
+## Revue hybride et stockage (état du 2 janvier 2027)
+
+Le contrôle automatique vérifie 1 000 lignes, 250 questions et 837 passages distincts; il ne certifie pas la pertinence. Les deux propositions automatiques concordent sur 717 lignes et divergent sur 283. Aucun avis humain n'est enregistré. Le plan déterministe `finetune/resultats/plan_validation_hybride.json` prépare 578 cas : les 320 exemples de test, 196 désaccords hors test et 62 accords échantillonnés dans les strates train/validation. Le test reste réservé à des jugements humains.
+
+L'interface locale est `http://127.0.0.1:8501/2_Validation_reranker`. Charger `finetune/data/revue_humaine_prioritaire.csv`, choisir « Avis indépendant », saisir un identifiant distinct par personne et enregistrer les jugements. Télécharger puis recharger le CSV pour reprendre. Les désaccords entre personnes exigent un troisième identifiant dans « Arbitrer un désaccord ». Les identifiants sont déclaratifs, pas authentifiés. Aucune décision humaine n'est préremplie.
+
+`finetune/fusionner_revue_hybride.py` sépare labels automatiques et humains. Un accord automatique hors test devient admissible seulement après revue de tous les cas de sa strate échantillonnée et si au moins 90 % des avis humains de cette strate concordent avec la proposition automatique. Les candidats rejetés, ambigus, du test non revus ou sans échantillon réussi restent exclus. Après un export humain réel, lancer :
+
+```powershell
+.\\.venv\\Scripts\\python.exe finetune\\fusionner_revue_hybride.py finetune\\data\\jugements_reranker_valides.csv
+.\\.venv\\Scripts\\python.exe finetune\\valider_dataset_reranker.py finetune\\data\\reranker_1000_hybride.csv
+.\\.venv\\Scripts\\python.exe finetune\\entrainer_crossencoder.py finetune\\data\\reranker_1000_hybride.csv
+.\\.venv\\Scripts\\python.exe finetune\\evaluer_reranker.py finetune\\data\\reranker_1000_hybride.csv --split test --adapted-model finetune\\modeles\\crossencoder-maintidoc
+```
+
+C: contient 476,2 Go et **641 Mo libres**; aucun autre volume n'est monté. Docker déclare 9,38 Go d'images et 3,23 Go de cache de build récupérables, mais l'image d'ingestion MAINTiDOC (2,19 Go) est nécessaire. Les images PySpark (6,75 Go) et Kafka (627 Mo) non référencées par un conteneur peuvent concerner d'autres projets; elles sont conservées. Le cache de build est global. Les volumes persistants, dont cache modèle MAINTiDOC (5,78 Go), Qdrant (1,14 Go), MinIO (227 Mo) et PostgreSQL (75 Mo), sont conservés. Le cache Hugging Face global fait environ 8,23 Go et comprend BGE-M3, Qwen et CLIP utilisés par MAINTiDOC; les caches incertains sont conservés. Trois CSV temporaires font environ 59 Ko. Aucun nettoyage n'a été effectué. Aucun gain sûr identifié ne permet d'atteindre 15 à 20 Go. Il faut étendre C: ou fournir un disque dédié avant téléchargement/entraînement; toute suppression nécessite une autorisation explicite.
+
 ## Commandes reproductibles
 
 ```powershell
@@ -91,8 +108,8 @@ $env:MAINTIDOC_TEST_POSTGRES='1'
 
 ## Travail encore nécessaire
 
-- Porter le corpus à 30–50 sources dont les droits et le lien technique sont documentés.
-- Faire examiner les 1 000 candidats par des personnes; le fine-tuning et les comparaisons nDCG@5/MRR@10, latence et ressources dépendent de ces labels.
+- Étendre le corpus à 30–50 sources après mise à disposition d'espace disque dédié; 12 sources sont actuellement intégrées.
+- Faire traiter la file de 578 revues humaines puis recalculer le nombre de labels suffisamment vérifiés (objectif de 800 à 1 500); le fine-tuning et les comparaisons nDCG@5/MRR@10, latence et ressources dépendent de ces contrôles.
 - Exécuter la campagne intégrée d'environ 150 scénarios, incluant multimodal, citations, MCP, API, sécurité et performances.
 
 Aucune validation humaine ni mesure de benchmark n'est simulée dans ce document.

@@ -82,9 +82,21 @@ def validate(dataset: Path, manifest_path: Path) -> dict:
         human_label = row.get("human_label", "").strip()
         relevance = row.get("relevance", "").strip()
         reviewer_1, reviewer_2 = row.get("reviewer_1_id", "").strip(), row.get("reviewer_2_id", "").strip()
-        if status == "pending_human":
+        if status in {"pending_human", "pending_human_test", "pending_human_disagreement", "pending_human_sample"}:
             if relevance or human_label:
                 errors.append(f"pending example has a human label: {row['example_id']}")
+        elif status == "auto_verified":
+            if row["split"] == "test":
+                errors.append(f"test split cannot use automatic labels: {row['example_id']}")
+            if human_label or relevance != row.get("auto_label", ""):
+                errors.append(f"automatic label provenance is inconsistent: {row['example_id']}")
+            if row.get("auto_qc_status") != "sampled_stratum_precision_passed":
+                errors.append(f"automatic agreement lacks its sample quality gate: {row['example_id']}")
+            try:
+                if int(row.get("auto_qc_sample_size", "0")) < 1 or float(row.get("auto_qc_sample_precision", "0")) < .90:
+                    errors.append(f"automatic agreement sample gate failed: {row['example_id']}")
+            except ValueError:
+                errors.append(f"automatic quality metadata invalid: {row['example_id']}")
         elif status in {"verified_agreement", "adjudicated"}:
             if human_label not in {"0", "1", "2", "3"} or relevance != human_label:
                 errors.append(f"verified label missing or inconsistent: {row['example_id']}")
@@ -125,7 +137,9 @@ def validate(dataset: Path, manifest_path: Path) -> dict:
         "passage_ids_unique": len({x["passage_id"] for x in rows}),
         "automatic_integrity_verified": len(rows) - len(errors),
         "human_validated": sum(x.get("validation_status", "") in {"verified_agreement", "adjudicated"} for x in rows),
-        "human_review_pending": sum(x.get("validation_status", "") in {"pending_human", "needs_adjudication"} for x in rows),
+        "auto_verified": sum(x.get("validation_status", "") == "auto_verified" for x in rows),
+        "human_review_pending": sum(x.get("validation_status", "").startswith("pending_human")
+                                     or x.get("validation_status", "") in {"needs_adjudication"} for x in rows),
         "human_rejected": sum(x.get("validation_status", "") == "rejected" for x in rows),
         "automatic_independent_disagreements": sum(x["auto_label"] != x["independent_label"] for x in rows),
         "split_examples": dict(Counter(x["split"] for x in rows)),

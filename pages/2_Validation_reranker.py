@@ -41,6 +41,10 @@ if st.session_state.get("review_dataset_hash") != upload_hash:
 rows = st.session_state.get("review_rows", rows)
 skipped_by_reviewer = st.session_state.setdefault("skipped_examples", {})
 skipped = set(skipped_by_reviewer.get(reviewer, []))
+ambiguous_auto = sum(bool(row.get("auto_label")) and bool(row.get("independent_label"))
+                     and row["auto_label"] != row["independent_label"]
+                     and row.get("validation_status", "pending_human") in {"pending_human", "needs_adjudication"}
+                     for row in rows)
 
 if mode == "Arbitrer un désaccord":
     pending = [row for row in rows if row[first_col] and row[second_col]
@@ -52,6 +56,7 @@ else:
     pending.sort(key=lambda item: 0 if item.get("auto_label") and item.get("independent_label")
                  and item["auto_label"] != item["independent_label"] else 1)
 st.write(f"{len(rows)} candidats · {len(pending)} cas en attente dans ce mode")
+st.caption(f"{ambiguous_auto} désaccords automatiques encore à examiner en priorité; ces scores ne sont pas des jugements humains.")
 if not reviewer:
     st.warning("Saisis un identifiant avant d’enregistrer un jugement.")
     st.stop()
@@ -65,6 +70,8 @@ else:
     st.markdown("**Passage candidat**")
     st.write(row["passage"])
     st.caption(f"Source : {row['document']} · page {row['page']} · split {row['split']}")
+    if row.get("review_reason"):
+        st.info(f"Priorité : {row['review_reason']} — {row.get('review_note', '')}")
     if mode == "Arbitrer un désaccord":
         st.caption(f"Avis initiaux : {row[first_col]} ({row['reviewer_1_id']}) · {row[second_col]} ({row['reviewer_2_id']})")
     elif row.get("auto_label") or row.get("independent_label"):

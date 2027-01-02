@@ -48,6 +48,8 @@ def lire_jugements(chemin: Path, split: str) -> dict[str, list[dict]]:
     if not groupes:
         raise ValueError(f"Aucun jugement pour le split {split!r}.")
     for qid, docs in groupes.items():
+        if len(docs) != 4:
+            raise ValueError(f"La question {qid} doit avoir quatre candidats jugés par des humains.")
         ids = [d["passage_id"] for d in docs]
         if len(ids) != len(set(ids)):
             raise ValueError(f"Passage dupliqué pour la requête {qid}.")

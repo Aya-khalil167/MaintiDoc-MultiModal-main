@@ -21,6 +21,12 @@ Assistant documentaire destiné aux techniciens de maintenance. Il exploite des 
 - **Sources vérifiables** : le menu « Sources (N) » montre les passages exacts utilisés (texte, tableaux en Markdown, images) et la liste des outils appelés.
 - **Interface Streamlit** : chargement du PDF, chat avec historique, photo optionnelle, bouton « Effacer la conversation ».
 
+## État vérifié du projet
+
+Les services, le parcours métier avec approbation de ticket, Telegram et le RAG multimodal sont opérationnels selon les vérifications consignées dans [explication.md](explication.md). La suite actuelle compte 85 tests réussis et 2 tests ignorés. Le corpus comporte 12 documents dont la provenance et les droits sont documentés; l'objectif de 30 à 50 n'est pas atteint. Le plan hybride prépare 578 jugements humains prioritaires sur 1 000 candidats; aucune décision humaine n'est enregistrée. Le fine-tuning, les résultats de comparaison et la campagne d'environ 150 scénarios restent à réaliser.
+
+Le poste a 641 Mo libres sur C: et aucun autre volume détecté. Les volumes persistants, les modèles nécessaires et les ressources possiblement partagées avec d'autres projets sont conservés. Il faut plus d'espace dédié avant l'extension du corpus et l'entraînement.
+
 ## Architecture
 
 ```mermaid
@@ -159,7 +165,7 @@ docker compose exec db psql -U maintidoc -d maintidoc -c "DROP TABLE IF EXISTS d
 - [x] Connexion par mot de passe au panneau Streamlit, contrôles de rôles et tests PostgreSQL d’approbation/idempotence.
 - [x] Validation reranker à deux avis indépendants, export reprenable et arbitrage par une troisième personne; les identifiants d’avis restent déclaratifs et non authentifiés.
 - [ ] Corpus de 30 à 50 documents : 12 documents avec provenance et droits documentés sont actuellement intégrés.
-- [ ] Validation humaine des 1 000 candidats de reranking : aucune validation humaine n’est enregistrée; le fine-tuning et les comparaisons réelles du CrossEncoder restent bloqués sur ces jugements.
+- [ ] Revue hybride : 578 candidats prioritaires préparés (320 test, 196 désaccords hors test, 62 accords échantillonnés); aucune décision humaine n’est enregistrée. Le fine-tuning et les comparaisons restent bloqués.
 - [ ] Campagne intégrée d’environ 150 scénarios : les suites existantes passent, mais la campagne demandée n’est pas encore exécutée.
 
 ## Licence
