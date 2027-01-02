@@ -118,3 +118,15 @@ def test_description_photo_redimensionnee_et_sortie_limitee(tmp_path, monkeypatc
     monkeypatch.setattr("ollama.chat", fake_chat)
     assert describe_image(str(path)) == "Une plaque est visible."
     assert received["options"] == {"num_ctx": 2048, "num_predict": 128}
+
+
+def test_demande_description_photo_ne_lance_pas_rag():
+    description = "Une pompe bleue est visible, sans code d'erreur."
+    dep = FauxAgent("ce texte ne doit pas être appelé")
+    graph = build_orchestrator(
+        _RuleRouter(), _EvidenceSynth(), dep, FauxAgent("garantie"),
+        describe=lambda _: description,
+    )
+    result = asyncio.run(graph.ainvoke({"question": "Décris les informations visibles", "image_path": "photo"}))
+    assert dep.recu is None
+    assert result["final"] == "Description de l'image : " + description

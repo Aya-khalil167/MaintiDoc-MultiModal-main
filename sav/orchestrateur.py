@@ -109,7 +109,7 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
         return {"image_desc": ""}
 
     def node_route(s: SAVState):
-        req = full_request(s)
+        req = s["question"]
         try:
             out = router_llm.invoke([SystemMessage(content=ROUTER_PROMPT), HumanMessage(content=req)])
             d = json.loads(_text(out.content))
@@ -118,7 +118,7 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
         garantie_needed = bool(d.get("garantie")) or bool(SN_RE.search(req)) or "garantie" in req.lower()
         depanneur_needed = bool(d.get("depanneur")) or any(
             m in req.lower() for m in ("ticket", "historique", "intervention"))
-        if not depanneur_needed and not garantie_needed:
+        if not depanneur_needed and not garantie_needed and not s.get("image_desc"):
             depanneur_needed = True  # par défaut : question technique
         return {"need_depanneur": depanneur_needed, "need_garantie": garantie_needed}
 
