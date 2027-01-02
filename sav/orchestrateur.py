@@ -7,7 +7,7 @@ import sys
 from typing import Optional, TypedDict
 
 import ollama
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 from langgraph.graph import END, START, StateGraph
 
@@ -171,12 +171,50 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
     return g.compile()
 
 
+class _McpDepanneur:
+    """Appelle explicitement l'outil MCP adapté; le petit modèle n'a pas besoin du tool calling."""
+
+    def __init__(self, tools):
+        self.tools = {tool.name: tool for tool in tools}
+
+    async def ainvoke(self, state):
+        question = next((m.content for m in reversed(state["messages"])
+                         if getattr(m, "type", "") == "human"), "")
+        serial = SN_RE.search(question)
+        lower = question.casefold()
+        calls = []
+        if serial and any(word in lower for word in ("historique", "intervention", "réparé", "remplacé")):
+            calls.append(("get_equipment_history", {"equipment_id": serial.group(0).upper()}))
+        if serial and TICKET_RE.search(question):
+            calls.append(("get_open_tickets", {"equipment_id": serial.group(0).upper()}))
+        if not calls or any(code in lower for code in ("erreur", "code", "panne", "surchauffe")):
+            calls.append(("rag_multimodal", {"question": question}))
+        results = []
+        for name, arguments in calls:
+            result = await self.tools[name].ainvoke(arguments)
+            results.append(_text(result))
+        return {"messages": [AIMessage(content="\n\n".join(x for x in results if x))]}
+
+
+class _DirectWarranty:
+    """Vérifie localement la garantie sans demander un appel d'outil au modèle."""
+
+    async def ainvoke(self, state):
+        from sav.garantie import verifier_garantie_produit
+        question = next((m.content for m in reversed(state["messages"])
+                         if getattr(m, "type", "") == "human"), "")
+        serial = SN_RE.search(question)
+        result = (verifier_garantie_produit.invoke({"numero_serie": serial.group(0).upper()})
+                  if serial else "Aucun numéro de série fourni; statut de garantie inconnu.")
+        return {"messages": [AIMessage(content=str(result))]}
+
+
 async def create_orchestrator():
-    depanneur = await create_depanneur()
-    garantie = create_garantie()
-    router = ChatOllama(model=C.LLM_MODEL, temperature=0, format="json")
-    synth = ChatOllama(model=C.LLM_MODEL, temperature=0)
     tools = await load_mcp_tools()
+    depanneur = _McpDepanneur(tools)
+    garantie = _DirectWarranty()
+    router = ChatOllama(model=C.LLM_MODEL, temperature=0, format="json", num_predict=96)
+    synth = ChatOllama(model=C.LLM_MODEL, temperature=0, num_predict=256)
     outil = next(t for t in tools if t.name == "prepare_ticket_draft")
 
     async def drafter(equipment_id, description):
