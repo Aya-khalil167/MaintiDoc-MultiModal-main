@@ -5,6 +5,7 @@
   "automatic_integrity_verified": 1000,
   "human_validated": 0,
   "human_review_pending": 1000,
+  "human_rejected": 0,
   "automatic_independent_disagreements": 283,
   "split_examples": {
     "test": 320,

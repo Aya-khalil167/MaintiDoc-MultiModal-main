@@ -156,7 +156,8 @@ docker compose exec db psql -U maintidoc -d maintidoc -c "DROP TABLE IF EXISTS d
 
 - [x] RAG multimodal, pipeline d’ingestion et services Docker PostgreSQL, Qdrant, MinIO et MLflow.
 - [x] API FastAPI, interface Streamlit, bot Telegram, authentification, liaison Telegram et approbation explicite des tickets.
-- [x] Données métier simulées clairement identifiées et tests PostgreSQL d’approbation/idempotence.
+- [x] Connexion par mot de passe au panneau Streamlit, contrôles de rôles et tests PostgreSQL d’approbation/idempotence.
+- [x] Validation reranker à deux avis indépendants, export reprenable et arbitrage par une troisième personne; les identifiants d’avis restent déclaratifs et non authentifiés.
 - [ ] Corpus de 30 à 50 documents : 12 documents avec provenance et droits documentés sont actuellement intégrés.
 - [ ] Validation humaine des 1 000 candidats de reranking : aucune validation humaine n’est enregistrée; le fine-tuning et les comparaisons réelles du CrossEncoder restent bloqués sur ces jugements.
 - [ ] Campagne intégrée d’environ 150 scénarios : les suites existantes passent, mais la campagne demandée n’est pas encore exécutée.
@@ -356,7 +357,7 @@ python -m pytest tests -q
 ## Feuille de route — Étape 4 : API FastAPI et bot Telegram
 
 - **API** (`api/main.py`) : `POST /auth/login`, `GET /me`, `GET /equipment/{id}/history`, `GET /tickets`, `POST /tickets/draft`, `POST /tickets/{id}/approve|refuse|cancel`, `POST /ask`. Documentation interactive : `http://127.0.0.1:8080/docs`.
-- **Comptes** : `python -m sav.comptes aya` enregistre une empreinte PBKDF2 (jamais le mot de passe) dans `sav/data/comptes.json` (non versionné).
+- **Comptes** : `python -m sav.comptes aya` enregistre une empreinte PBKDF2 (jamais le mot de passe) dans PostgreSQL; le repli JSON local n’est utilisé que hors stockage PostgreSQL.
 - **Bot Telegram** (`bot/`) : `/start CODE`, `/ask`, `/analyze`, `/history`, `/tickets`, `/create_ticket`, `/approve`, `/cancel`. Le compte Telegram est lié à un compte autorisé par un code à usage unique ; les droits sont vérifiés par l'API.
 - **Variables d'environnement** (voir `.env.example`) : `SAV_SECRET`, `BOT_SERVICE_KEY`, `TELEGRAM_BOT_TOKEN`, `PGPASSWORD`.
 - Le détail de l'architecture, de la sécurité et des écarts avec la feuille de route est dans [`explication.md`](explication.md).

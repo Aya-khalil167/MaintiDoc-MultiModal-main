@@ -1,10 +1,7 @@
-"""Étape 3 – Panneau Streamlit « Tickets de maintenance » : l'humain approuve, refuse ou annule les brouillons.
-
-L'identité est choisie dans une liste (démo). Les droits sont vérifiés côté serveur (sav/securite.py) à chaque
-action : un « lecteur » ne peut ni approuver ni annuler. Une vraie authentification viendra avec l'API FastAPI.
-"""
+"""Panneau Streamlit de tickets avec authentification et contrôle serveur des rôles."""
 import streamlit as st
 
+from sav import comptes
 from sav import maintenance as MT
 from sav import securite
 
@@ -39,7 +36,23 @@ def panneau_tickets():
     with st.sidebar:
         st.header("3. Tickets de maintenance")
         users = securite.liste_utilisateurs()
-        user = st.selectbox("Utilisateur", list(users), key="utilisateur")
+        user = st.session_state.get("utilisateur")
+        if user not in users:
+            st.session_state.pop("utilisateur", None)
+            with st.form("ticket_login"):
+                username = st.text_input("Compte technicien", key="ticket_username")
+                password = st.text_input("Mot de passe", type="password", key="ticket_password")
+                submitted = st.form_submit_button("Se connecter")
+            if submitted:
+                if username in users and comptes.authentifier(username, password):
+                    st.session_state["utilisateur"] = username
+                    st.rerun()
+                st.error("Identifiants invalides.")
+            return
+        st.caption(f"Session : {user}")
+        if st.button("Se déconnecter", key="ticket_logout"):
+            st.session_state.pop("utilisateur", None)
+            st.rerun()
         peut_agir = "approuver" in securite.PERMISSIONS.get(users[user], set())
         st.caption(f"Rôle : {users[user]}" + ("" if peut_agir else " (lecture seule : approbation impossible)"))
         if "ticket_msg" in st.session_state:

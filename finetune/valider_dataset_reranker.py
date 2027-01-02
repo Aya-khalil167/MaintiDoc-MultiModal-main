@@ -78,9 +78,28 @@ def validate(dataset: Path, manifest_path: Path) -> dict:
             errors.append(f"passage not found in Qdrant: {row['passage_id']}")
         elif point.get("text", "").strip() != row["passage"].strip():
             errors.append(f"passage text mismatch: {row['passage_id']}")
-        if row["relevance"].strip() or row.get("human_label", "").strip():
-            errors.append(f"human label must remain blank: {row['example_id']}")
-        if row["validation_status"] != "pending_human":
+        status = row.get("validation_status", "pending_human").strip()
+        human_label = row.get("human_label", "").strip()
+        relevance = row.get("relevance", "").strip()
+        reviewer_1, reviewer_2 = row.get("reviewer_1_id", "").strip(), row.get("reviewer_2_id", "").strip()
+        if status == "pending_human":
+            if relevance or human_label:
+                errors.append(f"pending example has a human label: {row['example_id']}")
+        elif status in {"verified_agreement", "adjudicated"}:
+            if human_label not in {"0", "1", "2", "3"} or relevance != human_label:
+                errors.append(f"verified label missing or inconsistent: {row['example_id']}")
+            if not reviewer_1 or not reviewer_2 or reviewer_1 == reviewer_2:
+                errors.append(f"two distinct independent reviewers required: {row['example_id']}")
+            if status == "verified_agreement" and reviewer_1 and reviewer_2 and row.get("reviewer_1", "") != row.get("reviewer_2", ""):
+                errors.append(f"reviewer agreement label disagrees: {row['example_id']}")
+            if status == "adjudicated":
+                adjudicator = row.get("adjudicator_id", "").strip()
+                if not adjudicator or adjudicator in {reviewer_1, reviewer_2}:
+                    errors.append(f"independent adjudicator required: {row['example_id']}")
+        elif status in {"needs_adjudication", "rejected"}:
+            if relevance or human_label:
+                errors.append(f"unresolved/rejected example has a trainable label: {row['example_id']}")
+        else:
             errors.append(f"unexpected validation status: {row['example_id']}")
 
     for query_id, group in groups.items():
@@ -105,8 +124,9 @@ def validate(dataset: Path, manifest_path: Path) -> dict:
         "examples": len(rows), "questions": len(groups),
         "passage_ids_unique": len({x["passage_id"] for x in rows}),
         "automatic_integrity_verified": len(rows) - len(errors),
-        "human_validated": sum(bool(x.get("human_label", "").strip()) for x in rows),
-        "human_review_pending": sum(x["validation_status"] == "pending_human" for x in rows),
+        "human_validated": sum(x.get("validation_status", "") in {"verified_agreement", "adjudicated"} for x in rows),
+        "human_review_pending": sum(x.get("validation_status", "") in {"pending_human", "needs_adjudication"} for x in rows),
+        "human_rejected": sum(x.get("validation_status", "") == "rejected" for x in rows),
         "automatic_independent_disagreements": sum(x["auto_label"] != x["independent_label"] for x in rows),
         "split_examples": dict(Counter(x["split"] for x in rows)),
         "split_questions": dict(Counter({qid: group[0]["split"] for qid, group in groups.items()}.values())),

@@ -39,22 +39,23 @@ Les dix premières sources sont détaillées dans le manifeste et dans l'histori
 ## Exécutions et résultats observés
 
 - Les conteneurs PostgreSQL, Qdrant, MinIO et MLflow ont été lancés et déclarés `healthy`.
+- Contrôle HTTP local du 2 janvier 2027 : Qdrant `/readyz`, MinIO `/minio/health/ready`, MLflow `/health`, FastAPI `/health` et Ollama `/api/tags` ont chacun répondu **200**. Les quatre conteneurs restent `healthy`.
 - MLflow a créé une expérience, enregistré une métrique et un artefact dans MinIO lors d'un smoke test.
 - Après ingestion des 12 documents, Qdrant comptait 3 754 points texte et 2 276 points image; MinIO contenait les 12 PDF. Le TM 5-4610-228-13 (178 pages) a créé 235 chunks, traité 15 pages par OCR et extrait 9 figures. Le TM 5-400 (76 pages) a créé 260 chunks, n'a nécessité aucun OCR et a extrait 12 figures.
 - Une recherche Qdrant réelle sur le rembobinage des moteurs a renvoyé le TM 5-400 p. 58 avec sa source GovInfo, ainsi que des passages des manuels d'inspection p. 26 et de traitement des eaux usées p. 23. La fusion a aussi retourné une figure indexée; ces résultats restent des smoke tests, pas une évaluation de qualité statistique.
 - PostgreSQL contient des équipements, comptes, historiques et tickets simulés identifiés comme tels, ainsi que les tickets historiques importés depuis les données locales. Le flux de brouillon, approbation explicite, création idempotente et annulation a été exercé contre PostgreSQL.
 - Revalidation PostgreSQL du 2 janvier 2027 : `tests/test_postgres_integration.py` a réussi **2 tests** (`PGHOST=127.0.0.1`, `MAINTIDOC_TEST_POSTGRES=1`). Le test a préparé un ticket sur `MTR-SIM-001`, l’a approuvé comme `aya`, l’a créé, puis a rejoué le même jeton : le ticket existant a été renvoyé et aucun second ticket n’a été créé. Il a aussi vérifié l’annulation et le rejet du jeton annulé. Les données temporaires sont supprimées par le test.
-- La suite disponible a été exécutée avec PostgreSQL activé : **76 tests réussis**. Cela ne constitue pas encore la campagne de 150 scénarios demandée.
+- La suite disponible a été exécutée avec PostgreSQL activé après les dernières corrections : **84 tests réussis**. Elle couvre les routes API, rôles et permissions, bot, authentification et ticket Streamlit, arbitrage de validation, refus du fine-tuning automatique, intégrité dataset et intégrations PostgreSQL. Cela ne constitue pas encore la campagne de 150 scénarios demandée.
 
 ## Candidats de reranking et validation humaine
 
 `finetune/finaliser_candidats_reranker.py` produit `finetune/data/reranker_1000_candidats.csv` à partir de passages documentaires indexés : 250 questions distinctes, quatre candidats par question (un passage source étiqueté positif automatiquement et trois négatifs proposés), 837 identifiants de passages distincts. Le validateur `finetune/valider_dataset_reranker.py` vérifie les pages, les sources, les empreintes, le contenu indexé, le nombre de candidats, les doublons intra-question et les fuites de document entre splits.
 
-Dernier rapport d'intégrité automatique : 1 000/1 000 lignes contrôlées, zéro erreur, zéro validation humaine; les 1 000 jugements restent à examiner. Le calcul automatique a signalé 283 désaccords entre ses deux propositions. Les splits sont séparés par document et contiennent 134 questions train, 36 validation et 80 test. Ce contrôle confirme la cohérence de provenance; il **ne prouve pas** la pertinence des labels. `pages/2_Validation_reranker.py` permet les deux avis humains distincts et met les désaccords en priorité. Aucun fine-tuning, score nDCG/MRR comparatif ni gain de reranker n'est revendiqué tant que les labels humains requis ne sont pas saisis.
+Dernier rapport d'intégrité automatique : 1 000/1 000 lignes contrôlées, zéro erreur, zéro validation humaine; les 1 000 jugements restent à examiner. Le calcul automatique a signalé 283 désaccords entre ses deux propositions. Les splits sont séparés par document et contiennent 134 questions train, 36 validation et 80 test. Ce contrôle confirme la cohérence de provenance; il **ne prouve pas** la pertinence des labels. `pages/2_Validation_reranker.py` permet les deux avis humains distincts, exporte un CSV reprenable et fournit un mode d'arbitrage par une troisième personne pour les désaccords. Les identifiants de validateurs saisis dans cette page ne sont pas authentifiés. Aucun jugement n'a été saisi dans ce dépôt. Aucun fine-tuning, score nDCG/MRR comparatif ni gain de reranker n'est revendiqué tant que les labels humains requis ne sont pas saisis.
 
 ## Système métier et garde-fou ticket
 
-`sav/business_db.py` gère le schéma PostgreSQL et l'import idempotent des données existantes. Les fonctions métier dans `maintenance.py` utilisent PostgreSQL dans l'application; les fichiers JSON restent comme source de démonstration et repli de tests. Les données simulées portent une provenance de simulation. `sav/comptes.py` et `sav/securite.py` lisent les comptes et autorisations du stockage PostgreSQL.
+`sav/business_db.py` gère le schéma PostgreSQL et l'import idempotent des données existantes. Les fonctions métier dans `maintenance.py` utilisent PostgreSQL dans l'application; les fichiers JSON restent comme source de démonstration et repli de tests. Les données simulées portent une provenance de simulation. `sav/comptes.py` et `sav/securite.py` lisent les comptes et autorisations du stockage PostgreSQL. Le panneau Streamlit demande une authentification par mot de passe avant d'afficher les actions ticket; le rôle est revérifié côté serveur et un compte lecteur ne peut pas agir.
 
 Le graphe et les outils métier peuvent préparer un brouillon. La création effective attend l'approbation humaine et un jeton de confirmation lié au contenu; les protections de concurrence/idempotence empêchent le rejeu de créer plusieurs tickets actifs. Le serveur MCP local a été exercé avec son client Streamable HTTP : les cinq outils ont été listés, puis `rag_multimodal` a retourné des passages Qdrant avec page et URL GovInfo.
 
@@ -75,6 +76,9 @@ docker compose --profile ingestion run --rm ingest
 .\.venv\Scripts\python.exe finetune\generer_candidats_reranker.py --count 300 --output finetune/data/candidats_reranker.csv
 .\.venv\Scripts\python.exe finetune\finaliser_candidats_reranker.py
 .\.venv\Scripts\python.exe finetune\valider_dataset_reranker.py
+# après validation indépendante de chaque candidat par deux personnes, arbitrer les écarts dans Streamlit
+.\.venv\Scripts\python.exe finetune\entrainer_crossencoder.py finetune/data/jugements_reranker_valides.csv
+.\.venv\Scripts\python.exe finetune\evaluer_reranker.py finetune/data/jugements_reranker_valides.csv --split test --adapted-model finetune/modeles/crossencoder-maintidoc
 
 streamlit run app.py
 python -m sav.mcp_server
