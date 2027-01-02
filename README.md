@@ -23,7 +23,7 @@ Assistant documentaire destiné aux techniciens de maintenance. Il exploite des 
 
 ## État vérifié du projet
 
-Les services, le parcours métier avec approbation de ticket, Telegram et le RAG multimodal sont opérationnels selon les vérifications consignées dans [explication.md](explication.md). La suite actuelle compte 85 tests réussis et 2 tests ignorés. Le corpus comporte 12 documents dont la provenance et les droits sont documentés; l'objectif de 30 à 50 n'est pas atteint. Le plan hybride prépare 578 jugements humains prioritaires sur 1 000 candidats; aucune décision humaine n'est enregistrée. Le fine-tuning, les résultats de comparaison et la campagne d'environ 150 scénarios restent à réaliser.
+Les services, le parcours métier avec approbation de ticket, Telegram et le RAG multimodal sont opérationnels selon les vérifications consignées dans [explication.md](explication.md). La suite actuelle compte 86 tests réussis et 2 tests ignorés. Le corpus comporte 12 documents dont la provenance et les droits sont documentés; l'objectif de 30 à 50 n'est pas atteint. Le plan hybride prépare 578 jugements humains prioritaires sur 1 000 candidats; aucune décision humaine n'est enregistrée. Le fine-tuning, les résultats de comparaison et la campagne d'environ 150 scénarios restent à réaliser.
 
 Le poste a 641 Mo libres sur C: et aucun autre volume détecté. Les volumes persistants, les modèles nécessaires et les ressources possiblement partagées avec d'autres projets sont conservés. Il faut plus d'espace dédié avant l'extension du corpus et l'entraînement.
 
