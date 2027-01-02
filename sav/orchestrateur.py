@@ -145,6 +145,12 @@ def build_orchestrator(router_llm, synth_llm, depanneur, garantie, describe=desc
         return {"rep_garantie": _text(r["messages"][-1].content)}
 
     def node_synthese(s: SAVState):
+        compose = getattr(synth_llm, "compose", None)
+        if compose:
+            final = compose(s)
+            if s.get("rep_ticket"):
+                final += "\n\n🎫 " + s["rep_ticket"]
+            return {"final": final}
         parts = [f"Demande du client : {full_request(s)}"]
         if s.get("rep_depanneur"):
             parts.append(f"Résultat de l'agent dépanneur :\n{s['rep_depanneur']}")
@@ -209,12 +215,36 @@ class _DirectWarranty:
         return {"messages": [AIMessage(content=str(result))]}
 
 
+class _RuleRouter:
+    """Routage léger et prédictible pour éviter une génération lente avant chaque outil."""
+
+    def invoke(self, messages):
+        question = _text(messages[-1].content).casefold()
+        warranty = bool(SN_RE.search(question)) or "garantie" in question
+        technical_terms = ("moteur", "pompe", "panne", "erreur", "code", "surchauffe",
+                           "historique", "intervention", "ticket", "fonctionne", "réparer")
+        depanneur = any(word in question for word in technical_terms) or not warranty
+        return AIMessage(content=json.dumps({"depanneur": depanneur, "garantie": warranty}))
+
+
+class _EvidenceSynth:
+    """Garde les passages sourcés tels quels; aucune procédure n'est ajoutée au contexte."""
+
+    def compose(self, state):
+        sections = []
+        if state.get("rep_depanneur"):
+            sections.append(state["rep_depanneur"])
+        if state.get("rep_garantie"):
+            sections.append(state["rep_garantie"])
+        return "\n\n".join(sections) or "Aucun résultat vérifié pour cette demande."
+
+
 async def create_orchestrator():
     tools = await load_mcp_tools()
     depanneur = _McpDepanneur(tools)
     garantie = _DirectWarranty()
-    router = ChatOllama(model=C.LLM_MODEL, temperature=0, format="json", num_predict=96)
-    synth = ChatOllama(model=C.LLM_MODEL, temperature=0, num_predict=256)
+    router = _RuleRouter()
+    synth = _EvidenceSynth()
     outil = next(t for t in tools if t.name == "prepare_ticket_draft")
 
     async def drafter(equipment_id, description):
