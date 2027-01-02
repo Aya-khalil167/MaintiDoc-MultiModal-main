@@ -113,11 +113,11 @@ Les modèles se règlent dans `config.py` ou par variables d'environnement :
 
 | Variable | Défaut | Description |
 |---|---|---|
-| `LLM_MODEL` | `qwen2.5:7b` | LLM de génération (doit gérer les appels d'outils) |
+| `AGENT_MODEL` | `qwen2.5:7b` | Modèle de l'agent (doit gérer les appels d'outils Ollama) |
 | `VLM_MODEL` | `qwen2.5vl:3b` | Modèle de vision |
 | `PGHOST`, `PGPORT` | `localhost`, `5432` | Connexion PostgreSQL |
 
-Exemple sous PowerShell : `$env:LLM_MODEL="qwen2.5:3b"` avant `streamlit run app.py`.
+Exemple sous PowerShell : `$env:AGENT_MODEL="qwen2.5:7b"` avant `streamlit run app.py`. Gardez le modèle de vision dans `VLM_MODEL`; `qwen2.5vl:3b` ne prend pas en charge les appels d'outils.
 
 Pour changer le modèle d'embeddings, modifiez aussi `EMBED_DIM` (1024 pour `bge-m3`) et recréez les tables.
 

@@ -133,7 +133,7 @@ with st.sidebar:
     if mode == SAV_MODE:
         st.caption("Nécessite le serveur MCP : `python -m sav.mcp_server` (autre terminal). "
                    "Le sélecteur de document ne s'applique pas à ce mode.")
-    st.caption(f"LLM : {C.LLM_MODEL} · VLM : {C.VLM_MODEL}")
+    st.caption(f"Agent : {C.AGENT_MODEL} · VLM : {C.VLM_MODEL}")
     if st.button("Effacer la conversation"):
         st.session_state.chat = []
         st.rerun()

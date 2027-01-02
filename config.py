@@ -15,4 +15,5 @@ EMBED_MODEL, EMBED_DIM = "BAAI/bge-m3", 1024          # texte (multilingue, open
 CLIP_MODEL, CLIP_DIM = "clip-ViT-B-32", 512            # images
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen2.5:7b")       # génération + tool calling
 VLM_MODEL = os.getenv("VLM_MODEL", "qwen2.5vl:3b")     # légendes d'images
+AGENT_MODEL = os.getenv("AGENT_MODEL", "qwen2.5:7b")
 IMG_DIR = "data/images"

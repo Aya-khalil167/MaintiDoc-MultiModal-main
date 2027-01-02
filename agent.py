@@ -26,7 +26,7 @@ Tu ne pilotes aucun équipement. Réponds dans la langue de l'utilisateur."""
 
 
 def build_agent():
-    llm = ChatOllama(model=C.LLM_MODEL, temperature=0)
+    llm = ChatOllama(model=C.AGENT_MODEL, temperature=0)
     return create_agent(llm, TOOLS, system_prompt=SYSTEM)
 
 
@@ -45,7 +45,7 @@ def simple_rag(history: list[dict], question: str):
     """Mode RAG simple : recherche fixe (texte + tableaux + figures) puis une seule génération."""
     calls = [(t.name, {"query": question}) for t in (search_text, search_tables, search_figures)]
     context = "\n\n=====\n\n".join(t.invoke({"query": question}) for t in (search_text, search_tables, search_figures))
-    llm = ChatOllama(model=C.LLM_MODEL, temperature=0)
+    llm = ChatOllama(model=C.AGENT_MODEL, temperature=0)
     msgs = [("system", SYSTEM_SIMPLE)]
     msgs += [(m["role"], m["content"]) for m in history]
     msgs.append(("user", f"CONTEXTE :\n{context}\n\nQUESTION : {question}"))
