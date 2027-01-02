@@ -73,8 +73,14 @@ def _reponse(messages) -> str:
 
 def describe_image(path: str) -> str:
     """Décrit la photo / le screenshot avec le modèle de vision (Ollama)."""
-    with open(path, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode()
+    import io
+    from PIL import Image
+    with Image.open(path) as source:
+        image = source.convert("RGB")
+        image.thumbnail((1024, 1024))
+        buffer = io.BytesIO()
+        image.save(buffer, format="JPEG", quality=85, optimize=True)
+    b64 = base64.b64encode(buffer.getvalue()).decode()
     r = ollama.chat(
         model=C.VLM_MODEL,
         messages=[{
@@ -84,7 +90,7 @@ def describe_image(path: str) -> str:
                         "numéro de série éventuel. Sois factuel et concis."),
             "images": [b64],
         }],
-        options={"num_ctx": 4096},
+        options={"num_ctx": 2048, "num_predict": 128},
     )
     return r["message"]["content"].strip()
 
@@ -198,7 +204,14 @@ class _McpDepanneur:
         results = []
         for name, arguments in calls:
             result = await self.tools[name].ainvoke(arguments)
-            results.append(_text(result))
+            text = _text(result)
+            if name == "rag_multimodal":
+                blocks = [block.strip() for block in text.split("\n\n---\n\n") if block.strip()]
+                text = "\n\n---\n\n".join(
+                    block if len(block) <= 700 else block[:700].rstrip() + "… [extrait raccourci]"
+                    for block in blocks[:2]
+                )
+            results.append(text)
         return {"messages": [AIMessage(content="\n\n".join(x for x in results if x))]}
 
 
@@ -222,8 +235,10 @@ class _RuleRouter:
         question = _text(messages[-1].content).casefold()
         warranty = bool(SN_RE.search(question)) or "garantie" in question
         technical_terms = ("moteur", "pompe", "panne", "erreur", "code", "surchauffe",
-                           "historique", "intervention", "ticket", "fonctionne", "réparer")
-        depanneur = any(word in question for word in technical_terms) or not warranty
+                           "historique", "intervention", "ticket", "fonctionne", "réparer",
+                           "vérification", "diagnostic", "motor", "pump", "fault", "error",
+                           "overheat", "maintenance", "check", "how", "why")
+        depanneur = any(word in question for word in technical_terms)
         return AIMessage(content=json.dumps({"depanneur": depanneur, "garantie": warranty}))
 
 
@@ -232,6 +247,8 @@ class _EvidenceSynth:
 
     def compose(self, state):
         sections = []
+        if state.get("image_desc"):
+            sections.append("Description de l'image : " + state["image_desc"][:1200])
         if state.get("rep_depanneur"):
             sections.append(state["rep_depanneur"])
         if state.get("rep_garantie"):
