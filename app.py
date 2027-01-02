@@ -9,7 +9,7 @@ st.set_page_config(page_title="MaintiDoc", page_icon="🔧", layout="wide")
 
 
 @st.cache_resource
-def get_agent():
+def get_agent(model_name):
     return build_agent()
 
 
@@ -180,7 +180,7 @@ if q := st.chat_input("Posez votre question sur le document…"):
                     ans = (f"Erreur SAV : {e}\n\nVérifiez qu'Ollama est ouvert et que le serveur MCP tourne "
                            "(`python -m sav.mcp_server`).")
             elif mode == "Agent LangChain":
-                ans, calls = ask(get_agent(), history, full_q)
+                ans, calls = ask(get_agent(C.AGENT_MODEL), history, full_q)
                 if not calls:  # l'agent a répondu sans chercher : réponse non fondée -> recherche forcée
                     tools.SOURCES.clear()
                     ans, calls = simple_rag(history, full_q)
