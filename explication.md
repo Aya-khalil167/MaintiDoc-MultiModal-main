@@ -80,6 +80,14 @@ L'interface locale est `http://127.0.0.1:8501/2_Validation_reranker`. Charger `f
 
 C: contient 476,2 Go et **641 Mo libres**; aucun autre volume n'est monté. Docker déclare 9,38 Go d'images et 3,23 Go de cache de build récupérables, mais l'image d'ingestion MAINTiDOC (2,19 Go) est nécessaire. Les images PySpark (6,75 Go) et Kafka (627 Mo) non référencées par un conteneur peuvent concerner d'autres projets; elles sont conservées. Le cache de build est global. Les volumes persistants, dont cache modèle MAINTiDOC (5,78 Go), Qdrant (1,14 Go), MinIO (227 Mo) et PostgreSQL (75 Mo), sont conservés. Le cache Hugging Face global fait environ 8,23 Go et comprend BGE-M3, Qwen et CLIP utilisés par MAINTiDOC; les caches incertains sont conservés. Trois CSV temporaires font environ 59 Ko. Aucun nettoyage n'a été effectué. Aucun gain sûr identifié ne permet d'atteindre 15 à 20 Go. Il faut étendre C: ou fournir un disque dédié avant téléchargement/entraînement; toute suppression nécessite une autorisation explicite.
 
+## Préparation du fine-tuning vérifiée (2 janvier 2027)
+
+MLflow Python 2.20.3 est installé dans `.venv`; le client a listé les expériences du serveur `http://127.0.0.1:5000`. Le CrossEncoder `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (Apache-2.0, fiche Hugging Face) a été téléchargé dans `.venv/hf-home`, chargé sur CPU et a produit un score sur une paire de smoke test. Ce score n'est pas une métrique de pertinence et aucun entraînement n'a eu lieu. Dans PowerShell, définir `$env:HF_HOME=(Join-Path (Get-Location) '.venv\\hf-home')` pour réutiliser ce cache. Le fine-tuning reste bloqué car les 1 000 exemples sont encore en attente : train=0/80 groupes, validation=0/20, test=0/20. `requirements-sav.txt` épingle MLflow et `googleapis-common-protos` compatibles; `pip check` ne signale plus de conflit et la suite passe à 86 tests réussis, 2 ignorés.
+
+## Stockage constaté après libération
+
+Le dernier relevé du 2 janvier 2027 donne **53,0 Go libres sur C:**; aucun autre volume n'est monté. L'espace suffit désormais au téléchargement et à l'entraînement. Aucun document nouveau n'a encore été ajouté au corpus dans cette session. Les volumes persistants et caches nécessaires demeurent conservés; aucune suppression n'a été exécutée.
+
 ## Commandes reproductibles
 
 ```powershell
