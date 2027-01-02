@@ -53,7 +53,7 @@ Dernier rapport d'intégrité automatique : 1 000/1 000 lignes contrôlées, zé
 
 `sav/business_db.py` gère le schéma PostgreSQL et l'import idempotent des données existantes. Les fonctions métier dans `maintenance.py` utilisent PostgreSQL dans l'application; les fichiers JSON restent comme source de démonstration et repli de tests. Les données simulées portent une provenance de simulation. `sav/comptes.py` et `sav/securite.py` lisent les comptes et autorisations du stockage PostgreSQL.
 
-Le graphe et les outils métier peuvent préparer un brouillon. La création effective attend l'approbation humaine et un jeton de confirmation lié au contenu; les protections de concurrence/idempotence empêchent le rejeu de créer plusieurs tickets actifs. Le serveur MCP local et les appels FastAPI/Telegram n'ont pas encore fait l'objet d'une campagne intégrée complète. Telegram a besoin d'un jeton fourni dans l'environnement pour un essai live.
+Le graphe et les outils métier peuvent préparer un brouillon. La création effective attend l'approbation humaine et un jeton de confirmation lié au contenu; les protections de concurrence/idempotence empêchent le rejeu de créer plusieurs tickets actifs. Le serveur MCP local a été exercé avec son client Streamable HTTP : les cinq outils ont été listés, puis rag_multimodal a retourné des passages Qdrant avec page et URL GovInfo. L'API FastAPI et Telegram n'ont pas encore fait l'objet d'une campagne intégrée complète. Telegram a besoin d'un jeton fourni dans l'environnement pour un essai live.
 
 ## Commandes reproductibles
 
