@@ -43,6 +43,7 @@ Les dix premières sources sont détaillées dans le manifeste et dans l'histori
 - Après ingestion des 12 documents, Qdrant comptait 3 754 points texte et 2 276 points image; MinIO contenait les 12 PDF. Le TM 5-4610-228-13 (178 pages) a créé 235 chunks, traité 15 pages par OCR et extrait 9 figures. Le TM 5-400 (76 pages) a créé 260 chunks, n'a nécessité aucun OCR et a extrait 12 figures.
 - Une recherche Qdrant réelle sur le rembobinage des moteurs a renvoyé le TM 5-400 p. 58 avec sa source GovInfo, ainsi que des passages des manuels d'inspection p. 26 et de traitement des eaux usées p. 23. La fusion a aussi retourné une figure indexée; ces résultats restent des smoke tests, pas une évaluation de qualité statistique.
 - PostgreSQL contient des équipements, comptes, historiques et tickets simulés identifiés comme tels, ainsi que les tickets historiques importés depuis les données locales. Le flux de brouillon, approbation explicite, création idempotente et annulation a été exercé contre PostgreSQL.
+- Revalidation PostgreSQL du 2 janvier 2027 : `tests/test_postgres_integration.py` a réussi **2 tests** (`PGHOST=127.0.0.1`, `MAINTIDOC_TEST_POSTGRES=1`). Le test a préparé un ticket sur `MTR-SIM-001`, l’a approuvé comme `aya`, l’a créé, puis a rejoué le même jeton : le ticket existant a été renvoyé et aucun second ticket n’a été créé. Il a aussi vérifié l’annulation et le rejet du jeton annulé. Les données temporaires sont supprimées par le test.
 - La suite disponible a été exécutée avec PostgreSQL activé : **76 tests réussis**. Cela ne constitue pas encore la campagne de 150 scénarios demandée.
 
 ## Candidats de reranking et validation humaine
@@ -55,7 +56,11 @@ Dernier rapport d'intégrité automatique : 1 000/1 000 lignes contrôlées, zé
 
 `sav/business_db.py` gère le schéma PostgreSQL et l'import idempotent des données existantes. Les fonctions métier dans `maintenance.py` utilisent PostgreSQL dans l'application; les fichiers JSON restent comme source de démonstration et repli de tests. Les données simulées portent une provenance de simulation. `sav/comptes.py` et `sav/securite.py` lisent les comptes et autorisations du stockage PostgreSQL.
 
-Le graphe et les outils métier peuvent préparer un brouillon. La création effective attend l'approbation humaine et un jeton de confirmation lié au contenu; les protections de concurrence/idempotence empêchent le rejeu de créer plusieurs tickets actifs. Le serveur MCP local a été exercé avec son client Streamable HTTP : les cinq outils ont été listés, puis `rag_multimodal` a retourné des passages Qdrant avec page et URL GovInfo. Avec le bot Telegram en direct, `/help`, `/history SN-1001` et `/tickets SN-1001` ont répondu après liaison du compte Aya. L'API `/ask` a dépassé son délai avec le modèle 7B; le parcours orchestrateur a ensuite réussi au test direct avec routage léger, appel MCP explicite et passage sourcé. La campagne complète API/Telegram reste à exécuter.
+Le graphe et les outils métier peuvent préparer un brouillon. La création effective attend l'approbation humaine et un jeton de confirmation lié au contenu; les protections de concurrence/idempotence empêchent le rejeu de créer plusieurs tickets actifs. Le serveur MCP local a été exercé avec son client Streamable HTTP : les cinq outils ont été listés, puis `rag_multimodal` a retourné des passages Qdrant avec page et URL GovInfo.
+
+### Vérification Telegram manuelle
+
+Le compte Aya a été lié avec un code à usage unique. Le bot réel a répondu à `/help`, `/history SN-1001` et `/tickets SN-1001`. `/create_ticket SN-1002 ...` a produit le brouillon `T-0004`, puis `/cancel T-0004` l’a annulé. Une demande documentaire a rendu des extraits avec références; une photo de pompe a rendu une description visuelle. Des essais antérieurs avec le modèle 7B ont expiré; le chemin local a ensuite été adapté à `qwen2.5vl:3b`, avec routage explicite des outils MCP, description d’image courte et récupération documentaire uniquement pour une question technique. La commande Telegram `/approve` n’a pas été confirmée par l’essai manuel communiqué. Son équivalent métier a en revanche été vérifié sur ticket simulé par le test PostgreSQL ci-dessus. Les identifiants et numéros de série communiqués par l’utilisateur ne sont pas consignés ici.
 
 ## Commandes reproductibles
 
@@ -74,6 +79,9 @@ docker compose --profile ingestion run --rm ingest
 streamlit run app.py
 python -m sav.mcp_server
 uvicorn api.main:app --port 8080
+$env:PGHOST='127.0.0.1'
+$env:MAINTIDOC_TEST_POSTGRES='1'
+.\.venv\Scripts\python.exe -m pytest tests\test_postgres_integration.py -q
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
@@ -82,6 +90,6 @@ uvicorn api.main:app --port 8080
 - Porter le corpus à 30–50 sources dont les droits et le lien technique sont documentés.
 - Faire examiner les 1 000 candidats par des personnes; le fine-tuning et les comparaisons nDCG@5/MRR@10, latence et ressources dépendent de ces labels.
 - Exécuter la campagne intégrée d'environ 150 scénarios, incluant multimodal, citations, MCP, API, sécurité et performances.
-- Vérifier le parcours Telegram avec une configuration de bot autorisée, puis corriger les défauts observés.
+- Confirmer `/approve` dans Telegram lui-même; l’approbation métier et le rejeu idempotent sont déjà validés en intégration PostgreSQL.
 
 Aucune validation humaine ni mesure de benchmark n'est simulée dans ce document.

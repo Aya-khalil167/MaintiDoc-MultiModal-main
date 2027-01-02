@@ -152,12 +152,14 @@ docker compose exec db psql -U maintidoc -d maintidoc -c "DROP TABLE IF EXISTS d
 - Un petit LLM local (7B) peut mélanger des passages voisins ou ajouter des phrases non fondées : les réponses doivent toujours être vérifiées dans les sources citées.
 - Les passages envoyés au modèle sont limités à 2 500 caractères.
 
-## Feuille de route
+## État de réalisation
 
-- [x] **Étape 1** — RAG agentique multimodal
-- [ ] **Étape 2** — Fine-tuning
-- [ ] **Étape 3** — Orchestration agentique et MCP (historique des interventions, préparation de tickets avec validation humaine)
-- [ ] **Étape 4** — Client web, Telegram/Discord, sécurité et déploiement
+- [x] RAG multimodal, pipeline d’ingestion et services Docker PostgreSQL, Qdrant, MinIO et MLflow.
+- [x] API FastAPI, interface Streamlit, bot Telegram, authentification, liaison Telegram et approbation explicite des tickets.
+- [x] Données métier simulées clairement identifiées et tests PostgreSQL d’approbation/idempotence.
+- [ ] Corpus de 30 à 50 documents : 12 documents avec provenance et droits documentés sont actuellement intégrés.
+- [ ] Validation humaine des 1 000 candidats de reranking : aucune validation humaine n’est enregistrée; le fine-tuning et les comparaisons réelles du CrossEncoder restent bloqués sur ces jugements.
+- [ ] Campagne intégrée d’environ 150 scénarios : les suites existantes passent, mais la campagne demandée n’est pas encore exécutée.
 
 ## Licence
 
@@ -290,7 +292,7 @@ Exemple dans l'interface (mode « SAV agentique ») :
 
 - Le modèle fine-tuné n'a vu que 24 exemples génériques de gestion de tâches : sa priorité est correcte dans 71 % des cas sur la validation. D'où la validation et la correction humaines des tickets.
 - Pistes d'amélioration : plus d'exemples d'entraînement orientés maintenance (surtout `priorite` et `bloquant`) et un jeu de test distinct de la validation.
-- Non réalisé : client Telegram/Discord, API FastAPI avec authentification, déploiement Docker Compose complet.
+- L’intégration API, Streamlit, Telegram et Docker Compose est maintenant présente. Le rapport d’état, les commandes de lancement, les résultats vérifiés et les limites sont dans [`explication.md`](explication.md).
 
 ## Activité pratique n°7 — Fine-tuning d'un VLM pour l'extraction de factures
 
@@ -358,3 +360,13 @@ python -m pytest tests -q
 - **Bot Telegram** (`bot/`) : `/start CODE`, `/ask`, `/analyze`, `/history`, `/tickets`, `/create_ticket`, `/approve`, `/cancel`. Le compte Telegram est lié à un compte autorisé par un code à usage unique ; les droits sont vérifiés par l'API.
 - **Variables d'environnement** (voir `.env.example`) : `SAV_SECRET`, `BOT_SERVICE_KEY`, `TELEGRAM_BOT_TOKEN`, `PGPASSWORD`.
 - Le détail de l'architecture, de la sécurité et des écarts avec la feuille de route est dans [`explication.md`](explication.md).
+
+### Vérification locale Telegram et PostgreSQL
+
+Le bot Telegram a été essayé manuellement après liaison du compte Aya : `/help`, `/history`, `/tickets`, création puis annulation d’un brouillon, question documentaire et analyse d’une photo. `/approve` a été vérifié sur PostgreSQL avec `tests/test_postgres_integration.py`, y compris le rejeu idempotent du jeton; la commande `/approve` Telegram elle-même reste à confirmer manuellement. Les essais ne doivent pas inclure ni publier le token du bot.
+
+```powershell
+$env:PGHOST='127.0.0.1'
+$env:MAINTIDOC_TEST_POSTGRES='1'
+.\.venv\Scripts\python.exe -m pytest tests\test_postgres_integration.py -q
+```
