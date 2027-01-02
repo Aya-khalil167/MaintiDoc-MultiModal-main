@@ -61,7 +61,7 @@ Le graphe et les outils métier peuvent préparer un brouillon. La création eff
 
 ### Vérification Telegram manuelle
 
-Le compte Aya a été lié avec un code à usage unique. Le bot réel a répondu à `/help`, `/history SN-1001` et `/tickets SN-1001`. `/create_ticket SN-1002 ...` a produit le brouillon `T-0004`, puis `/cancel T-0004` l’a annulé. Une demande documentaire a rendu des extraits avec références; une photo de pompe a rendu une description visuelle. Des essais antérieurs avec le modèle 7B ont expiré; le chemin local a ensuite été adapté à `qwen2.5vl:3b`, avec routage explicite des outils MCP, description d’image courte et récupération documentaire uniquement pour une question technique. La commande Telegram `/approve` n’a pas été confirmée par l’essai manuel communiqué. Son équivalent métier a en revanche été vérifié sur ticket simulé par le test PostgreSQL ci-dessus. Les identifiants et numéros de série communiqués par l’utilisateur ne sont pas consignés ici.
+Le compte Aya a été lié avec un code à usage unique. Le bot réel a répondu à `/help`, `/history SN-1001` et `/tickets SN-1001`. `/create_ticket SN-1002 ...` a produit le brouillon `T-0004`, puis `/cancel T-0004` l’a annulé. Lors d’un essai ultérieur, le bot a créé un ticket simulé sur `SN-1002` après `/approve`; `/tickets SN-1002` a montré une entrée ouverte avec la description « test approbation ». Le rejeu du même `/approve` a répondu « brouillon introuvable ou déjà traité » et aucun second ticket n’apparaît. Une demande documentaire a rendu des extraits avec références; une photo de pompe a rendu une description visuelle. Des essais antérieurs avec le modèle 7B ont expiré; le chemin local a ensuite été adapté à `qwen2.5vl:3b`, avec routage explicite des outils MCP, description d’image courte et récupération documentaire uniquement pour une question technique. Les numéros de série réels et les secrets ne sont pas consignés ici.
 
 ## Commandes reproductibles
 
@@ -94,6 +94,5 @@ $env:MAINTIDOC_TEST_POSTGRES='1'
 - Porter le corpus à 30–50 sources dont les droits et le lien technique sont documentés.
 - Faire examiner les 1 000 candidats par des personnes; le fine-tuning et les comparaisons nDCG@5/MRR@10, latence et ressources dépendent de ces labels.
 - Exécuter la campagne intégrée d'environ 150 scénarios, incluant multimodal, citations, MCP, API, sécurité et performances.
-- Confirmer `/approve` dans Telegram lui-même; l’approbation métier et le rejeu idempotent sont déjà validés en intégration PostgreSQL.
 
 Aucune validation humaine ni mesure de benchmark n'est simulée dans ce document.

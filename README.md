@@ -364,7 +364,7 @@ python -m pytest tests -q
 
 ### Vérification locale Telegram et PostgreSQL
 
-Le bot Telegram a été essayé manuellement après liaison du compte Aya : `/help`, `/history`, `/tickets`, création puis annulation d’un brouillon, question documentaire et analyse d’une photo. `/approve` a été vérifié sur PostgreSQL avec `tests/test_postgres_integration.py`, y compris le rejeu idempotent du jeton; la commande `/approve` Telegram elle-même reste à confirmer manuellement. Les essais ne doivent pas inclure ni publier le token du bot.
+Le bot Telegram a été essayé manuellement après liaison du compte Aya : `/help`, `/history`, `/tickets`, création puis annulation d’un brouillon, question documentaire, analyse d’une photo, approbation d’un brouillon et rejet du rejeu. `/tickets SN-1002` a montré une seule entrée ouverte après approbation. L’intégration PostgreSQL vérifie aussi le rejeu idempotent du jeton. Les essais ne doivent pas inclure ni publier le token du bot.
 
 ```powershell
 $env:PGHOST='127.0.0.1'
