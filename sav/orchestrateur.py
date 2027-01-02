@@ -85,12 +85,15 @@ def describe_image(path: str) -> str:
         model=C.VLM_MODEL,
         messages=[{
             "role": "user",
-            "content": ("Décris cette image d'un appareil ou d'un écran : type de produit, "
-                        "message d'erreur affiché (recopie le texte exact), voyants, "
-                        "numéro de série éventuel. Sois factuel et concis."),
+            "content": ("Décris cette image d'un appareil ou d'un écran en 3 puces courtes maximum : "
+                        "type d'équipement et composants clairement visibles, message d'erreur exact, "
+                        "et voyants. Ne répète aucun objet ou attribut et n'infère pas de composant caché. "
+                        "Pour un numéro de série, recopie la valeur exacte seulement si chaque caractère "
+                        "est lisible; sinon écris 'numéro non lisible' et ne prétends pas qu'il est lisible. "
+                        "Réponds en français, factuellement et sans introduction."),
             "images": [b64],
         }],
-        options={"num_ctx": 2048, "num_predict": 128},
+        options={"num_ctx": 2048, "num_predict": 96, "temperature": 0},
     )
     return r["message"]["content"].strip()
 

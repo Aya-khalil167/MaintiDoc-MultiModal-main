@@ -117,7 +117,10 @@ def test_description_photo_redimensionnee_et_sortie_limitee(tmp_path, monkeypatc
 
     monkeypatch.setattr("ollama.chat", fake_chat)
     assert describe_image(str(path)) == "Une plaque est visible."
-    assert received["options"] == {"num_ctx": 2048, "num_predict": 128}
+    assert received["options"] == {"num_ctx": 2048, "num_predict": 96, "temperature": 0}
+    prompt = received["messages"][0]["content"]
+    assert "3 puces courtes maximum" in prompt
+    assert "chaque caractère est lisible" in prompt
 
 
 def test_demande_description_photo_ne_lance_pas_rag():
