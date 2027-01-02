@@ -20,24 +20,29 @@ def lire_jugements(chemin: Path, split: str) -> dict[str, list[dict]]:
     with chemin.open(encoding="utf-8-sig", newline="") as fichier:
         lecteur = csv.DictReader(fichier)
         requis = {"query_id", "question", "passage_id", "passage", "document", "page", "relevance", "split",
-                  "human_label", "validation_status", "reviewer_1_id", "reviewer_2_id"}
+                  "human_label", "validation_status", "reviewer_1_id"}
         if not requis.issubset(lecteur.fieldnames or []):
             raise ValueError(f"Colonnes CSV requises : {', '.join(sorted(requis))}")
         for ligne in lecteur:
             if ligne["split"].strip() != split:
+                continue
+            if ligne.get("validation_status", "").strip() in {"rejected", "rejected_automatic_integrity"}:
                 continue
             if not all(ligne[k].strip() for k in ("query_id", "question", "passage_id", "passage", "document")):
                 raise ValueError("Un jugement contient un champ obligatoire vide.")
             page, pertinence = int(ligne["page"]), int(ligne["relevance"])
             if page < 1 or pertinence not in range(4):
                 raise ValueError("page doit être >= 1 et relevance doit être dans {0,1,2,3}.")
-            if ligne["validation_status"] not in {"verified_agreement", "adjudicated"}:
+            if ligne["validation_status"] not in {"verified_human", "verified_agreement", "adjudicated"}:
                 raise ValueError("Le benchmark accepte seulement des jugements humains validés.")
             if ligne["human_label"].strip() != str(pertinence):
                 raise ValueError("relevance doit correspondre au human_label validé.")
-            reviewer_1, reviewer_2 = ligne["reviewer_1_id"].strip(), ligne["reviewer_2_id"].strip()
-            if not reviewer_1 or not reviewer_2 or reviewer_1 == reviewer_2:
-                raise ValueError("Deux validateurs humains distincts sont requis.")
+            reviewer_1 = ligne["reviewer_1_id"].strip()
+            reviewer_2 = ligne.get("reviewer_2_id", "").strip()
+            if not reviewer_1:
+                raise ValueError("Un validateur humain traçable est requis.")
+            if ligne["validation_status"] in {"verified_agreement", "adjudicated"} and (not reviewer_2 or reviewer_1 == reviewer_2):
+                raise ValueError("Les statuts à plusieurs avis doivent conserver deux personnes distinctes.")
             if ligne["validation_status"] == "verified_agreement" and ligne.get("reviewer_1", "") != ligne.get("reviewer_2", ""):
                 raise ValueError("Les deux avis humains ne concordent pas.")
             if ligne["validation_status"] == "adjudicated":
@@ -48,8 +53,8 @@ def lire_jugements(chemin: Path, split: str) -> dict[str, list[dict]]:
     if not groupes:
         raise ValueError(f"Aucun jugement pour le split {split!r}.")
     for qid, docs in groupes.items():
-        if len(docs) != 4:
-            raise ValueError(f"La question {qid} doit avoir quatre candidats jugés par des humains.")
+        if len(docs) not in {3, 4}:
+            raise ValueError(f"La question {qid} doit avoir trois ou quatre candidats jugés par des humains.")
         ids = [d["passage_id"] for d in docs]
         if len(ids) != len(set(ids)):
             raise ValueError(f"Passage dupliqué pour la requête {qid}.")

@@ -23,7 +23,7 @@ Assistant documentaire destiné aux techniciens de maintenance. Il exploite des 
 
 ## État vérifié du projet
 
-Les services, le parcours métier avec approbation de ticket, Telegram et le RAG multimodal sont opérationnels selon les vérifications consignées dans [explication.md](explication.md). La suite actuelle compte 86 tests réussis et 2 tests ignorés. Le corpus comporte 12 documents dont la provenance et les droits sont documentés; l'objectif de 30 à 50 n'est pas atteint. Le plan hybride prépare 578 jugements humains prioritaires sur 1 000 candidats; aucune décision humaine n'est enregistrée. Le fine-tuning, les résultats de comparaison et la campagne d'environ 150 scénarios restent à réaliser.
+Les services, le parcours métier avec approbation de ticket, Telegram et le RAG multimodal sont opérationnels selon les vérifications consignées dans [explication.md](explication.md). Le corpus comporte 12 documents dont la provenance et les droits sont documentés; l'objectif de 30 à 50 n'est pas atteint. Le contrôle de provenance des 1 000 candidats a rejeté 13 passages non attestés sur la page PDF citée. La file contient 707 jugements humains ciblés : 318 candidats de test intègres, 193 désaccords hors test et 196 accords stratifiés. Aucune décision humaine n'est enregistrée. Le fine-tuning, les résultats de comparaison et la campagne d'environ 150 scénarios restent à réaliser.
 
 Le dernier relevé montre 53,0 Go libres sur C: et aucun autre volume monté. Les volumes persistants, les modèles nécessaires et les ressources possiblement partagées avec d'autres projets sont conservés. L'espace suffit désormais pour étendre le corpus et entraîner après validation humaine des données.
 
@@ -163,9 +163,9 @@ docker compose exec db psql -U maintidoc -d maintidoc -c "DROP TABLE IF EXISTS d
 - [x] RAG multimodal, pipeline d’ingestion et services Docker PostgreSQL, Qdrant, MinIO et MLflow.
 - [x] API FastAPI, interface Streamlit, bot Telegram, authentification, liaison Telegram et approbation explicite des tickets.
 - [x] Connexion par mot de passe au panneau Streamlit, contrôles de rôles et tests PostgreSQL d’approbation/idempotence.
-- [x] Validation reranker à deux avis indépendants, export reprenable et arbitrage par une troisième personne; les identifiants d’avis restent déclaratifs et non authentifiés.
+- [x] Validation hybride reranker : contrôles de provenance, exclusion des passages invalides, un jugement humain par cas ciblé et second avis/arbitrage uniquement si deux jugements divergent; les identifiants restent déclaratifs et non authentifiés.
 - [ ] Corpus de 30 à 50 documents : 12 documents avec provenance et droits documentés sont actuellement intégrés.
-- [ ] Revue hybride : 578 candidats prioritaires préparés (320 test, 196 désaccords hors test, 62 accords échantillonnés); aucune décision humaine n’est enregistrée. Le fine-tuning et les comparaisons restent bloqués.
+- [ ] Revue hybride : 707 cas prioritaires préparés (318 candidats test intègres, 193 désaccords hors test intègres, 196 accords échantillonnés); 13 candidats sont exclus par le contrôle automatique de provenance. Aucune décision humaine n’est enregistrée. Le fine-tuning et les comparaisons restent bloqués.
 - [ ] Campagne intégrée d’environ 150 scénarios : les suites existantes passent, mais la campagne demandée n’est pas encore exécutée.
 
 ## Licence

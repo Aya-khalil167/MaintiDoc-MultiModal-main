@@ -9,7 +9,7 @@ import os
 import time
 from pathlib import Path
 
-HUMAN_ACCEPTED = {"verified_agreement", "adjudicated"}
+HUMAN_ACCEPTED = {"verified_human", "verified_agreement", "adjudicated"}
 
 
 def charger_exemples(path: Path) -> tuple[list[dict], list[dict], str]:
@@ -26,8 +26,14 @@ def charger_exemples(path: Path) -> tuple[list[dict], list[dict], str]:
     if any(r["split"] not in {"train", "validation", "test"} for r in rows):
         raise ValueError("Split inconnu dans le dataset.")
     accepted = HUMAN_ACCEPTED | {"auto_verified"}
-    complete = [group for group in by_query.values()
-                if all(r.get("validation_status", "pending_human") in accepted for r in group)]
+    complete = []
+    for group in by_query.values():
+        valid = [r for r in group if r.get("validation_status", "pending_human") in accepted]
+        rejected = [r for r in group if r.get("validation_status") == "rejected_automatic_integrity"]
+        labels = [r.get("human_label", "").strip() if r["validation_status"] != "auto_verified"
+                  else r.get("auto_label", "").strip() for r in valid]
+        if len(valid) >= 3 and len(valid) + len(rejected) == len(group) and "0" in labels and any(x in {"1", "2", "3"} for x in labels):
+            complete.append(valid)
     for group in complete:
         for row in group:
             if row["validation_status"] == "auto_verified":
@@ -47,8 +53,10 @@ def charger_exemples(path: Path) -> tuple[list[dict], list[dict], str]:
             reviewer_1, reviewer_2 = row.get("reviewer_1_id", "").strip(), row.get("reviewer_2_id", "").strip()
             if label not in {"0", "1", "2", "3"} or row.get("relevance", "").strip() != label:
                 raise ValueError("Chaque exemple vérifié doit avoir un label humain 0–3 cohérent avec relevance.")
-            if not reviewer_1 or not reviewer_2 or reviewer_1 == reviewer_2:
-                raise ValueError("Deux validateurs indépendants sont requis pour chaque exemple.")
+            if not reviewer_1:
+                raise ValueError("Une décision humaine traçable est requise pour chaque exemple humainement validé.")
+            if row["validation_status"] in {"verified_agreement", "adjudicated"} and (not reviewer_2 or reviewer_1 == reviewer_2):
+                raise ValueError("Les validations à plusieurs avis doivent conserver deux personnes distinctes.")
             if row["validation_status"] == "verified_agreement" and row.get("reviewer_1") != row.get("reviewer_2"):
                 raise ValueError("Les avis humains ne concordent pas pour un exemple déclaré comme vérifié.")
             if row["validation_status"] == "adjudicated":
@@ -105,7 +113,7 @@ def main() -> None:
                            "batch_size": args.batch_size, "learning_rate": args.learning_rate,
                            "cpu_threads": args.cpu_threads, "train_examples": len(training),
                            "validation_examples": len(validation), "dataset_sha256": digest,
-                           "label_sources": "human judgments plus auto_verified train/validation only; human-only test",
+                           "label_sources": "targeted single human judgments plus gated automatic agreements in train/validation; human-only test",
                            "auto_verified_train_examples": sum(r["validation_status"] == "auto_verified" for r in training),
                            "human_train_examples": sum(r["validation_status"] in HUMAN_ACCEPTED for r in training)})
         model.fit(train_dataloader=loader, epochs=args.epochs, warmup_steps=max(1, len(loader) // 10),
@@ -116,7 +124,7 @@ def main() -> None:
         result = {"model": str(args.output), "base_model": args.base_model,
                   "dataset_sha256": digest, "train_examples": len(training),
                   "validation_examples": len(validation), "epochs": args.epochs,
-                  "training_seconds": elapsed, "human_validation_required": True}
+                  "training_seconds": elapsed, "human_validation_required_for_test_and_targeted_rows": True}
         report = args.output / "training_metadata.json"
         report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         mlflow.log_metric("training_seconds", elapsed)

@@ -2,11 +2,120 @@
   "examples": 1000,
   "questions": 250,
   "passage_ids_unique": 837,
-  "automatic_integrity_verified": 1000,
+  "automatic_integrity_verified": 987,
   "human_validated": 0,
   "auto_verified": 0,
   "human_review_pending": 1000,
   "human_rejected": 0,
+  "automatic_integrity_rejected": 0,
+  "page_presence_failure_examples": [
+    {
+      "example_id": "b51d9ada-d3ea-5a4d-953b-f4e152bc9d9c",
+      "passage_id": "e30588d8-cbe2-575c-8188-ff1765dd081d",
+      "document": "TM55-405_preventive-maintenance-electric-motors.pdf",
+      "page": "82",
+      "reason": "couverture des séquences de quatre mots: 0.0% (seuil 95 %)"
+    },
+    {
+      "example_id": "f2cd82d4-9616-5fdf-8079-db0281a4c725",
+      "passage_id": "5ef78ae9-6d46-57f9-8677-722a4593a204",
+      "document": "TM55-405_preventive-maintenance-electric-motors.pdf",
+      "page": "92",
+      "reason": "couverture des séquences de quatre mots: 0.0% (seuil 95 %)"
+    },
+    {
+      "example_id": "5f57aed6-0069-51c4-8f8f-6d0ddf386f98",
+      "passage_id": "f5885aad-e541-5b51-96c4-5fbc03612def",
+      "document": "Sewage_Treatment_Pumps_Maintenance.pdf",
+      "page": "164",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "a4ae1133-fa71-5804-8ed9-cc24cd30ec79",
+      "passage_id": "cbbc216e-10ad-5578-9c88-02b375622158",
+      "document": "TM55-405_preventive-maintenance-electric-motors.pdf",
+      "page": "82",
+      "reason": "couverture des séquences de quatre mots: 0.0% (seuil 95 %)"
+    },
+    {
+      "example_id": "d5da7551-b16b-59f0-872b-483ab9c40223",
+      "passage_id": "14a92b9d-608b-5421-977b-d8e7a676297f",
+      "document": "waterworks-engineering-in-disaster.pdf",
+      "page": "137",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "56a8d508-7bde-53ee-830f-48d2f943fc82",
+      "passage_id": "8f3c096b-49ff-591e-9c58-07940adc55c4",
+      "document": "Sewage_Treatment_Pumps_Maintenance.pdf",
+      "page": "115",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "2ad20d9e-b1bf-52a9-8efe-0cc2cc5ebc85",
+      "passage_id": "9ee104e5-fff4-5445-a80a-8d7490b875b2",
+      "document": "Inspections_and_Preventive_Maintenance_Electrical_Facilities.pdf",
+      "page": "49",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "ea6f477b-45af-5a62-bc7a-c41ab8748345",
+      "passage_id": "62fae009-da8e-5b0a-bfec-b9ae35180506",
+      "document": "TM55-405_preventive-maintenance-electric-motors.pdf",
+      "page": "5",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "86e7583b-c86e-5e41-a47c-c85ec5d569e6",
+      "passage_id": "10d9b548-afb5-5299-9e53-d04ed444d641",
+      "document": "waterworks-engineering-in-disaster.pdf",
+      "page": "115",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "d4c277d4-0979-5e93-a883-3438969dcc2c",
+      "passage_id": "cc2651a6-12a9-59f2-b177-e6383eb9cc77",
+      "document": "Sewage_Treatment_Pumps_Maintenance.pdf",
+      "page": "34",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "4636814f-624e-5405-8815-ff3f0c20067a",
+      "passage_id": "cc2651a6-12a9-59f2-b177-e6383eb9cc77",
+      "document": "Sewage_Treatment_Pumps_Maintenance.pdf",
+      "page": "34",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "ecd7906e-051e-51b0-bbab-6b3e06779096",
+      "passage_id": "cc2651a6-12a9-59f2-b177-e6383eb9cc77",
+      "document": "Sewage_Treatment_Pumps_Maintenance.pdf",
+      "page": "34",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    },
+    {
+      "example_id": "8e414c3a-724d-5909-aa07-a65f01a7845c",
+      "passage_id": "c56700aa-5436-5e9a-9e50-806a0269f833",
+      "document": "TM55-405_preventive-maintenance-electric-motors.pdf",
+      "page": "136",
+      "reason": "passage trop court pour établir une présence fiable sur la page"
+    }
+  ],
+  "integrity_rejected_example_ids": [
+    "2ad20d9e-b1bf-52a9-8efe-0cc2cc5ebc85",
+    "4636814f-624e-5405-8815-ff3f0c20067a",
+    "56a8d508-7bde-53ee-830f-48d2f943fc82",
+    "5f57aed6-0069-51c4-8f8f-6d0ddf386f98",
+    "86e7583b-c86e-5e41-a47c-c85ec5d569e6",
+    "8e414c3a-724d-5909-aa07-a65f01a7845c",
+    "a4ae1133-fa71-5804-8ed9-cc24cd30ec79",
+    "b51d9ada-d3ea-5a4d-953b-f4e152bc9d9c",
+    "d4c277d4-0979-5e93-a883-3438969dcc2c",
+    "d5da7551-b16b-59f0-872b-483ab9c40223",
+    "ea6f477b-45af-5a62-bc7a-c41ab8748345",
+    "ecd7906e-051e-51b0-bbab-6b3e06779096",
+    "f2cd82d4-9616-5fdf-8079-db0281a4c725"
+  ],
   "automatic_independent_disagreements": 283,
   "split_examples": {
     "test": 320,
@@ -29,6 +138,20 @@
     "fire-pump-installation-instructions.pdf",
     "waterworks-engineering-in-disaster.pdf"
   ],
-  "errors": [],
-  "error_count": 0
+  "errors": [
+    "passage not found on cited PDF page: TM55-405_preventive-maintenance-electric-motors.pdf:82 (e30588d8-cbe2-575c-8188-ff1765dd081d)",
+    "passage not found on cited PDF page: TM55-405_preventive-maintenance-electric-motors.pdf:92 (5ef78ae9-6d46-57f9-8677-722a4593a204)",
+    "passage not found on cited PDF page: Sewage_Treatment_Pumps_Maintenance.pdf:164 (f5885aad-e541-5b51-96c4-5fbc03612def)",
+    "passage not found on cited PDF page: TM55-405_preventive-maintenance-electric-motors.pdf:82 (cbbc216e-10ad-5578-9c88-02b375622158)",
+    "passage not found on cited PDF page: waterworks-engineering-in-disaster.pdf:137 (14a92b9d-608b-5421-977b-d8e7a676297f)",
+    "passage not found on cited PDF page: Sewage_Treatment_Pumps_Maintenance.pdf:115 (8f3c096b-49ff-591e-9c58-07940adc55c4)",
+    "passage not found on cited PDF page: Inspections_and_Preventive_Maintenance_Electrical_Facilities.pdf:49 (9ee104e5-fff4-5445-a80a-8d7490b875b2)",
+    "passage not found on cited PDF page: TM55-405_preventive-maintenance-electric-motors.pdf:5 (62fae009-da8e-5b0a-bfec-b9ae35180506)",
+    "passage not found on cited PDF page: waterworks-engineering-in-disaster.pdf:115 (10d9b548-afb5-5299-9e53-d04ed444d641)",
+    "passage not found on cited PDF page: Sewage_Treatment_Pumps_Maintenance.pdf:34 (cc2651a6-12a9-59f2-b177-e6383eb9cc77)",
+    "passage not found on cited PDF page: Sewage_Treatment_Pumps_Maintenance.pdf:34 (cc2651a6-12a9-59f2-b177-e6383eb9cc77)",
+    "passage not found on cited PDF page: Sewage_Treatment_Pumps_Maintenance.pdf:34 (cc2651a6-12a9-59f2-b177-e6383eb9cc77)",
+    "passage not found on cited PDF page: TM55-405_preventive-maintenance-electric-motors.pdf:136 (c56700aa-5436-5e9a-9e50-806a0269f833)"
+  ],
+  "error_count": 13
 }

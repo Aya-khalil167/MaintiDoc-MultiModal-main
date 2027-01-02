@@ -10,7 +10,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-def preparer(source: Path, queue_path: Path, report_path: Path, sample_rate: float = .10) -> dict:
+def preparer(source: Path, queue_path: Path, report_path: Path, sample_rate: float = .10,
+             integrity_report: Path | None = None) -> dict:
     with source.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     with source.open(encoding="utf-8-sig", newline="") as stream:
@@ -27,6 +28,10 @@ def preparer(source: Path, queue_path: Path, report_path: Path, sample_rate: flo
         raise ValueError("sample-rate doit être dans ]0,1].")
 
     errors = []
+    integrity_rejected_ids: set[str] = set()
+    if integrity_report and integrity_report.is_file():
+        integrity = json.loads(integrity_report.read_text(encoding="utf-8"))
+        integrity_rejected_ids = set(integrity.get("integrity_rejected_example_ids", []))
     by_query: dict[str, list[dict]] = defaultdict(list)
     by_id = Counter(row["example_id"] for row in rows)
     for row in rows:
@@ -49,17 +54,18 @@ def preparer(source: Path, queue_path: Path, report_path: Path, sample_rate: flo
     if errors:
         raise ValueError("Automated quality controls failed: " + "; ".join(errors[:20]))
 
-    disagreements = [row for row in rows if row["auto_label"] != row["independent_label"]]
-    agreements = [row for row in rows if row["auto_label"] == row["independent_label"]]
-    # Every test candidate and every automated disagreement receives two human judgments.
+    eligible_rows = [row for row in rows if row["example_id"] not in integrity_rejected_ids]
+    disagreements = [row for row in eligible_rows if row["auto_label"] != row["independent_label"]]
+    agreements = [row for row in eligible_rows if row["auto_label"] == row["independent_label"]]
+    # One human judgment is required for every test candidate and automated disagreement.
     selected: dict[str, tuple[int, str, str]] = {}
-    for row in rows:
+    for row in eligible_rows:
         if row["split"] == "test":
-            selected[row["example_id"]] = (0, "test_complete", "Test held-out: double human review required")
+            selected[row["example_id"]] = (0, "test_complete", "Test held-out: one human judgment required")
         elif row["auto_label"] != row["independent_label"]:
             selected[row["example_id"]] = (1, "automatic_disagreement", "Automatic label disagreement")
 
-    # Stratified, deterministic 10% sample of non-test agreements; tiny strata keep at least one case.
+    # Stratified, deterministic sample: at least 30 cases per sizeable stratum (or the whole small stratum).
     strata: dict[tuple[str, str, str, str], list[dict]] = defaultdict(list)
     for row in agreements:
         if row["split"] != "test":
@@ -67,7 +73,7 @@ def preparer(source: Path, queue_path: Path, report_path: Path, sample_rate: flo
     sampled_ids = set()
     sample_counts = {}
     for key, group in sorted(strata.items()):
-        count = min(len(group), max(5, math.ceil(len(group) * sample_rate)))
+        count = min(len(group), max(30, math.ceil(len(group) * sample_rate)))
         chosen = sorted(group, key=lambda row: hashlib.sha256(
             f"maintidoc-review-2027:{row['example_id']}".encode()).hexdigest())[:count]
         sample_counts["|".join(key)] = {"available": len(group), "sampled": count}
@@ -78,7 +84,7 @@ def preparer(source: Path, queue_path: Path, report_path: Path, sample_rate: flo
 
     queue = []
     for row in rows:
-        if row["example_id"] in selected:
+        if row["example_id"] in selected and row["example_id"] not in integrity_rejected_ids:
             priority, reason, note = selected[row["example_id"]]
             queue.append({**row, "review_reason": reason, "review_note": note})
     queue.sort(key=lambda row: (selected[row["example_id"]][0], row["split"], row["family"], row["query_id"], row["example_id"]))
@@ -92,21 +98,22 @@ def preparer(source: Path, queue_path: Path, report_path: Path, sample_rate: flo
     report = {
         "source_examples": len(rows), "questions": len(by_query),
         "automated_agreements": len(agreements), "automated_disagreements": len(disagreements),
-        "test_agreements_requiring_human_review": sum(row["split"] == "test" and row["auto_label"] == row["independent_label"] for row in rows),
-        "test_disagreements_requiring_human_review": sum(row["split"] == "test" and row["auto_label"] != row["independent_label"] for row in rows),
+        "test_agreements_requiring_human_review": sum(row["split"] == "test" and row["auto_label"] == row["independent_label"] for row in eligible_rows),
+        "test_disagreements_requiring_human_review": sum(row["split"] == "test" and row["auto_label"] != row["independent_label"] for row in eligible_rows),
         "role_label_quality_controls": "passed",
         "human_fields_left_blank": True,
         "review_queue_examples": len(queue),
+        "automatic_integrity_rejections_not_sent_to_humans": len(integrity_rejected_ids),
         "review_queue_by_reason": dict(Counter(row["review_reason"] for row in queue)),
         "representative_sample_rate": sample_rate,
-        "minimum_agreement_sample_per_stratum": 5,
+        "minimum_agreement_sample_per_stratum": 30,
         "agreement_sample_examples": len(sampled_ids),
         "agreement_sample_strata": sample_counts,
         "split_examples": dict(Counter(row["split"] for row in rows)),
         "split_questions": dict(Counter(group[0]["split"] for group in by_query.values())),
         "rights_and_index_provenance": "verified separately by valider_dataset_reranker.py",
         "automatic_labels_are_not_human_labels": True,
-        "review_protocol": "two independent human judgments; a third person adjudicates disagreements",
+        "review_protocol": "one human judgment for test/disagreements/sample; optional second independent judgment and third-person arbitration only for human disagreements",
         "review_queue": str(queue_path),
         "errors": [],
     }
@@ -121,8 +128,9 @@ def main() -> None:
     parser.add_argument("--queue", type=Path, default=Path("finetune/data/revue_humaine_prioritaire.csv"))
     parser.add_argument("--report", type=Path, default=Path("finetune/resultats/plan_validation_hybride.json"))
     parser.add_argument("--sample-rate", type=float, default=.10)
+    parser.add_argument("--integrity-report", type=Path, default=Path("finetune/resultats/validation_dataset_reranker.json"))
     args = parser.parse_args()
-    report = preparer(args.dataset, args.queue, args.report, args.sample_rate)
+    report = preparer(args.dataset, args.queue, args.report, args.sample_rate, args.integrity_report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

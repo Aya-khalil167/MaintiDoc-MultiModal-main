@@ -23,7 +23,8 @@ def test_donnees_auto_verifiees_train_val_et_test_humain_sont_separees(tmp_path)
     dataset = tmp_path / "hybride.csv"
     columns = ["query_id", "question", "passage_id", "passage", "split", "validation_status",
                "human_label", "relevance", "auto_label", "auto_qc_status", "auto_qc_sample_size",
-               "auto_qc_sample_precision", "reviewer_1_id", "reviewer_2_id", "reviewer_1", "reviewer_2"]
+               "auto_qc_stratum_size", "auto_qc_sample_precision", "auto_qc_justification",
+               "reviewer_1_id", "reviewer_2_id", "reviewer_1", "reviewer_2"]
     with dataset.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns)
         writer.writeheader()
@@ -34,12 +35,13 @@ def test_donnees_auto_verifiees_train_val_et_test_humain_sont_separees(tmp_path)
                            "passage_id": f"{split}-{query}-{candidate}", "passage": "Passage",
                            "split": split, "auto_label": "3" if candidate == 0 else "0"}
                     if split == "test":
-                        row.update(validation_status="verified_agreement", human_label=row["auto_label"],
+                        row.update(validation_status="verified_human", human_label=row["auto_label"],
                                    relevance=row["auto_label"], reviewer_1_id="personne-1",
-                                   reviewer_2_id="personne-2", reviewer_1=row["auto_label"], reviewer_2=row["auto_label"])
+                                   reviewer_2_id="", reviewer_1=row["auto_label"], reviewer_2="")
                     else:
                         row.update(validation_status="auto_verified", human_label="", relevance=row["auto_label"],
-                                   auto_qc_status="sampled_stratum_precision_passed", auto_qc_sample_size="5",
+                                   auto_qc_status="sampled_stratum_precision_passed", auto_qc_sample_size="30",
+                                   auto_qc_stratum_size="50", auto_qc_justification="revue de l'échantillon",
                                    auto_qc_sample_precision="0.9")
                     writer.writerow(row)
     train, validation, _ = charger_exemples(dataset)

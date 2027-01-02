@@ -7,7 +7,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-HUMAN_ACCEPTED = {"verified_agreement", "adjudicated"}
+HUMAN_ACCEPTED = {"verified_human", "verified_agreement", "adjudicated"}
 
 
 def lire(path: Path) -> tuple[list[dict], list[str]]:
@@ -21,7 +21,7 @@ def _stratum(row: dict) -> tuple[str, str, str, str]:
 
 
 def fusionner(source: Path, reviewed: Path, output: Path, report_path: Path,
-              minimum_sample_precision: float = .90) -> dict:
+              minimum_sample_precision: float = .90, integrity_report: Path | None = None) -> dict:
     base, columns = lire(source)
     reviewed_rows, reviewed_columns = lire(reviewed)
     if not base or not reviewed_rows:
@@ -33,6 +33,10 @@ def fusionner(source: Path, reviewed: Path, output: Path, report_path: Path,
         raise ValueError("example_id dupliqué dans le dataset source.")
     if len({row["example_id"] for row in reviewed_rows}) != len(reviewed_rows):
         raise ValueError("example_id dupliqué dans l'export humain.")
+    integrity_rejected_ids: set[str] = set()
+    if integrity_report and integrity_report.is_file():
+        integrity = json.loads(integrity_report.read_text(encoding="utf-8"))
+        integrity_rejected_ids = set(integrity.get("integrity_rejected_example_ids", []))
     human_columns = ["reviewer_1", "reviewer_2", "reviewer_1_id", "reviewer_2_id", "reviewed_at",
                      "human_label", "validation_status", "adjudicator_id", "adjudicated_at"]
     if not set(human_columns).issubset(reviewed_columns):
@@ -46,8 +50,17 @@ def fusionner(source: Path, reviewed: Path, output: Path, report_path: Path,
         for key in [*human_columns, "review_reason", "review_note"]:
             target[key] = row.get(key, "")
 
+    for row in base:
+        if row["example_id"] in integrity_rejected_ids:
+            row["validation_status"] = "rejected_automatic_integrity"
+            row["human_label"] = ""
+            row["relevance"] = ""
+            row["integrity_rejection_reason"] = "Passage absent de la page PDF citée après normalisation; exclu automatiquement, sans décision humaine."
+
     sampled: dict[tuple[str, str, str, str], list[dict]] = defaultdict(list)
     for row in base:
+        if row["validation_status"] == "rejected_automatic_integrity":
+            continue
         if row.get("review_reason") == "agreement_sample":
             sampled[_stratum(row)].append(row)
     sample_gate = {}
@@ -55,8 +68,12 @@ def fusionner(source: Path, reviewed: Path, output: Path, report_path: Path,
         complete = [row for row in group if row.get("validation_status") in HUMAN_ACCEPTED
                     and row.get("human_label", "") in {"0", "1", "2", "3"}]
         precision = sum(row["human_label"] == row["auto_label"] for row in complete) / len(complete) if complete else 0.0
-        passed = len(complete) == len(group) and precision >= minimum_sample_precision
-        sample_gate[key] = {"sampled": len(group), "human_complete": len(complete),
+        minimum_required = min(len(group), max(30, int(len(group) * .10 + .999999)))
+        passed = len(complete) == len(group) and len(complete) >= minimum_required and precision >= minimum_sample_precision
+        available = sum(row["split"] != "test" and row["auto_label"] == row["independent_label"]
+                        and _stratum(row) == key for row in base)
+        sample_gate[key] = {"sampled": len(group), "available": available, "minimum_required": minimum_required,
+                            "human_complete": len(complete),
                             "auto_label_agreement": precision, "passed": passed}
 
     for row in base:
@@ -79,7 +96,9 @@ def fusionner(source: Path, reviewed: Path, output: Path, report_path: Path,
             row["human_label"] = ""
             row["auto_qc_status"] = "sampled_stratum_precision_passed"
             row["auto_qc_sample_size"] = str(gate["sampled"])
+            row["auto_qc_stratum_size"] = str(gate["available"])
             row["auto_qc_sample_precision"] = f"{gate['auto_label_agreement']:.6f}"
+            row["auto_qc_justification"] = "Agreement between construction label and independent lexical label; representative human sample met the precision gate."
         else:
             row["validation_status"] = "pending_human_sample"
             row["relevance"] = ""
@@ -87,7 +106,8 @@ def fusionner(source: Path, reviewed: Path, output: Path, report_path: Path,
 
     output.parent.mkdir(parents=True, exist_ok=True)
     out_columns = list(dict.fromkeys([*columns, *human_columns, "review_reason", "review_note",
-                                      "auto_qc_status", "auto_qc_sample_size", "auto_qc_sample_precision"]))
+                                      "auto_qc_status", "auto_qc_sample_size", "auto_qc_stratum_size",
+                                      "auto_qc_sample_precision", "auto_qc_justification"]))
     with output.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=out_columns, extrasaction="ignore")
         writer.writeheader()
@@ -97,6 +117,7 @@ def fusionner(source: Path, reviewed: Path, output: Path, report_path: Path,
         "human_verified": sum(row.get("validation_status") in HUMAN_ACCEPTED for row in base),
         "auto_verified": sum(row.get("validation_status") == "auto_verified" for row in base),
         "human_rejected": sum(row.get("validation_status") == "rejected" for row in base),
+        "automatic_integrity_rejected": sum(row.get("validation_status") == "rejected_automatic_integrity" for row in base),
         "human_pending": sum(row.get("validation_status", "").startswith("pending_human")
                              or row.get("validation_status") == "needs_adjudication" for row in base),
         "test_human_verified": sum(row["split"] == "test" and row.get("validation_status") in HUMAN_ACCEPTED for row in base),
@@ -104,6 +125,7 @@ def fusionner(source: Path, reviewed: Path, output: Path, report_path: Path,
         "minimum_sample_precision": minimum_sample_precision,
         "agreement_sample_strata": {"|".join(key): value for key, value in sample_gate.items()},
         "auto_labels_remain_distinct_from_human_labels": True,
+        "review_policy": "single human judgment for targeted rows; extra review only for human disagreement",
         "output": str(output),
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -118,9 +140,10 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("finetune/data/reranker_1000_hybride.csv"))
     parser.add_argument("--report", type=Path, default=Path("finetune/resultats/validation_hybride.json"))
     parser.add_argument("--minimum-sample-precision", type=float, default=.90)
+    parser.add_argument("--integrity-report", type=Path, default=Path("finetune/resultats/validation_dataset_reranker.json"))
     args = parser.parse_args()
     print(json.dumps(fusionner(args.source, args.reviewed, args.output, args.report,
-                               args.minimum_sample_precision), ensure_ascii=False, indent=2))
+                               args.minimum_sample_precision, args.integrity_report), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

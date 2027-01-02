@@ -22,7 +22,7 @@ def _csv_row(first="", second="", first_id="", second_id=""):
     return output.getvalue().encode()
 
 
-def _open(content, reviewer, mode="Arbitrer un désaccord"):
+def _open(content, reviewer, mode="Arbitrer un désaccord humain"):
     app = AppTest.from_file(str(PAGE))
     app.run()
     app.file_uploader[0].upload("candidats.csv", content, "text/csv").run()
@@ -33,7 +33,7 @@ def _open(content, reviewer, mode="Arbitrer un désaccord"):
 
 def test_arbitrage_par_une_troisieme_personne():
     app = _open(_csv_row("1", "3", "reviewer-a", "reviewer-b"), "reviewer-c")
-    app.radio[1].set_value("2 - pertinent").run()
+    app.radio[1].set_value("Pertinent").run()
     app.button[0].click().run()
     row = app.session_state["review_rows"][0]
     assert row["human_label"] == "2"
@@ -44,6 +44,17 @@ def test_arbitrage_par_une_troisieme_personne():
 
 def test_un_des_validateurs_ne_peut_pas_arbitrer_son_desaccord():
     app = _open(_csv_row("1", "3", "reviewer-a", "reviewer-b"), "reviewer-a")
-    app.radio[1].set_value("2 - pertinent").run()
+    app.radio[1].set_value("Pertinent").run()
     app.button[0].click().run()
     assert any("distinct" in error.value.lower() for error in app.error)
+
+
+def test_un_seul_jugement_humain_valide_un_cas_cible():
+    app = _open(_csv_row(), "reviewer-a", mode="Valider un cas prioritaire")
+    app.radio[1].set_value("Pertinent").run()
+    app.button[0].click().run()
+    row = app.session_state["review_rows"][0]
+    assert row["validation_status"] == "verified_human"
+    assert row["human_label"] == "2"
+    assert row["reviewer_1_id"] == "reviewer-a"
+    assert not app.exception

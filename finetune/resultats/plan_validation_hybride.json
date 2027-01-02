@@ -1,49 +1,50 @@
 {
   "source_examples": 1000,
   "questions": 250,
-  "automated_agreements": 717,
-  "automated_disagreements": 283,
-  "test_agreements_requiring_human_review": 233,
+  "automated_agreements": 707,
+  "automated_disagreements": 280,
+  "test_agreements_requiring_human_review": 231,
   "test_disagreements_requiring_human_review": 87,
   "role_label_quality_controls": "passed",
   "human_fields_left_blank": true,
-  "review_queue_examples": 578,
+  "review_queue_examples": 707,
+  "automatic_integrity_rejections_not_sent_to_humans": 13,
   "review_queue_by_reason": {
-    "test_complete": 320,
-    "automatic_disagreement": 196,
-    "agreement_sample": 62
+    "test_complete": 318,
+    "automatic_disagreement": 193,
+    "agreement_sample": 196
   },
   "representative_sample_rate": 0.1,
-  "minimum_agreement_sample_per_stratum": 5,
-  "agreement_sample_examples": 62,
+  "minimum_agreement_sample_per_stratum": 30,
+  "agreement_sample_examples": 196,
   "agreement_sample_strata": {
     "train|moteurs_electriques|hard_negative|0": {
-      "available": 43,
-      "sampled": 5
+      "available": 41,
+      "sampled": 30
     },
     "train|moteurs_electriques|negative|0": {
-      "available": 86,
-      "sampled": 9
+      "available": 83,
+      "sampled": 30
     },
     "train|pompes|hard_negative|0": {
-      "available": 80,
-      "sampled": 8
+      "available": 78,
+      "sampled": 30
     },
     "train|pompes|negative|0": {
       "available": 170,
-      "sampled": 17
+      "sampled": 30
     },
     "train|pompes|positive|3": {
       "available": 3,
       "sampled": 3
     },
     "validation|moteurs_electriques|hard_negative|0": {
-      "available": 29,
-      "sampled": 5
+      "available": 28,
+      "sampled": 28
     },
     "validation|moteurs_electriques|negative|0": {
       "available": 58,
-      "sampled": 6
+      "sampled": 30
     },
     "validation|pompes|hard_negative|0": {
       "available": 4,
@@ -51,7 +52,7 @@
     },
     "validation|pompes|negative|0": {
       "available": 11,
-      "sampled": 5
+      "sampled": 11
     }
   },
   "split_examples": {
@@ -66,7 +67,7 @@
   },
   "rights_and_index_provenance": "verified separately by valider_dataset_reranker.py",
   "automatic_labels_are_not_human_labels": true,
-  "review_protocol": "two independent human judgments; a third person adjudicates disagreements",
+  "review_protocol": "one human judgment for test/disagreements/sample; optional second independent judgment and third-person arbitration only for human disagreements",
   "review_queue": "finetune\\data\\revue_humaine_prioritaire.csv",
   "errors": []
 }

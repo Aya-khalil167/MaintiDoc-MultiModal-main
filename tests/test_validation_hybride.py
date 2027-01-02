@@ -38,13 +38,29 @@ def test_plan_priorise_desaccords_test_et_echantillon_representatif(tmp_path):
     assert all(not r["relevance"] and not r["human_label"] for r in reviewed)
 
 
+def test_plan_exclut_automatiquement_une_provenance_pdf_invalide(tmp_path):
+    rows = [_row("a", "q1", "train", "positive", 3, 3),
+            _row("b", "q1", "train", "negative", 0, 0),
+            _row("c", "q1", "train", "hard_negative", 0, 0),
+            _row("d", "q1", "train", "negative", 0, 0)]
+    source, queue, report = (tmp_path / name for name in ("source.csv", "queue.csv", "report.json"))
+    integrity = tmp_path / "integrity.json"
+    _write(source, rows)
+    integrity.write_text('{"integrity_rejected_example_ids":["a"]}', encoding="utf-8")
+    summary = preparer(source, queue, report, integrity_report=integrity)
+    assert summary["automatic_integrity_rejections_not_sent_to_humans"] == 1
+    with queue.open(encoding="utf-8", newline="") as stream:
+        reviewed = list(csv.DictReader(stream))
+    assert all(row["example_id"] != "a" for row in reviewed)
+
+
 def test_fusion_auto_verifie_les_accords_seulement_apres_echantillon_humain(tmp_path):
     source, review, output, report = (tmp_path / name for name in ("source.csv", "review.csv", "merged.csv", "summary.json"))
     sample = _row("sample", "q1", "train", "positive", 3, 3)
     sample["review_reason"] = "agreement_sample"
-    sample.update({"reviewer_1": "3", "reviewer_2": "3", "reviewer_1_id": "r1", "reviewer_2_id": "r2",
+    sample.update({"reviewer_1": "3", "reviewer_2": "", "reviewer_1_id": "r1", "reviewer_2_id": "",
                    "reviewed_at": "2027-01-01", "adjudicator_id": "", "adjudicated_at": "",
-                   "human_label": "3", "relevance": "3", "validation_status": "verified_agreement"})
+                   "human_label": "3", "relevance": "3", "validation_status": "verified_human"})
     automatic = _row("auto", "q2", "train", "positive", 3, 3)
     _write(source, [_row("sample", "q1", "train", "positive", 3, 3), automatic])
     _write(review, [sample])
